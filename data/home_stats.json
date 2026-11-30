@@ -3,20 +3,28 @@
   "collection": {
     "schema_version": 1,
     "status": "success",
-    "attempted_at": "2026-11-30T01:56:34+00:00",
-    "last_success_at": "2026-11-30T01:56:34+00:00",
-    "snapshot_sha256": "696d1f50d091e4cef205358ffa4c8be6a2dce1d852d87442de12730dcb86de65",
+    "attempted_at": "2026-11-30T19:02:57+00:00",
+    "last_success_at": "2026-11-30T19:02:57+00:00",
+    "snapshot_sha256": "432210d79d304bdd7b153b94aab4a801f13d49f682eacb8330486ee55f2c00a9",
     "snapshot_changed": true,
     "expected_partitions": 144,
     "succeeded_partitions": 144,
     "cache_policy": "recent_two_months_live; older_months_may_use_cache"
   },
-  "generated_at": "2026-11-30T12:41:25+09:00",
-  "data_until": "2026-11-27",
+  "generated_at": "2026-12-01T04:57:32+09:00",
+  "data_until": "2026-11-29",
   "source": "국토교통부 실거래가 공개시스템",
   "scope": "서울특별시 강서구",
   "jeonse_ratio": null,
   "recent_deals": [
+    {
+      "dong": "방화동",
+      "name": "홍익아파트",
+      "area_m2": 70,
+      "amount_eok": 4.9,
+      "date": "2026.11.28",
+      "complex_id": "7f87c3f5"
+    },
     {
       "dong": "방화동",
       "name": "방화5",
@@ -26,20 +34,12 @@
       "complex_id": "38d0233d"
     },
     {
-      "dong": "방화동",
-      "name": "마곡중앙하이츠아파트",
-      "area_m2": 40,
-      "amount_eok": 6.0,
-      "date": "2026.11.24",
-      "complex_id": "6d74f926"
-    },
-    {
-      "dong": "방화동",
-      "name": "방화5",
-      "area_m2": 50,
-      "amount_eok": 8.49,
-      "date": "2026.11.24",
-      "complex_id": "38d0233d"
+      "dong": "내발산동",
+      "name": "새신아",
+      "area_m2": 76,
+      "amount_eok": 6.05,
+      "date": "2026.11.25",
+      "complex_id": "d24034d0"
     }
   ],
   "monthly_trend": [
@@ -65,7 +65,7 @@
     },
     {
       "month": "2026-11",
-      "count": 149
+      "count": 165
     }
   ]
 }
