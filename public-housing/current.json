@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-27T04:31:04+00:00",
-  "source_generated_at": "2026-11-27T10:47:44",
+  "generated_at": "2026-11-30T02:20:10+00:00",
+  "source_generated_at": "2026-11-30T09:12:01",
   "source_status": {
     "LH": {
       "count": 4,
@@ -21,16 +21,16 @@
       ],
       "fresh_count": 4,
       "carried_count": 13,
-      "failure_streak": 193
+      "failure_streak": 201
     },
     "SH": {
-      "count": 20,
+      "count": 18,
       "errors": []
     },
     "SEOUL": {
       "count": 41,
       "errors": [],
-      "excluded_noise": 11
+      "excluded_noise": 16
     },
     "SOCO": {
       "count": 34,
@@ -43,15 +43,102 @@
       "source_url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json"
     },
     "TOTAL": {
-      "count": 64,
+      "count": 62,
       "duplicates_removed": 7,
-      "excluded_non_housing": 2,
+      "excluded_non_housing": 1,
       "excluded_outside_seoul": 0,
-      "published_count": 69
+      "published_count": 68
     }
   },
-  "recruitment_count": 61,
+  "recruitment_count": 62,
   "items": [
+    {
+      "id": "SH:seq:313947",
+      "agency": "SH",
+      "agency_group": "SH",
+      "title": "NEW [청년형] 특화형 매입임대주택(금천구) 입주자 모집 공고(운영기관 : 한지붕 협동조합)",
+      "housing_types": [
+        "매입임대"
+      ],
+      "audiences": [
+        "청년"
+      ],
+      "region": "서울",
+      "published_at": "2026-11-30",
+      "deadline": "",
+      "open_state": "일정 확인",
+      "event": "신규",
+      "change": "신규",
+      "status_text": "일정 확인 중",
+      "is_gangseo": false,
+      "keywords": [
+        "청년",
+        "매입임대",
+        "협동조합"
+      ],
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=313947",
+      "source": "SH 공식 주택임대 게시판",
+      "content_signature": "0ff31eb63d1203639170bc51032fb5a6b2aa0532ad2d7e3088f03ad17b92e10a",
+      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
+      "published_source": "official_list_registration",
+      "notice_kind": "recruitment",
+      "application_start": "",
+      "schedule_type": "unknown",
+      "deadline_precision": "unknown",
+      "schedule_source": "unknown",
+      "schedule_note": "신청기간은 공식 공고문 확인이 필요합니다.",
+      "application_windows": [],
+      "schedule_evidence": {},
+      "sh_schedule_version": 1,
+      "naver_detail": null,
+      "route": "/public-housing/notices/sh-313947/",
+      "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=313947",
+      "official_link_label": "공식 모집공고 원문 →",
+      "indexable": false
+    },
+    {
+      "id": "SH:seq:313943",
+      "agency": "SH",
+      "agency_group": "SH",
+      "title": "NEW [청년형] 특화형 매입임대주택(구로구) 입주자 모집 공고(운영기관 : 사단법인 길가온복지회)",
+      "housing_types": [
+        "매입임대"
+      ],
+      "audiences": [
+        "청년"
+      ],
+      "region": "서울",
+      "published_at": "2026-11-30",
+      "deadline": "",
+      "open_state": "일정 확인",
+      "event": "신규",
+      "change": "신규",
+      "status_text": "일정 확인 중",
+      "is_gangseo": false,
+      "keywords": [
+        "청년",
+        "매입임대"
+      ],
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=313943",
+      "source": "SH 공식 주택임대 게시판",
+      "content_signature": "261e3544189f7ad34c0060245c81665f79a17a5b31eb5fd498347ef13b24dd3c",
+      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
+      "published_source": "official_list_registration",
+      "notice_kind": "recruitment",
+      "application_start": "",
+      "schedule_type": "unknown",
+      "deadline_precision": "unknown",
+      "schedule_source": "unknown",
+      "schedule_note": "신청기간은 공식 공고문 확인이 필요합니다.",
+      "application_windows": [],
+      "schedule_evidence": {},
+      "sh_schedule_version": 1,
+      "naver_detail": null,
+      "route": "/public-housing/notices/sh-313943/",
+      "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=313943",
+      "official_link_label": "공식 모집공고 원문 →",
+      "indexable": false
+    },
     {
       "id": "SOCOS:boardId:6889",
       "agency": "서울시 청년안심주택",
@@ -624,44 +711,6 @@
       "indexable": false
     },
     {
-      "id": "SH:seq:313647",
-      "agency": "SH",
-      "agency_group": "SH",
-      "title": "[토지임대부 사회주택] 옥류서원 입주자 모집 공고문",
-      "housing_types": [
-        "기타임대"
-      ],
-      "audiences": [],
-      "region": "서울",
-      "published_at": "2026-11-23",
-      "deadline": "",
-      "open_state": "일정 확인",
-      "event": "신규",
-      "change": "동일",
-      "status_text": "일정 확인 중",
-      "is_gangseo": false,
-      "keywords": [],
-      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=313647",
-      "source": "SH 공식 주택임대 게시판",
-      "content_signature": "4ea1b680b4bdb87168483f3ff94d25d6e0f9cfe62c49c75f04fc7447a941ce85",
-      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
-      "published_source": "official_list_registration",
-      "notice_kind": "recruitment",
-      "application_start": "",
-      "schedule_type": "unknown",
-      "deadline_precision": "unknown",
-      "schedule_source": "unknown",
-      "schedule_note": "신청기간은 공식 공고문 확인이 필요합니다.",
-      "application_windows": [],
-      "schedule_evidence": {},
-      "sh_schedule_version": 1,
-      "naver_detail": null,
-      "route": "/public-housing/notices/sh-313647/",
-      "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=313647",
-      "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
-    },
-    {
       "id": "SH:seq:313481",
       "agency": "SH",
       "agency_group": "SH",
@@ -717,7 +766,7 @@
       "region": "서울특별시",
       "published_at": "2026-11-23",
       "deadline": "2026-12-01",
-      "open_state": "접수예정",
+      "open_state": "마감임박",
       "event": "수정",
       "change": "동일",
       "status_text": "공고중",
@@ -1425,7 +1474,7 @@
       "region": "서울특별시",
       "published_at": "2026-11-19",
       "deadline": "2026-12-04",
-      "open_state": "접수예정",
+      "open_state": "접수중",
       "event": "신규",
       "change": "동일",
       "status_text": "공고중",
@@ -2918,7 +2967,7 @@
         "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=313268",
         "kind": "official_notice_body",
         "excerpt": "접수 기간 : 2026.11.23.(월) ~ 12.04.(금) 18시까지",
-        "verified_at": "2026-11-27T10:47:33"
+        "verified_at": "2026-11-30T09:11:51"
       },
       "sh_schedule_version": 1,
       "naver_detail": null,
@@ -2962,7 +3011,7 @@
         "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=313227",
         "kind": "official_notice_body",
         "excerpt": "접수기간 : 2026.11.24.(화) ~ 2026.12.07.(월)",
-        "verified_at": "2026-11-27T10:47:21"
+        "verified_at": "2026-11-30T09:11:45"
       },
       "sh_schedule_version": 1,
       "naver_detail": null,
@@ -3008,7 +3057,7 @@
         "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=313225",
         "kind": "official_notice_body",
         "excerpt": "접수기간 : 2026.11.24.(화) ~ 12.07.(월) 18시까지",
-        "verified_at": "2026-11-27T10:47:25"
+        "verified_at": "2026-11-30T09:11:47"
       },
       "sh_schedule_version": 1,
       "naver_detail": {
@@ -3096,7 +3145,7 @@
         "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=313424",
         "kind": "official_notice_body",
         "excerpt": "접수기간 : 2026.11.25.(수) ~ 2026.12.04.(금) 18시까지",
-        "verified_at": "2026-11-27T10:47:29"
+        "verified_at": "2026-11-30T09:11:49"
       },
       "sh_schedule_version": 1,
       "naver_detail": null,
