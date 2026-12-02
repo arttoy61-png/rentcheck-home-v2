@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-01T11:11:13+00:00",
-  "source_generated_at": "2026-12-01T07:33:20",
+  "generated_at": "2026-12-02T03:58:46+00:00",
+  "source_generated_at": "2026-12-02T01:04:19",
   "source_status": {
     "LH": {
-      "count": 5,
+      "count": 4,
       "errors": [
         "LH OpenAPI: 06/1:HTTP Error 403: Forbidden; 13/1:HTTP Error 403: Forbidden; 39/1:HTTP Error 403: Forbidden"
       ],
-      "official_count": 5,
+      "official_count": 4,
       "api_count": 0,
-      "html_count": 5,
+      "html_count": 4,
       "mirror_count": 0,
       "mirror_latest_published_at": "",
       "mirror_stale": false,
@@ -19,25 +19,25 @@
       "diagnostic_errors": [
         "LH OpenAPI: 06/1:HTTP Error 403: Forbidden; 13/1:HTTP Error 403: Forbidden; 39/1:HTTP Error 403: Forbidden"
       ],
-      "fresh_count": 5,
-      "carried_count": 13,
-      "failure_streak": 203
+      "fresh_count": 4,
+      "carried_count": 14,
+      "failure_streak": 204
     },
     "SH": {
       "count": 18,
       "errors": []
     },
     "SEOUL": {
-      "count": 40,
+      "count": 41,
       "errors": [],
-      "excluded_noise": 18
+      "excluded_noise": 16
     },
     "SOCO": {
-      "count": 34,
+      "count": 35,
       "errors": [],
       "pages": 5,
       "status": "정상",
-      "latest_published_at": "2026-11-26",
+      "latest_published_at": "2026-12-01",
       "lookback_start": "2026-11-01",
       "unknown_schedule_count": 0,
       "source_url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json"
@@ -47,11 +47,108 @@
       "duplicates_removed": 4,
       "excluded_non_housing": 2,
       "excluded_outside_seoul": 0,
-      "published_count": 70
+      "published_count": 71
     }
   },
-  "recruitment_count": 64,
+  "recruitment_count": 66,
   "items": [
+    {
+      "id": "SH:seq:314244",
+      "agency": "SH",
+      "agency_group": "SH",
+      "title": "[토지임대부 사회주택] 옥류서원 입주자 모집 공고문",
+      "housing_types": [
+        "기타임대"
+      ],
+      "audiences": [],
+      "region": "서울",
+      "published_at": "2026-12-01",
+      "deadline": "",
+      "open_state": "일정 확인",
+      "event": "신규",
+      "change": "신규",
+      "status_text": "일정 확인 중",
+      "is_gangseo": false,
+      "keywords": [],
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314244",
+      "source": "SH 공식 주택임대 게시판",
+      "content_signature": "d095432e2640952c94c1e612fac981dda8633ccd2c7623d23fe4fcb5a725dc4f",
+      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
+      "published_source": "official_list_registration",
+      "notice_kind": "recruitment",
+      "application_start": "",
+      "schedule_type": "unknown",
+      "deadline_precision": "unknown",
+      "schedule_source": "unknown",
+      "schedule_note": "신청기간은 공식 공고문 확인이 필요합니다.",
+      "application_windows": [],
+      "schedule_evidence": {},
+      "sh_schedule_version": 1,
+      "naver_detail": null,
+      "route": "/public-housing/notices/sh-314244/",
+      "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314244",
+      "official_link_label": "공식 모집공고 원문 →",
+      "indexable": false
+    },
+    {
+      "id": "SOCOS:boardId:6917",
+      "agency": "서울시 청년안심주택",
+      "agency_group": "SEOUL",
+      "title": "[민간임대] 총신대입구(이수)역 브릭스 방배 최초모집공고",
+      "housing_types": [
+        "안심주택"
+      ],
+      "audiences": [
+        "청년"
+      ],
+      "region": "서울 서초구",
+      "published_at": "2026-12-01",
+      "deadline": "",
+      "open_state": "대상별 일정 확인",
+      "event": "신규",
+      "change": "신규",
+      "status_text": "대상별 일정 확인",
+      "is_gangseo": false,
+      "keywords": [
+        "청년",
+        "안심주택"
+      ],
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6917&menuNo=400008",
+      "source": "서울시 청년안심주택",
+      "content_signature": "30b16f83f509a638cac4d9a61a31fca1413957591e07c834d9f7b1ca4eafb469",
+      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
+      "notice_kind": "recruitment",
+      "application_start": "",
+      "application_start_at": "2026-12-11T00:00:00+09:00",
+      "application_windows": [
+        {
+          "label": "청약신청",
+          "start": "2026-12-11",
+          "end": "2026-12-14",
+          "start_at": "2026-12-11T00:00:00+09:00",
+          "end_at": "2026-12-14T23:00:00+09:00",
+          "precision": "minute",
+          "conditional": false,
+          "restricted": false,
+          "condition": ""
+        }
+      ],
+      "schedule_type": "windows",
+      "deadline_precision": "minute",
+      "schedule_source": "official_detail_html",
+      "schedule_note": "공식 본문: 청약신청 : ‘26. 12. 11. (금) 00:00 ~ 12. 14. (월) 23:00",
+      "schedule_evidence": {
+        "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6917&menuNo=400008",
+        "kind": "official_notice_body",
+        "excerpt": "청약신청 : ‘26. 12. 11. (금) 00:00 ~ 12. 14. (월) 23:00"
+      },
+      "source_id": "SOCO",
+      "naver_detail": null,
+      "route": "/public-housing/notices/socos-boardid-6917/",
+      "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6917&menuNo=400008",
+      "official_link_label": "공식 모집공고 원문 →",
+      "indexable": false
+    },
     {
       "id": "SH:seq:314150",
       "agency": "SH",
@@ -67,8 +164,8 @@
       "published_at": "2026-11-30",
       "deadline": "",
       "open_state": "일정 확인",
-      "event": "수정",
-      "change": "수정",
+      "event": "신규",
+      "change": "동일",
       "status_text": "일정 확인 중",
       "is_gangseo": false,
       "keywords": [
@@ -142,8 +239,8 @@
       "published_at": "2026-11-30",
       "deadline": "",
       "open_state": "일정 확인",
-      "event": "수정",
-      "change": "수정",
+      "event": "신규",
+      "change": "동일",
       "status_text": "일정 확인 중",
       "is_gangseo": false,
       "keywords": [
@@ -186,8 +283,8 @@
       "published_at": "2026-11-30",
       "deadline": "",
       "open_state": "일정 확인",
-      "event": "수정",
-      "change": "수정",
+      "event": "신규",
+      "change": "동일",
       "status_text": "일정 확인 중",
       "is_gangseo": false,
       "keywords": [
@@ -228,7 +325,7 @@
       "deadline": "",
       "open_state": "일정 확인",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "일정 확인 중",
       "is_gangseo": false,
       "keywords": [
@@ -740,7 +837,7 @@
       "deadline": "",
       "open_state": "일정 확인",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "일정 확인 중",
       "is_gangseo": false,
       "keywords": [
@@ -836,17 +933,17 @@
       "region": "서울특별시",
       "published_at": "2026-11-23",
       "deadline": "2026-12-01",
-      "open_state": "마감임박",
+      "open_state": "마감",
       "event": "수정",
-      "change": "동일",
-      "status_text": "접수중",
+      "change": "수정",
+      "status_text": "접수마감",
       "is_gangseo": false,
       "keywords": [
         "행복주택"
       ],
       "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021131&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
       "source": "LH청약플러스 실제 공고표",
-      "content_signature": "501ab28664573147505f2cd1a63ef4a73b9491ff438d50fe09ca1643429aed5b",
+      "content_signature": "14e2983a23593b1922f46a5f61dbf85fe76c4a6a5010640ab68c0481ce02dd8b",
       "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
       "application_start": "2026-11-30",
       "schedule_source": "official_detail_html",
@@ -1548,7 +1645,7 @@
       "deadline": "",
       "open_state": "일정 확인",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "일정 확인 중",
       "is_gangseo": false,
       "keywords": [
@@ -1587,7 +1684,7 @@
       "deadline": "",
       "open_state": "일정 확인",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "일정 확인 중",
       "is_gangseo": false,
       "keywords": [],
@@ -1657,7 +1754,7 @@
       "deadline": "",
       "open_state": "일정 확인",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "일정 확인 중",
       "is_gangseo": false,
       "keywords": [
@@ -1699,7 +1796,7 @@
       "deadline": "",
       "open_state": "일정 확인",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "일정 확인 중",
       "is_gangseo": false,
       "keywords": [],
@@ -2630,7 +2727,7 @@
       "deadline": "2026-10-16",
       "open_state": "마감",
       "event": "신규",
-      "change": "동일",
+      "change": "수집오류-이전값유지",
       "status_text": "접수마감",
       "is_gangseo": false,
       "keywords": [
@@ -3095,8 +3192,8 @@
       "published_at": "",
       "deadline": "",
       "open_state": "일정 확인",
-      "event": "수정",
-      "change": "수정",
+      "event": "신규",
+      "change": "동일",
       "status_text": "일정 확인 중",
       "is_gangseo": false,
       "keywords": [
@@ -3134,8 +3231,8 @@
       "published_at": "",
       "deadline": "",
       "open_state": "일정 확인",
-      "event": "수정",
-      "change": "수정",
+      "event": "신규",
+      "change": "동일",
       "status_text": "일정 확인 중",
       "is_gangseo": false,
       "keywords": [],
@@ -3173,8 +3270,8 @@
       "published_at": "",
       "deadline": "2026-12-07",
       "open_state": "접수중",
-      "event": "수정",
-      "change": "수정",
+      "event": "신규",
+      "change": "동일",
       "status_text": "",
       "is_gangseo": false,
       "keywords": [],
@@ -3193,7 +3290,7 @@
         "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=313227",
         "kind": "official_notice_body",
         "excerpt": "접수기간 : 2026.11.24.(화) ~ 2026.12.07.(월)",
-        "verified_at": "2026-12-01T07:33:08"
+        "verified_at": "2026-12-02T01:04:10"
       },
       "sh_schedule_version": 1,
       "naver_detail": null,

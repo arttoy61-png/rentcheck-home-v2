@@ -3,16 +3,16 @@
   "collection": {
     "schema_version": 1,
     "status": "success",
-    "attempted_at": "2026-12-01T09:23:54+00:00",
-    "last_success_at": "2026-12-01T09:23:54+00:00",
-    "snapshot_sha256": "e0c55caa1967798b9ebb95022c108089302390a53bf40e77b8dcd3b7d5be0442",
+    "attempted_at": "2026-12-02T02:12:58+00:00",
+    "last_success_at": "2026-12-02T02:12:58+00:00",
+    "snapshot_sha256": "f1b8c6857f8829e7c9637a8ad237442d0528f9906bb4a027ca7979f4b4a74126",
     "snapshot_changed": true,
     "expected_partitions": 144,
     "succeeded_partitions": 144,
     "cache_policy": "recent_two_months_live; older_months_may_use_cache"
   },
-  "generated_at": "2026-12-01T20:11:14+09:00",
-  "data_until": "2026-11-30",
+  "generated_at": "2026-12-02T12:58:46+09:00",
+  "data_until": "2026-12-01",
   "source": "국토교통부 실거래가 공개시스템",
   "scope": "서울특별시 강서구",
   "jeonse_ratio": null,
@@ -26,27 +26,23 @@
       "complex_id": "7f87c3f5"
     },
     {
-      "dong": "방화동",
-      "name": "방화5",
-      "area_m2": 33,
-      "amount_eok": 5.3,
-      "date": "2026.11.25",
-      "complex_id": "38d0233d"
+      "dong": "등촌동",
+      "name": "등촌센트럴르씨엘",
+      "area_m2": 45,
+      "amount_eok": 6.3,
+      "date": "2026.11.28",
+      "complex_id": "64037f31"
     },
     {
-      "dong": "내발산동",
-      "name": "새신아",
-      "area_m2": 76,
-      "amount_eok": 6.05,
-      "date": "2026.11.25",
-      "complex_id": "d24034d0"
+      "dong": "염창동",
+      "name": "롯데캐슬",
+      "area_m2": 84,
+      "amount_eok": 13.8,
+      "date": "2026.11.27",
+      "complex_id": "3e4ec373"
     }
   ],
   "monthly_trend": [
-    {
-      "month": "2026-06",
-      "count": 370
-    },
     {
       "month": "2026-07",
       "count": 393
@@ -65,7 +61,11 @@
     },
     {
       "month": "2026-11",
-      "count": 165
+      "count": 180
+    },
+    {
+      "month": "2026-12",
+      "count": 0
     }
   ]
 }
