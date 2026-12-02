@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-02T03:58:46+00:00",
-  "source_generated_at": "2026-12-02T01:04:19",
+  "generated_at": "2026-12-02T16:31:22+00:00",
+  "source_generated_at": "2026-12-03T00:08:46",
   "source_status": {
     "LH": {
       "count": 4,
@@ -21,7 +21,7 @@
       ],
       "fresh_count": 4,
       "carried_count": 14,
-      "failure_streak": 204
+      "failure_streak": 205
     },
     "SH": {
       "count": 18,
@@ -30,7 +30,7 @@
     "SEOUL": {
       "count": 41,
       "errors": [],
-      "excluded_noise": 16
+      "excluded_noise": 21
     },
     "SOCO": {
       "count": 35,
@@ -66,7 +66,7 @@
       "deadline": "",
       "open_state": "일정 확인",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "일정 확인 중",
       "is_gangseo": false,
       "keywords": [],
@@ -106,7 +106,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -935,7 +935,7 @@
       "deadline": "2026-12-01",
       "open_state": "마감",
       "event": "수정",
-      "change": "수정",
+      "change": "동일",
       "status_text": "접수마감",
       "is_gangseo": false,
       "keywords": [
@@ -3290,7 +3290,7 @@
         "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=313227",
         "kind": "official_notice_body",
         "excerpt": "접수기간 : 2026.11.24.(화) ~ 2026.12.07.(월)",
-        "verified_at": "2026-12-02T01:04:10"
+        "verified_at": "2026-12-03T00:08:36"
       },
       "sh_schedule_version": 1,
       "naver_detail": null,
