@@ -3,16 +3,16 @@
   "collection": {
     "schema_version": 1,
     "status": "success",
-    "attempted_at": "2026-12-03T07:08:39+00:00",
-    "last_success_at": "2026-12-03T07:08:39+00:00",
-    "snapshot_sha256": "24828b6456e06665562e434911821774eb524096550ca45f16eec4c496ff1eb9",
+    "attempted_at": "2026-12-03T20:33:27+00:00",
+    "last_success_at": "2026-12-03T20:33:27+00:00",
+    "snapshot_sha256": "ce786f36cc393c862e36a99d70568a3fa1dc45e10a5ec35613585c0321676e9f",
     "snapshot_changed": true,
     "expected_partitions": 144,
     "succeeded_partitions": 144,
     "cache_policy": "recent_two_months_live; older_months_may_use_cache"
   },
-  "generated_at": "2026-12-03T17:42:27+09:00",
-  "data_until": "2026-12-02",
+  "generated_at": "2026-12-04T05:48:11+09:00",
+  "data_until": "2026-12-03",
   "source": "국토교통부 실거래가 공개시스템",
   "scope": "서울특별시 강서구",
   "jeonse_ratio": null,
@@ -34,12 +34,12 @@
       "complex_id": "8b52eb4e"
     },
     {
-      "dong": "화곡동",
-      "name": "드림시드아파트1차",
-      "area_m2": 40,
-      "amount_eok": 3.25,
-      "date": "2026.12.01",
-      "complex_id": "86dbbc4d"
+      "dong": "방화동",
+      "name": "마곡중앙하이츠아파트",
+      "area_m2": 51,
+      "amount_eok": 7.5,
+      "date": "2026.12.02",
+      "complex_id": "6d74f926"
     }
   ],
   "monthly_trend": [
@@ -61,11 +61,11 @@
     },
     {
       "month": "2026-11",
-      "count": 196
+      "count": 202
     },
     {
       "month": "2026-12",
-      "count": 3
+      "count": 4
     }
   ]
 }
