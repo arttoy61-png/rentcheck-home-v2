@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-04T11:15:16+00:00",
-  "source_generated_at": "2026-12-04T18:43:04",
+  "generated_at": "2026-12-05T02:43:32+00:00",
+  "source_generated_at": "2026-12-05T05:50:05",
   "source_status": {
     "LH": {
       "count": 8,
@@ -21,16 +21,16 @@
       ],
       "fresh_count": 8,
       "carried_count": 14,
-      "failure_streak": 207
+      "failure_streak": 208
     },
     "SH": {
-      "count": 19,
+      "count": 18,
       "errors": []
     },
     "SEOUL": {
       "count": 51,
       "errors": [],
-      "excluded_noise": 19
+      "excluded_noise": 20
     },
     "SOCO": {
       "count": 45,
@@ -43,20 +43,20 @@
       "source_url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json"
     },
     "TOTAL": {
-      "count": 77,
+      "count": 76,
       "duplicates_removed": 4,
       "excluded_non_housing": 1,
       "excluded_outside_seoul": 0,
-      "published_count": 87
+      "published_count": 86
     }
   },
-  "recruitment_count": 79,
+  "recruitment_count": 78,
   "items": [
     {
       "id": "SH:seq:314336",
       "agency": "SH",
       "agency_group": "SH",
-      "title": "NEW [청년형] 특화형 매입임대주택(금천구) 입주자 모집 공고(운영기관 : 사단법인 가치있는누림)",
+      "title": "[청년형] 특화형 매입임대주택(금천구) 입주자 모집 공고(운영기관 : 사단법인 가치있는누림)",
       "housing_types": [
         "매입임대"
       ],
@@ -67,8 +67,8 @@
       "published_at": "2026-12-04",
       "deadline": "",
       "open_state": "일정 확인",
-      "event": "신규",
-      "change": "신규",
+      "event": "수정",
+      "change": "수정",
       "status_text": "일정 확인 중",
       "is_gangseo": false,
       "keywords": [
@@ -77,7 +77,7 @@
       ],
       "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314336",
       "source": "SH 공식 주택임대 게시판",
-      "content_signature": "d579e36cc12382faef9fceabd69a79b34c52503964343b80fea2807a304436d4",
+      "content_signature": "0db881a92c2729f9679193b7afa98626b07ced5d5e6c29170175d4d61858cc01",
       "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
       "published_source": "official_list_registration",
       "notice_kind": "recruitment",
@@ -2365,15 +2365,15 @@
       "region": "서울특별시",
       "published_at": "2026-11-19",
       "deadline": "2026-12-04",
-      "open_state": "마감임박",
-      "event": "신규",
-      "change": "동일",
-      "status_text": "공고중",
+      "open_state": "마감",
+      "event": "수정",
+      "change": "수정",
+      "status_text": "접수마감",
       "is_gangseo": false,
       "keywords": [],
       "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021109&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
       "source": "LH청약플러스 실제 공고표",
-      "content_signature": "3b8f0f3e7491e222568c06d7a6f3cee3068f93ac918fbcd87ba6ff89004a09d2",
+      "content_signature": "414a40b5c4594892e480bbef88ce3576d70e89aa2e3ee7fe14e908fd27577007",
       "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
       "application_start": "2026-11-30",
       "schedule_source": "official_detail_html",
@@ -2381,88 +2381,6 @@
       "route": "/public-housing/notices/lh-2015122300021109/",
       "official_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021109&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
-    },
-    {
-      "id": "SHYOUTH:0cd5bfb3b4735bd98140",
-      "agency": "SH",
-      "agency_group": "SH",
-      "title": "2026년 마포구 신혼부부,청년(수요자맞춤형)주택 잔여세대 입주자 모집 공고",
-      "housing_types": [
-        "기타임대"
-      ],
-      "audiences": [
-        "청년",
-        "신혼부부"
-      ],
-      "region": "서울",
-      "published_at": "2026-11-18",
-      "deadline": "",
-      "open_state": "일정 확인",
-      "event": "신규",
-      "change": "동일",
-      "status_text": "일정 확인 중",
-      "is_gangseo": false,
-      "keywords": [
-        "청년",
-        "신혼"
-      ],
-      "url": "https://youth.seoul.go.kr/api/sh/list.do?key=2309250014#none",
-      "source": "청년몽땅 SH 공고목록",
-      "content_signature": "996839803991b326e515926a1f9e76f165de961a382d73f4ff522e85a40a4abc",
-      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
-      "notice_kind": "recruitment",
-      "application_start": "",
-      "schedule_type": "unknown",
-      "deadline_precision": "unknown",
-      "schedule_source": "unknown",
-      "schedule_note": "신청기간은 공식 공고문 확인이 필요합니다.",
-      "application_windows": [],
-      "schedule_evidence": {},
-      "sh_schedule_version": 1,
-      "naver_detail": null,
-      "route": "/public-housing/notices/shyouth-0cd5bfb3b4735bd98140/",
-      "official_url": "https://youth.seoul.go.kr/api/sh/list.do?key=2309250014#none",
-      "official_link_label": "기관 공고목록에서 확인 →",
-      "indexable": false
-    },
-    {
-      "id": "SHYOUTH:bc1b30898a58725ef365",
-      "agency": "SH",
-      "agency_group": "SH",
-      "title": "동작구 홀몸어르신(수요자맞춤형)주택 잔여세대 입주자 모집 공고",
-      "housing_types": [
-        "기타임대"
-      ],
-      "audiences": [
-        "고령자"
-      ],
-      "region": "서울",
-      "published_at": "2026-11-16",
-      "deadline": "",
-      "open_state": "일정 확인",
-      "event": "신규",
-      "change": "동일",
-      "status_text": "일정 확인 중",
-      "is_gangseo": false,
-      "keywords": [],
-      "url": "https://youth.seoul.go.kr/api/sh/list.do?key=2309250014#none",
-      "source": "청년몽땅 SH 공고목록",
-      "content_signature": "ef113bbcf0a7c904df3eaff40ef04d41dd082ffddbf463c36c79a8a6f9499e04",
-      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
-      "notice_kind": "recruitment",
-      "application_start": "",
-      "schedule_type": "unknown",
-      "deadline_precision": "unknown",
-      "schedule_source": "unknown",
-      "schedule_note": "신청기간은 공식 공고문 확인이 필요합니다.",
-      "application_windows": [],
-      "schedule_evidence": {},
-      "sh_schedule_version": 1,
-      "naver_detail": null,
-      "route": "/public-housing/notices/shyouth-bc1b30898a58725ef365/",
-      "official_url": "https://youth.seoul.go.kr/api/sh/list.do?key=2309250014#none",
-      "official_link_label": "기관 공고목록에서 확인 →",
       "indexable": false
     },
     {
@@ -3358,6 +3276,43 @@
       "indexable": false
     },
     {
+      "id": "SHYOUTH:1f4bd36cd85fe4c83b57",
+      "agency": "SH",
+      "agency_group": "SH",
+      "title": "[정정] 고덕강일지구 3단지 토지임대부 분양주택 입주자모집공고",
+      "housing_types": [
+        "기타임대"
+      ],
+      "audiences": [],
+      "region": "서울",
+      "published_at": "2026-10-16",
+      "deadline": "",
+      "open_state": "일정 확인",
+      "event": "수정",
+      "change": "신규",
+      "status_text": "일정 확인 중",
+      "is_gangseo": false,
+      "keywords": [],
+      "url": "https://youth.seoul.go.kr/api/sh/list.do?key=2309250014#none",
+      "source": "청년몽땅 SH 공고목록",
+      "content_signature": "1951df0a56717269275ff6efded74adaaabadf2348450dd837376b4a69625859",
+      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
+      "notice_kind": "recruitment",
+      "application_start": "",
+      "schedule_type": "unknown",
+      "deadline_precision": "unknown",
+      "schedule_source": "unknown",
+      "schedule_note": "신청기간은 공식 공고문 확인이 필요합니다.",
+      "application_windows": [],
+      "schedule_evidence": {},
+      "sh_schedule_version": 1,
+      "naver_detail": null,
+      "route": "/public-housing/notices/shyouth-1f4bd36cd85fe4c83b57/",
+      "official_url": "https://youth.seoul.go.kr/api/sh/list.do?key=2309250014#none",
+      "official_link_label": "기관 공고목록에서 확인 →",
+      "indexable": false
+    },
+    {
       "id": "LH:panId:2015122300020843",
       "agency": "LH",
       "agency_group": "LH",
@@ -3879,8 +3834,8 @@
       "published_at": "",
       "deadline": "",
       "open_state": "일정 확인",
-      "event": "수정",
-      "change": "수정",
+      "event": "신규",
+      "change": "동일",
       "status_text": "일정 확인 중",
       "is_gangseo": false,
       "keywords": [
@@ -3978,7 +3933,7 @@
         "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=313227",
         "kind": "official_notice_body",
         "excerpt": "접수기간 : 2026.11.24.(화) ~ 2026.12.07.(월)",
-        "verified_at": "2026-12-04T18:42:52"
+        "verified_at": "2026-12-05T05:49:55"
       },
       "sh_schedule_version": 1,
       "naver_detail": null,

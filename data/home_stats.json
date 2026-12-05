@@ -3,16 +3,16 @@
   "collection": {
     "schema_version": 1,
     "status": "success",
-    "attempted_at": "2026-12-03T20:33:27+00:00",
-    "last_success_at": "2026-12-03T20:33:27+00:00",
-    "snapshot_sha256": "ce786f36cc393c862e36a99d70568a3fa1dc45e10a5ec35613585c0321676e9f",
+    "attempted_at": "2026-12-05T02:27:06+00:00",
+    "last_success_at": "2026-12-05T02:27:06+00:00",
+    "snapshot_sha256": "f6555cd19a8e775f1d0b10af85bbe6a2271abcfc833e603b63ead5cf4d36691b",
     "snapshot_changed": true,
     "expected_partitions": 144,
     "succeeded_partitions": 144,
     "cache_policy": "recent_two_months_live; older_months_may_use_cache"
   },
-  "generated_at": "2026-12-04T20:15:17+09:00",
-  "data_until": "2026-12-03",
+  "generated_at": "2026-12-05T11:43:33+09:00",
+  "data_until": "2026-12-04",
   "source": "국토교통부 실거래가 공개시스템",
   "scope": "서울특별시 강서구",
   "jeonse_ratio": null,
@@ -61,7 +61,7 @@
     },
     {
       "month": "2026-11",
-      "count": 202
+      "count": 210
     },
     {
       "month": "2026-12",
