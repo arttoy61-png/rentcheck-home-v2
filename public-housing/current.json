@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05T03:48:35+00:00",
-  "source_generated_at": "2026-12-05T11:57:06",
+  "generated_at": "2026-12-05T16:06:51+00:00",
+  "source_generated_at": "2026-12-05T20:56:41",
   "source_status": {
     "LH": {
       "count": 8,
@@ -21,7 +21,7 @@
       ],
       "fresh_count": 8,
       "carried_count": 14,
-      "failure_streak": 209
+      "failure_streak": 210
     },
     "SH": {
       "count": 18,
@@ -3933,7 +3933,7 @@
         "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=313227",
         "kind": "official_notice_body",
         "excerpt": "접수기간 : 2026.11.24.(화) ~ 2026.12.07.(월)",
-        "verified_at": "2026-12-05T11:56:52"
+        "verified_at": "2026-12-05T20:56:27"
       },
       "sh_schedule_version": 1,
       "naver_detail": null,
