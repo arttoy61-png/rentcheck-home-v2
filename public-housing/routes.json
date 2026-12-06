@@ -1,12 +1,21 @@
 {
-  "generated_at": "2026-12-05T18:01:24+00:00",
-  "source_generated_at": "2026-12-05T20:56:41",
+  "generated_at": "2026-12-06T01:56:27+00:00",
+  "source_generated_at": "2026-12-06T05:30:01",
   "source_recruitment_count": 78,
-  "recruitment_count": 78,
-  "duplicate_count": 0,
-  "generated_count": 78,
-  "redirect_count": 0,
-  "duplicate_groups": [],
+  "recruitment_count": 77,
+  "duplicate_count": 1,
+  "generated_count": 77,
+  "redirect_count": 1,
+  "duplicate_groups": [
+    {
+      "canonical_id": "SH:seq:313843",
+      "ids": [
+        "SHYOUTH:11a7af68d6aa234b64c7",
+        "SH:seq:313843"
+      ],
+      "route": "/public-housing/notices/sh-313843/"
+    }
+  ],
   "routes": {
     "SH:seq:309337": "/public-housing/sh-happy-housing-2026-2/",
     "SH:seq:309403": "/public-housing/sh-long-vacant-purchase-2026-2/",
@@ -35,11 +44,11 @@
     "SH:seq:314244": "/public-housing/notices/sh-314244/",
     "SH:seq:314144": "/public-housing/notices/sh-314144/",
     "SHYOUTH:11a7af68d6aa234b64c7": "/public-housing/notices/sh-313843/",
+    "SH:seq:313843": "/public-housing/notices/sh-313843/",
     "SHYOUTH:7e4992c0a5e80d57b365": "/public-housing/notices/shyouth-7e4992c0a5e80d57b365/",
     "SHYOUTH:e5557495bfabd7d2bb95": "/public-housing/notices/shyouth-e5557495bfabd7d2bb95/",
     "SHYOUTH:db49a71539fdb015a17d": "/public-housing/notices/shyouth-db49a71539fdb015a17d/",
     "SHYOUTH:1f4bd36cd85fe4c83b57": "/public-housing/notices/shyouth-1f4bd36cd85fe4c83b57/",
-    "SH:seq:313843": "/public-housing/notices/sh-313843/",
     "SH:seq:314150": "/public-housing/notices/sh-314150/",
     "SH:seq:313610": "/public-housing/notices/sh-313610/",
     "SOCOS:boardId:6727": "/public-housing/notices/socos-boardid-6727/",
