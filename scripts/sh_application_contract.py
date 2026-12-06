@@ -87,13 +87,21 @@ def evidenced_deadline_at(item):
     dates need scoped review rather than a scalar deadline.
     """
     evidence = item.get('schedule_evidence') or {}
-    if not isinstance(evidence, dict) or item.get('schedule_source') != 'official_detail_html' or evidence.get('kind') != 'official_notice_body':
+    if not isinstance(evidence, dict):
+        return ''
+    origin = (item.get('schedule_source'), evidence.get('kind'))
+    pdf = origin == ('verified_official_pdf', 'official_notice_pdf')
+    if origin != ('official_detail_html', 'official_notice_body') and not pdf:
+        return ''
+    if pdf and (type(evidence.get('page')) is not int or evidence['page'] < 1):
         return ''
     if evidence.get('url') != (item.get('official_url') or item.get('url')):
         return ''
     try:
         url = urlsplit(evidence.get('url') or '')
         if url.scheme != 'https' or url.hostname not in {'www.i-sh.co.kr', 'i-sh.co.kr'}:
+            return ''
+        if pdf and (not url.path.endswith('/view.do') or parse_qs(url.query).get('seq') != [str(item.get('id') or '').removeprefix('SH:seq:')] or not re.fullmatch(r'SH:seq:\d+', str(item.get('id') or ''))):
             return ''
     except ValueError:
         return ''

@@ -152,10 +152,10 @@ def merge_source_items(source_items: list[dict], supplements: list[dict]) -> lis
     }
     for item in supplements:
         item_id = str(item.get('id') or '')
-        patch = {key: value for key, value in item.items() if key != 'supplement_note'}
+        patch = {key: value for key, value in item.items() if key not in {'supplement_note', 'existing_only'}}
         if item_id and item_id in positions:
             merged[positions[item_id]].update(patch)
-        else:
+        elif not item.get('existing_only'):
             merged.append(dict(patch))
             if item_id:
                 positions[item_id] = len(merged) - 1
@@ -216,6 +216,11 @@ def sh_alias_key(item: dict) -> tuple | None:
     return (re.sub(r'\s+', '', title), published.isoformat(), start.isoformat(), end.isoformat())
 
 
+# Same 11/25 long-term deposit-support notice on 청년몽땅 and SH.
+# Bind only this verified alias, never infer it from a partial title.
+VERIFIED_SH_ALIASES = {'SHYOUTH:11a7af68d6aa234b64c7': 'SH:seq:313843'}
+
+
 def dedupe_recruitments(items: list[dict]) -> tuple[list[dict], dict[str, list[str]]]:
     groups: dict[str, dict] = {}
     members: dict[str, list[str]] = {}
@@ -228,10 +233,14 @@ def dedupe_recruitments(items: list[dict]) -> tuple[list[dict], dict[str, list[s
         if key and sh_detail_identity(item):
             identities.setdefault(key, set()).add(str(item['id']))
 
+    official_ids = {str(i['id']) for i in items if sh_detail_identity(i) and i.get('schedule_source') == 'verified_official_pdf'}
     for item in items:
         key = ('sh-id', str(item.get('id') or '') or id(item)) if has_schedule_contract(item) else duplicate_key(item)
         alias_key = sh_alias_key(item)
-        if alias_key and len(identities.get(alias_key, set())) == 1:
+        verified_alias = VERIFIED_SH_ALIASES.get(str(item.get('id') or ''))
+        if verified_alias in official_ids:
+            key = ('sh-id', verified_alias)
+        elif alias_key and len(identities.get(alias_key, set())) == 1:
             key = ('sh-alias', alias_key)
         elif alias_key and len(identities.get(alias_key, set())) > 1:
             key = ('ambiguous-sh', str(item.get('id') or ''))
@@ -359,7 +368,7 @@ def lead_text(item: dict) -> str:
         if item['schedule_type'] == 'rolling':
             return '상시모집 공고이며 정해진 최종 접수마감일은 없습니다. 조기 마감될 수 있으므로 운영기관에 현재 모집 여부와 접수방법을 확인하세요.'
         if item['schedule_type'] == 'windows':
-            return '공식 공고에서 확인한 신청기간과 시각은 아래 일정표를 확인하세요.' if is_soco(item) else '대상·접수방법별 신청기간이 다릅니다. 조건부 일정은 시행 여부를 확인해야 하며 서로 떨어진 접수창 사이를 신청 가능 기간으로 보면 안 됩니다.'
+            return '공식 공고에서 확인한 신청기간과 시각은 아래 일정표를 확인하세요.' if is_soco(item) or len(item['application_windows']) == 1 else '대상·접수방법별 신청기간이 다릅니다. 조건부 일정은 시행 여부를 확인해야 하며 서로 떨어진 접수창 사이를 신청 가능 기간으로 보면 안 됩니다.'
         if item['schedule_type'] == 'single' and item.get('deadline_at'):
             return f'공식 공고에서 확인한 접수 마감은 {fmt_date(item.get("deadline"))} {deadline_clock(item)} (한국시간)입니다. 시작시각과 실제 접수방법은 공식 공고를 확인하세요.'
         if item['schedule_type'] == 'single' and item.get('deadline_precision') == 'date':

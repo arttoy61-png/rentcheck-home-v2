@@ -15,8 +15,14 @@
   function withheld(item,type='unknown'){return {...item,application_start:'',deadline:'',application_windows:[],schedule_type:type,open_state:type==='not_applicable'?'해당 없음':'일정 확인',status_text:type==='not_applicable'?'신규 접수 대상 아님':'일정 확인 중'}}
   function evidencedDeadlineAt(item){
     const e=item.schedule_evidence;
-    if(!e||item.schedule_source!=='official_detail_html'||e.kind!=='official_notice_body'||e.url!==(item.official_url||item.url))return'';
-    try{const u=new URL(e.url);if(u.protocol!=='https:'||!['www.i-sh.co.kr','i-sh.co.kr'].includes(u.hostname))return''}catch(_){return''}
+    if(!e||e.url!==(item.official_url||item.url))return'';
+    const pdf=item.schedule_source==='verified_official_pdf'&&e.kind==='official_notice_pdf';
+    if(!(item.schedule_source==='official_detail_html'&&e.kind==='official_notice_body')&&!pdf)return'';
+    if(pdf&&(!Number.isInteger(e.page)||e.page<1))return'';
+    try{const u=new URL(e.url);if(u.protocol!=='https:'||!['www.i-sh.co.kr','i-sh.co.kr'].includes(u.hostname))return'';
+      const id=String(item.id||'').match(/^SH:seq:(\d+)$/),seq=u.searchParams.getAll('seq');
+      if(pdf&&(!id||!u.pathname.endsWith('/view.do')||seq.length!==1||seq[0]!==id[1]))return'';
+    }catch(_){return''}
     const day=String.raw`(20\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})\s*\.?\s*(?:\([월화수목금토일]\))?\s*`;
     const m=String(e.excerpt||'').match(new RegExp(String.raw`^\s*(?:접수|신청)기간\s*[:：]\s*`+day+String.raw`[~～∼]\s*`+day+String.raw`(\d{1,2})(?::([0-5]\d)|시(?:\s*([0-5]?\d)분)?)\s*까지\s*\.?\s*$`));
     if(!m)return'';

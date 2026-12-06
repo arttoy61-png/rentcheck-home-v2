@@ -55,6 +55,29 @@ class SHContractTests(unittest.TestCase):
         self.assertNotIn('deadline_at', normalize_sh(bad))
         self.assertEqual(normalize_sh(bad)['deadline_precision'], 'date')
 
+    def test_live_sh_schedule_repairs(self):
+        config = json.loads((ROOT/'public-housing/source-supplements.json').read_text())
+        ids = ('SH:seq:314336', 'SH:seq:313843')
+        patches = [row for row in config['items'] if row['id'] in ids]
+        rows = [{'id': r['id'], 'agency': 'SH', 'url': r['schedule_evidence']['url']} for r in patches]
+        merged = generator.merge_source_items(rows, patches)
+        a, b = map(normalize_sh, merged)
+        self.assertEqual(generator.merge_source_items([], patches), [])
+        self.assertEqual(a['deadline_at'], '2026-12-08T18:00:00+09:00')
+        self.assertNotIn('start_at', a)
+        self.assertNotIn('deadline_at', normalize_sh({**a, 'id': 'SH:seq:314337'}))
+        self.assertNotIn('deadline_at', normalize_sh({**a, 'schedule_evidence': {**a['schedule_evidence'], 'page': 0}}))
+        self.assertEqual(sh_state(a, now=datetime.fromisoformat('2026-12-08T18:00:00+09:00')), '접수 마감')
+        self.assertEqual(b['application_windows'][0]['start_at'], '2026-12-14T10:00:00+09:00')
+        self.assertEqual(b['application_windows'][0]['end_at'], '2026-12-16T17:00:00+09:00')
+        self.assertIn('12/14 10:00~12/16 17:00', sh_rows(b)[0][1])
+        alias = {'id':'SHYOUTH:11a7af68d6aa234b64c7','agency':'SH','url':'https://youth.seoul.go.kr/api/sh/list.do?key=2309250014#none'}
+        for inputs in ([a,b,alias], [alias,a,b]):
+            unique, mapping = generator.dedupe_recruitments(inputs)
+            self.assertEqual({r['id'] for r in unique},set(ids))
+            self.assertIn(alias['id'],mapping[b['id']])
+        self.assertEqual(generator.dedupe_recruitments([alias])[0],[alias])
+
     def test_verified_single(self):
         x = normalize_sh(FIXTURES['single'])
         self.assertEqual((x['application_start'],x['deadline']), ('2026-10-02','2026-10-03'))

@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-09-18",
-  "note": "Official LH notices temporarily supplemented when the upstream public-housing feed misses them. The generator ignores a supplement once the same notice ID appears upstream.",
+  "updated_at": "2026-12-06",
+  "note": "공식 원문으로 확인한 누락 공고와 확인된 개별 필드를 보완합니다. 기존 공고 ID가 있으면 기재한 필드만 덮어씁니다.",
   "items": [
     {
       "id": "LH:panId:2015122300020753",
@@ -133,6 +133,55 @@
       "classification_note": "LH청약플러스 공식 모집공고 기준 보완 항목입니다.",
       "editorial_ready": false,
       "supplement_note": "LH 공식 공고일·공고 상태를 확인하고, 접수기간은 공고 첨부 일정 대조값으로 보완했습니다."
+    },
+    {
+      "id": "SH:seq:314336",
+      "existing_only": true,
+      "notice_kind": "recruitment",
+      "application_start": "2026-12-07",
+      "deadline": "2026-12-08",
+      "schedule_type": "single",
+      "deadline_precision": "minute",
+      "schedule_source": "verified_official_pdf",
+      "schedule_evidence": {
+        "kind": "official_notice_pdf",
+        "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314336",
+        "page": 4,
+        "excerpt": "신청기간: 2026.12.07. ~ 2026.12.08. 18:00까지"
+      },
+      "application_windows": [],
+      "schedule_note": "12월 7일 접수 시작 시각은 공고에 명시되지 않았습니다. 신청서와 증빙서류를 공고에 적힌 방식으로 제출해야 합니다.",
+      "supplement_note": "SH 314336 공식 첨부 PDF 4쪽 신청절차 표. 표 안의 연도와 날짜·시각을 한 줄로 정리."
+    },
+    {
+      "id": "SH:seq:313843",
+      "existing_only": true,
+      "title": "2026년 제2차 보증금지원형 장기안심주택 입주자 모집공고",
+      "published_at": "2026-11-25",
+      "notice_kind": "recruitment",
+      "application_start": "",
+      "deadline": "",
+      "schedule_type": "windows",
+      "deadline_precision": "minute",
+      "schedule_source": "verified_official_pdf",
+      "schedule_evidence": {
+        "kind": "official_notice_pdf",
+        "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=313843"
+      },
+      "application_windows": [
+        {
+          "label": "온라인 청약",
+          "start": "2026-12-14",
+          "end": "2026-12-16",
+          "precision": "minute",
+          "start_at": "2026-12-14T10:00:00+09:00",
+          "end_at": "2026-12-16T17:00:00+09:00",
+          "conditional": false,
+          "restricted": false
+        }
+      ],
+      "schedule_note": "12월 24일까지 우체국 소인 기준으로 보내는 서류 일정은 온라인 접수 마감과 별개입니다.",
+      "supplement_note": "SH 313843 공식 첨부 입주자 모집공고의 공급절차 및 일정."
     }
   ]
 }
