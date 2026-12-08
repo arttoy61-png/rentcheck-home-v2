@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-08T07:52:11+00:00",
-  "source_generated_at": "2026-12-08T13:24:56",
+  "generated_at": "2026-12-08T19:19:16+00:00",
+  "source_generated_at": "2026-12-09T03:21:23",
   "source_status": {
     "LH": {
       "count": 9,
@@ -21,7 +21,7 @@
       ],
       "fresh_count": 9,
       "carried_count": 14,
-      "failure_streak": 217
+      "failure_streak": 218
     },
     "SH": {
       "count": 20,
@@ -33,11 +33,11 @@
       "excluded_noise": 15
     },
     "SOCO": {
-      "count": 45,
+      "count": 46,
       "errors": [],
       "pages": 6,
       "status": "정상",
-      "latest_published_at": "2026-12-03",
+      "latest_published_at": "2026-12-08",
       "lookback_start": "2026-11-01",
       "unknown_schedule_count": 0,
       "source_url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json"
@@ -45,13 +45,72 @@
     "TOTAL": {
       "count": 80,
       "duplicates_removed": 3,
-      "excluded_non_housing": 4,
+      "excluded_non_housing": 3,
       "excluded_outside_seoul": 0,
-      "published_count": 87
+      "published_count": 88
     }
   },
-  "recruitment_count": 69,
+  "recruitment_count": 70,
   "items": [
+    {
+      "id": "SOCOS:boardId:6930",
+      "agency": "서울시 청년안심주택",
+      "agency_group": "SEOUL",
+      "title": "[민간임대] 교대역 도무스서초 최초모집공고",
+      "housing_types": [
+        "안심주택"
+      ],
+      "audiences": [
+        "청년"
+      ],
+      "region": "서울 서초구",
+      "published_at": "2026-12-08",
+      "deadline": "",
+      "open_state": "대상별 일정 확인",
+      "event": "신규",
+      "change": "신규",
+      "status_text": "대상별 일정 확인",
+      "is_gangseo": false,
+      "keywords": [
+        "청년",
+        "안심주택"
+      ],
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6930&menuNo=400008",
+      "source": "서울시 청년안심주택",
+      "content_signature": "d141ad4790ded3e6cf6a7ff65b1a61c254252db8d7d00f687a37619d511475a2",
+      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
+      "notice_kind": "recruitment",
+      "application_start": "",
+      "application_start_at": "2026-12-16T09:00:00+09:00",
+      "application_windows": [
+        {
+          "label": "청약신청",
+          "start": "2026-12-16",
+          "end": "2026-12-20",
+          "start_at": "2026-12-16T09:00:00+09:00",
+          "end_at": "2026-12-20T23:00:00+09:00",
+          "precision": "minute",
+          "conditional": false,
+          "restricted": false,
+          "condition": ""
+        }
+      ],
+      "schedule_type": "windows",
+      "deadline_precision": "minute",
+      "schedule_source": "official_detail_html",
+      "schedule_note": "공식 본문: 청약신청 : ‘26. 12. 16. (수) 09:00 ~ 12. 20. (일) 23:00",
+      "schedule_evidence": {
+        "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6930&menuNo=400008",
+        "kind": "official_notice_body",
+        "excerpt": "청약신청 : ‘26. 12. 16. (수) 09:00 ~ 12. 20. (일) 23:00"
+      },
+      "source_id": "SOCO",
+      "naver_detail": null,
+      "route": "/public-housing/notices/socos-boardid-6930/",
+      "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6930&menuNo=400008",
+      "official_link_label": "공식 모집공고 원문 →",
+      "indexable": false
+    },
     {
       "id": "SH:seq:314237",
       "agency": "SH",
@@ -65,8 +124,8 @@
       "published_at": "2026-12-07",
       "deadline": "2026-12-18",
       "open_state": "접수중",
-      "event": "수정",
-      "change": "수정",
+      "event": "신규",
+      "change": "동일",
       "status_text": "",
       "is_gangseo": true,
       "keywords": [
@@ -88,7 +147,7 @@
         "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314237",
         "kind": "official_notice_body",
         "excerpt": "신청기간: 2026. 12. 7 ~ 2026. 12. 18",
-        "verified_at": "2026-12-08T13:24:22"
+        "verified_at": "2026-12-09T03:20:56"
       },
       "sh_schedule_version": 1,
       "naver_detail": null,
@@ -111,7 +170,7 @@
       "deadline": "2026-09-02",
       "open_state": "마감",
       "event": "수정",
-      "change": "신규",
+      "change": "동일",
       "status_text": "접수마감",
       "is_gangseo": false,
       "keywords": [
@@ -194,7 +253,7 @@
       "deadline": "2026-12-16",
       "open_state": "접수예정",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "공고중",
       "is_gangseo": false,
       "keywords": [
@@ -230,7 +289,7 @@
       "deadline": "2026-12-16",
       "open_state": "접수예정",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "공고중",
       "is_gangseo": false,
       "keywords": [
@@ -266,7 +325,7 @@
       "deadline": "2026-12-16",
       "open_state": "접수예정",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "공고중",
       "is_gangseo": false,
       "keywords": [
@@ -302,7 +361,7 @@
       "deadline": "2026-12-16",
       "open_state": "접수예정",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "공고중",
       "is_gangseo": false,
       "keywords": [
@@ -395,8 +454,8 @@
       "published_at": "2026-12-03",
       "deadline": "",
       "open_state": "대상별 일정 확인",
-      "event": "신규",
-      "change": "동일",
+      "event": "수정",
+      "change": "수정",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -405,7 +464,7 @@
       ],
       "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6928&menuNo=400008",
       "source": "서울시 청년안심주택",
-      "content_signature": "8514b460918d86ab733c195151f061dfba0f49eca47165a5f93ee7db7c73c636",
+      "content_signature": "bac97231d74ad486c5236b3043629c83ba36ff1bed0ce25c0c6df47aa17e64e9",
       "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
       "notice_kind": "recruitment",
       "application_start": "",
@@ -426,11 +485,11 @@
       "schedule_type": "windows",
       "deadline_precision": "minute",
       "schedule_source": "official_detail_html",
-      "schedule_note": "공식 본문: 청약신청 : ‘26. 12. 04.(금) 10:00 ~ 12. 07. (월) 10:00",
+      "schedule_note": "공식 본문: 청약신청 : ‘26. 12. 04. (금) 10:00 ~ 12. 07. (월) 10:00",
       "schedule_evidence": {
         "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6928&menuNo=400008",
         "kind": "official_notice_body",
-        "excerpt": "청약신청 : ‘26. 12. 04.(금) 10:00 ~ 12. 07. (월) 10:00"
+        "excerpt": "청약신청 : ‘26. 12. 04. (금) 10:00 ~ 12. 07. (월) 10:00"
       },
       "source_id": "SOCO",
       "naver_detail": null,
@@ -984,7 +1043,7 @@
       "deadline": "2026-12-15",
       "open_state": "접수예정",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "공고중",
       "is_gangseo": false,
       "keywords": [
@@ -1600,7 +1659,7 @@
       "deadline": "2026-12-01",
       "open_state": "마감",
       "event": "수정",
-      "change": "신규",
+      "change": "동일",
       "status_text": "접수마감",
       "is_gangseo": false,
       "keywords": [
@@ -2345,7 +2404,7 @@
       "deadline": "2026-12-04",
       "open_state": "마감",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "접수마감",
       "is_gangseo": false,
       "keywords": [],
@@ -3307,7 +3366,7 @@
       "deadline": "2026-10-15",
       "open_state": "마감",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "",
       "is_gangseo": false,
       "keywords": [
@@ -3350,7 +3409,7 @@
       "deadline": "2026-10-15",
       "open_state": "마감",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "",
       "is_gangseo": false,
       "keywords": [
@@ -3534,7 +3593,7 @@
       "deadline": "",
       "open_state": "일정 확인",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "일정 확인 중",
       "is_gangseo": false,
       "keywords": [
