@@ -905,29 +905,30 @@ toolDialog.addEventListener('click', event => {
       </div></details>
     </section>
     <section id="ys-input" class="ys-card" hidden>
-      <div class="ys-head"><h2 tabindex="-1">해당하는 항목을 골라 주세요</h2><button class="ys-link" data-step="rank">순위 변경</button></div>
+      <div class="ys-head"><h2 tabindex="-1">해당하는 항목을 골라 주세요</h2><button class="ys-link" id="ys-change-rank" type="button" aria-controls="ys-rank">순위 변경</button></div>
       <p id="ys-current"></p>
       <div id="ys-checks"></div>
       <details><summary>항목별 인정 조건</summary><div id="ys-conditions" class="ys-help"></div></details>
       <label class="ys-pay-label" for="ys-pay">청약통장 납입인정회차</label>
-      <select id="ys-pay"><option value="">선택해 주세요</option><option value="0">6회 미만</option><option value="1">6~11회</option><option value="2">12~23회</option><option value="3">24회 이상</option><option value="x">잘 모르겠어요</option></select>
-      <button class="ys-primary" data-step="result">내 가점 보기</button>
+      <select id="ys-pay"><option value="">선택해 주세요</option><option value="0">6회 미만 · 통장 없음</option><option value="1">6~11회</option><option value="2">12~23회</option><option value="3">24회 이상</option><option value="x">잘 모르겠어요</option></select>
+      <p id="ys-pay-error" class="ys-note" role="alert" hidden>청약통장 납입인정횟수를 확인해 주세요.</p>
+      <button class="ys-primary" type="button" data-step="result">내 점수 결과 보기</button>
     </section>
     <section id="ys-result" class="ys-card" hidden>
       <h2 id="ys-result-title" tabindex="-1"></h2>
       <div class="ys-scores">
-        <div class="ys-score-card"><b>LH</b><strong id="ys-lh"></strong><small>서울 청년매입 3차</small></div>
+        <div class="ys-score-card"><b>LH</b><strong id="ys-lh"></strong><small>서울 청년매입 4차</small></div>
         <div class="ys-score-card"><b>SH</b><strong id="ys-sh"></strong><small><span>청년매입 1차</span> · <span>안심 2차</span></small></div>
       </div>
-      <p id="ys-partial">청약통장 회차 미확인 · 청약 가점을 제외한 합계예요.</p>
+      <p id="ys-partial" hidden>LH 중복 가점은 공고문에 합산 기준이 명시되지 않아 점수를 확정하지 않았어요.</p>
       <p class="ys-note">같은 순위 안에서 비교하는 참고 가점입니다. 신청 자격과 동점 기준은 신청할 공고에서 확인하세요.</p>
-      <details id="ys-break"><summary>내 점수가 이렇게 나온 이유</summary><ul id="ys-rows"></ul></details>
+      <details id="ys-break"><summary>내 점수 자세히 보기</summary><ul id="ys-rows"></ul></details>
       <button class="ys-primary" data-step="input">입력한 조건 수정</button>
       <button class="ys-link" id="ys-reset">처음부터 계산</button>
     </section>
     <details class="ys-sources"><summary>계산에 사용한 공고 3건</summary><div class="ys-help">
-      확인한 공고: <a href="https://www.i-sh.co.kr/app/com/util/htmlConverter.do?brd_id=GS0401&amp;seq=306214&amp;data_tp=A&amp;file_seq=5" target="_blank" rel="noopener noreferrer">SH 2026년 1차 청년매입 27쪽</a> · <a href="https://www.i-sh.co.kr/app/com/util/htmlConverter.do?brd_id=GS0401&amp;seq=309925&amp;data_tp=A&amp;file_seq=1" target="_blank" rel="noopener noreferrer">SH 2026년 2차 청년안심 34쪽</a> · <a href="https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=26&amp;ccrCnntSysDsCd=03&amp;mi=1026&amp;panId=2015122300020759&amp;uppAisTpCd=13" target="_blank" rel="noopener noreferrer">LH 서울 2026년 3차 4쪽</a><br>
-      LH는 기존 계산방식(복지가점 최대 3점·장애는 본인 우선)을 유지한 참고값입니다. 여러 자격이 겹치면 신청 공고의 중복 인정 기준을 확인하세요.
+      확인한 공고: <a href="https://www.i-sh.co.kr/app/com/util/htmlConverter.do?brd_id=GS0401&amp;seq=306214&amp;data_tp=A&amp;file_seq=5" target="_blank" rel="noopener noreferrer">SH 2026년 1차 청년매입 27쪽</a> · <a href="https://www.i-sh.co.kr/app/com/util/htmlConverter.do?brd_id=GS0401&amp;seq=309925&amp;data_tp=A&amp;file_seq=1" target="_blank" rel="noopener noreferrer">SH 2026년 2차 청년안심 34쪽</a> · <a href="https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69762607" target="_blank" rel="noopener noreferrer">LH 서울 2026년 4차 4쪽</a><br>
+      LH 4차에서 중복 합산이 확인되지 않는 조합은 점수를 확정하지 않아요.
     </div></details>
   </div>
 </main>
@@ -938,33 +939,35 @@ toolDialog.addEventListener('click', event => {
   var LABEL={susub:'생계·의료·주거급여 수급',single_parent:'지원대상 한부모',income50_2:'소득 50% 이하',income50_3:'소득 50% 이하',parent_nohouse:'부모 무주택',dis_self:'본인 장애',dis_parent:'부모 장애'};
   var PT={susub:3,single_parent:3,income50_2:3,income50_3:3,parent_nohouse:2,dis_self:2,dis_parent:1};
 function compute(){
-    var base=0,rows=[],unknownPay=false,benefitSH=0,benefitLH=0;
+    var base=0,rows=[],unknownPay=false,benefitSH=0,benefitLH=0,ambiguousBenefit=false;
     if(rank==='1'){
       if(picks.susub)benefitSH+=PT.susub;
       if(picks.single_parent)benefitSH+=PT.single_parent;
-      // Preserve the existing LH grouped-benefit calculation; the LH-only input never adds SH points.
-      if(picks.susub||picks.single_parent||picks.lh_benefit)benefitLH=PT.susub;
-      if(benefitSH||benefitLH){
+      var lhRecipient=!!(picks.susub||picks.lh_benefit);
+      var lhSingleParent=!!picks.single_parent;
+      // The LH notice states each value but does not specify this combination.
+      ambiguousBenefit=lhRecipient&&lhSingleParent;
+      if(!ambiguousBenefit)benefitLH=(lhRecipient?PT.susub:0)+(lhSingleParent?PT.single_parent:0);
+      if(benefitSH||benefitLH||ambiguousBenefit){
         var benefitLabels=[];
         if(picks.susub)benefitLabels.push(LABEL.susub);
         if(picks.single_parent)benefitLabels.push(LABEL.single_parent);
-        if(picks.lh_benefit)benefitLabels.push('LH 추가 수급조건');
-        rows.push([benefitLabels.join(' · '),'LH +'+benefitLH+' / SH +'+benefitSH,'special']);
+        if(picks.lh_benefit)benefitLabels.push('LH 수급자 세부 조건');
+        rows.push([benefitLabels.join(' · '),(ambiguousBenefit?'LH 확인 필요':'LH +'+benefitLH)+' / SH +'+benefitSH,'special']);
       }
     }
     else if(rank==='2'){if(picks.income50_2){base+=PT.income50_2;rows.push([LABEL.income50_2,PT.income50_2]);}}
     else if(rank==='3'){if(picks.income50_3){base+=PT.income50_3;rows.push([LABEL.income50_3,PT.income50_3]);}}
     if(picks.parent_nohouse){base+=PT.parent_nohouse;rows.push([LABEL.parent_nohouse,PT.parent_nohouse]);}
-    // 장애: 본인·부모 둘 다 체크 가능. SH=합산, LH=본인 우선(택일)
+    // SH applies verified additive scores; LH combinations require confirmation.
     var dSelf=!!picks.dis_self, dParent=!!picks.dis_parent, disBoth=false;
     var disSH=0, disLH=0;
     if(dSelf){disSH+=PT.dis_self;}
     if(dParent){disSH+=PT.dis_parent;}
-    if(dSelf){disLH+=PT.dis_self;}
-    else if(dParent){disLH+=PT.dis_parent;}
-    if(dSelf&&dParent){disBoth=true;}
+    disBoth=dSelf&&dParent;
+    if(!disBoth){if(dSelf)disLH=PT.dis_self;else if(dParent)disLH=PT.dis_parent;}
     if(dSelf&&dParent){
-      rows.push(['장애 가점','LH +2 / SH +3','special']);
+      rows.push(['장애 가점','LH 확인 필요 / SH +3','special']);
     }else{
       if(dSelf){rows.push([LABEL.dis_self,PT.dis_self]);}
       if(dParent){rows.push([LABEL.dis_parent,PT.dis_parent]);}
@@ -972,11 +975,11 @@ function compute(){
     if(pay===null||pay==='x'){unknownPay=true;}
     else if(pay!==null&&pay>0){base+=pay;rows.push(['청약통장 ('+({3:'24회 이상',2:'12회 이상 24회 미만',1:'6회 이상 12회 미만'}[pay])+')',pay]);}
     // 최종 점수: SH=base+disSH, LH=base+disLH
-    var totalSH=base+disSH+benefitSH, totalLH=base+disLH+benefitLH;
+    var totalSH=base+disSH+benefitSH, totalLH=(ambiguousBenefit||disBoth)?null:base+disLH+benefitLH;
     return {total:totalSH, totalSH:totalSH, totalLH:totalLH, disBoth:disBoth, scoreDiff:totalLH!==totalSH, benefitSH:benefitSH, benefitLH:benefitLH, rows:rows, unknownPay:unknownPay};
   }
 
-  const items = {"susub": ["생계·의료·주거급여 수급자 가점", "본인 또는 본인과 동일 세대인 부모가 해당 급여를 받는 경우"], "single_parent": ["지원대상 한부모가족 가점", "신청자 본인의 한부모가족 증명서가 발급되는 경우"], "lh_benefit": ["LH에서만 인정되는 수급자 가점", "교육급여 수급 또는 30세 미만 신청자의 별도 세대 수급 부모 등, 해당 공고의 수급 가점 조건을 충족한 경우. SH 점수에는 더하지 않습니다."], "income50_2": ["본인+부모 합산 소득이 기준의 50% 이하", "2026년 50% 기준(월, 세금 공제 전): 1인 2,669,354원 · 2인 3,519,762원 · 3인 4,084,215원"], "income50_3": ["본인 소득이 기준의 50% 이하", "2026년 50% 기준(월, 세금 공제 전): 1인 2,669,354원 · 본인 소득만 봅니다"], "parent_nohouse": ["부모가 무주택", "모집공고일 기준 부모가 무주택인 경우 (공고의 부모 인정 범위 확인)"], "dis_self": ["본인 장애 가점", "본인 명의 장애인등록증이 있는 경우"], "dis_parent": ["부모 장애 가점", "부모 중 장애인등록증이 있는 경우"]};
+  const items = {"susub": ["생계·의료·주거급여 수급자 가점", "본인 또는 본인과 동일 세대인 부모가 해당 급여를 받는 경우"], "single_parent": ["지원대상 한부모가족 가점", "신청자 본인의 한부모가족 증명서가 발급되는 경우"], "lh_benefit": ["교육급여 등 LH 수급자 조건", "LH 4차에서 인정하는 수급자 조건입니다. 다른 수급자 항목과 별개로 3점을 더 받는다는 뜻은 아니에요."], "income50_2": ["본인+부모 합산 소득이 기준의 50% 이하", "2026년 50% 기준(월, 세금 공제 전): 1인 2,669,354원 · 2인 3,519,762원 · 3인 4,084,215원"], "income50_3": ["본인 소득이 기준의 50% 이하", "LH 4차: 본인 월평균소득 2,669,354원 이하이면 가점 3점. 3순위 신청 자격과는 별개예요."], "parent_nohouse": ["부모가 무주택", "모집공고일 기준 부모가 무주택인 경우 (공고의 부모 인정 범위 확인)"], "dis_self": ["본인 장애 가점", "본인 명의 장애인등록증이 있는 경우"], "dis_parent": ["부모 장애 가점", "부모 중 장애인등록증이 있는 경우"]};
   const groups = {'1':['susub','single_parent','lh_benefit'],'2':['income50_2'],'3':['income50_3']};
   const stepIds = ['rank','input','result'];
   function switchStep(id, focus = true) {
@@ -988,7 +991,7 @@ function compute(){
     });
     if (focus) {
       by(id).querySelector('h2').focus({preventScroll:true});
-      window.scrollTo({top:0,behavior:'instant'});
+      window.scrollTo({top:0,behavior:'auto'});
     }
   }
   function renderInputs() {
@@ -1007,21 +1010,47 @@ function compute(){
     }));
     if (rank === '1') {
       const note = document.createElement('p');
-      note.textContent = 'LH 추가 수급조건은 서울 3차 공고 사례에 적용됩니다. 교육급여만으로 1순위가 확정되지는 않습니다. 중복 인정은 신청할 회차에서 확인하세요.';
+      note.textContent = 'LH의 교육급여 인정은 수급자 가점 조건입니다. 교육급여만으로 1순위 자격이 확정되는 것은 아니에요.';
       by('conditions').append(note);
     }
     by('pay').value = pay === null ? '' : String(pay);
+    by('pay-error').hidden = true;
+    by('pay').removeAttribute('aria-invalid');
   }
   function result() {
     const r = compute();
     by('result-title').textContent = rank + '순위 공고별 참고 가점';
-    by('lh').textContent = r.totalLH + '점'; by('sh').textContent = r.totalSH + '점';
-    by('partial').hidden = !r.unknownPay;
-    const rows = r.rows.length ? r.rows : [['선택한 가점 항목 없음',0]];
-    by('rows').replaceChildren(...rows.map(([name,points,style]) => {
-      const li = document.createElement('li'), amount = document.createElement('b');
-      amount.textContent = style === 'special' ? points : points + '점';
-      li.append(name,amount);return li;
+    by('lh').textContent = r.totalLH === null ? '중복 확인 필요' : r.totalLH + '점';
+    by('sh').textContent = r.totalSH + '점';
+    by('partial').hidden = r.totalLH !== null;
+    const rows = r.rows.map(([name,points,kind]) => {
+      let reason = '선택한 항목을 반영했어요.';
+      if (name === '부모 무주택') reason = '부모 무주택 가점은 1·2·3순위에 적용돼요.';
+      else if (name === '소득 50% 이하') reason = rank === '3'
+        ? '본인 월평균소득이 1인 기준 2,669,354원 이하라고 선택했어요. 신청 자격과는 별개의 가점입니다.'
+        : '본인과 부모의 월평균소득을 합쳐 가구원 수별 50% 기준 이하라고 선택했어요.';
+      else if (name === '장애 가점') reason = '본인·부모 두 항목을 선택했어요. LH는 중복 인정 여부를 확인해야 해요.';
+      else if (name.startsWith('청약통장')) reason = '선택한 납입인정회차에 해당하는 점수예요.';
+      else if (kind === 'special') reason = points.includes('확인 필요') ? 'LH는 두 자격의 합산 여부를 확인해야 해요.' : '신청 순위에 해당하는 수급자·한부모 항목을 기준으로 계산했어요.';
+      return [name,kind === 'special' ? points : '+' + points + '점',reason];
+    });
+    if (rank === '1') {
+      if (!picks.susub && !picks.lh_benefit) rows.push(['수급자 가점','0점','해당 항목을 체크하지 않았어요.']);
+      if (!picks.single_parent) rows.push(['지원대상 한부모가족','0점','해당 항목을 체크하지 않았어요.']);
+    } else if (!picks[rank === '2' ? 'income50_2' : 'income50_3']) {
+      rows.push(['소득 가점','0점', rank === '3'
+        ? '해당 항목을 체크하지 않았어요. 본인 월평균소득 2,669,354원 이하면 3점(이번 LH 4차 기준)이며, 신청 자격과는 별개예요.'
+        : '해당 항목을 체크하지 않았어요. 2순위는 본인과 부모의 합산 소득을 가구원 수별 가점 기준과 비교해요.']);
+    }
+    if (!picks.parent_nohouse) rows.push(['부모 무주택','0점','해당 항목을 체크하지 않았어요.']);
+    if (!picks.dis_self) rows.push(['본인 장애','0점','해당 항목을 체크하지 않았어요.']);
+    if (!picks.dis_parent) rows.push(['부모 장애','0점','해당 항목을 체크하지 않았어요.']);
+    if (pay === 0) rows.push(['청약통장','0점','6회 미만 또는 통장 없음으로 선택했어요.']);
+    by('rows').replaceChildren(...rows.map(([name,points,reason]) => {
+      const li = document.createElement('li'), desc = document.createElement('span'), hint = document.createElement('small'), amount = document.createElement('b');
+      desc.style.minWidth = '0';
+      hint.textContent = reason; hint.style.cssText = 'display:block;margin-top:3px;font-size:12px;font-weight:400;line-height:1.5';
+      amount.textContent = points; desc.append(name,hint); li.append(desc,amount);return li;
     }));
     by('break').open = false;
   }
@@ -1032,8 +1061,19 @@ function compute(){
       rank = b.dataset.rank;
       screen.querySelectorAll('[data-rank]').forEach(option => option.setAttribute('aria-pressed',String(option.dataset.rank === rank)));
       renderInputs(); switchStep('input');
+    } else if (b.id === 'ys-change-rank') {
+      switchStep('rank');
     } else if (b.dataset.step) {
-      if (b.dataset.step === 'result') result();
+      if (b.dataset.step === 'result') {
+        if (pay === null || pay === 'x') {
+          by('pay-error').hidden = false;
+          by('pay').setAttribute('aria-invalid','true');
+          window.alert('청약통장 납입인정횟수를 확인해 주세요.');
+          by('pay').focus();
+          return;
+        }
+        result();
+      }
       switchStep(b.dataset.step);
     } else if (b.id === 'ys-reset') {
       rank = null; pay = null; picks = {};
@@ -1046,6 +1086,7 @@ function compute(){
   by('pay').addEventListener('change',e => {
     const v = e.target.value;
     pay = v === '' ? null : v === 'x' ? 'x' : Number(v);
+    if(pay!==null && pay!=='x'){by('pay-error').hidden=true;by('pay').removeAttribute('aria-invalid');}
   });
   switchStep('rank',false);
 })();
