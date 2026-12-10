@@ -109,7 +109,7 @@
       "route": "/public-housing/notices/socos-boardid-6933/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6933&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6935",
@@ -168,7 +168,7 @@
       "route": "/public-housing/notices/socos-boardid-6935/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6935&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6934",
@@ -227,7 +227,7 @@
       "route": "/public-housing/notices/socos-boardid-6934/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6934&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6931",
@@ -286,7 +286,7 @@
       "route": "/public-housing/notices/socos-boardid-6931/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6931&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6932",
@@ -345,7 +345,7 @@
       "route": "/public-housing/notices/socos-boardid-6932/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6932&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SH:seq:314746",
@@ -386,7 +386,7 @@
       "route": "/public-housing/notices/sh-314746/",
       "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314746",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SH:seq:314619",
@@ -424,7 +424,7 @@
       "route": "/public-housing/notices/sh-314619/",
       "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314619",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6930",
@@ -483,7 +483,7 @@
       "route": "/public-housing/notices/socos-boardid-6930/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6930&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SH:seq:314237",
@@ -528,7 +528,7 @@
       "route": "/public-housing/notices/sh-314237/",
       "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314237",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "LH:panId:2015122300020605",
@@ -560,7 +560,7 @@
       "route": "/public-housing/notices/lh-2015122300020605/",
       "official_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020605&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SH:seq:314336",
@@ -609,7 +609,7 @@
       "route": "/public-housing/notices/sh-314336/",
       "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314336",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "LH:panId:2015122300021160",
@@ -644,7 +644,7 @@
       "route": "/public-housing/notices/lh-2015122300021160/",
       "official_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "LH:panId:2015122300021157",
@@ -680,7 +680,7 @@
       "route": "/public-housing/notices/lh-2015122300021157/",
       "official_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021157&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "LH:panId:2015122300021156",
@@ -716,7 +716,7 @@
       "route": "/public-housing/notices/lh-2015122300021156/",
       "official_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "LH:panId:2015122300021163",
@@ -752,7 +752,7 @@
       "route": "/public-housing/notices/lh-2015122300021163/",
       "official_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6926",
@@ -811,7 +811,7 @@
       "route": "/public-housing/notices/socos-boardid-6926/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6926&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6928",
@@ -870,7 +870,7 @@
       "route": "/public-housing/notices/socos-boardid-6928/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6928&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6925",
@@ -929,7 +929,7 @@
       "route": "/public-housing/notices/socos-boardid-6925/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6925&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6923",
@@ -988,7 +988,7 @@
       "route": "/public-housing/notices/socos-boardid-6923/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6923&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6920",
@@ -1047,7 +1047,7 @@
       "route": "/public-housing/notices/socos-boardid-6920/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6920&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6922",
@@ -1106,7 +1106,7 @@
       "route": "/public-housing/notices/socos-boardid-6922/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6922&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6929",
@@ -1165,7 +1165,7 @@
       "route": "/public-housing/notices/socos-boardid-6929/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6929&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6927",
@@ -1224,7 +1224,7 @@
       "route": "/public-housing/notices/socos-boardid-6927/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6927&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6921",
@@ -1283,7 +1283,7 @@
       "route": "/public-housing/notices/socos-boardid-6921/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6921&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6924",
@@ -1342,7 +1342,7 @@
       "route": "/public-housing/notices/socos-boardid-6924/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6924&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6917",
@@ -1401,7 +1401,7 @@
       "route": "/public-housing/notices/socos-boardid-6917/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6917&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "LH:panId:2015122300021145",
@@ -1433,7 +1433,7 @@
       "route": "/public-housing/notices/lh-2015122300021145/",
       "official_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021145&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6889",
@@ -1492,7 +1492,7 @@
       "route": "/public-housing/notices/socos-boardid-6889/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6889&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6887",
@@ -1551,7 +1551,7 @@
       "route": "/public-housing/notices/socos-boardid-6887/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6887&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6883",
@@ -1610,7 +1610,7 @@
       "route": "/public-housing/notices/socos-boardid-6883/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6883&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6884",
@@ -1669,7 +1669,7 @@
       "route": "/public-housing/notices/socos-boardid-6884/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6884&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6882",
@@ -1728,7 +1728,7 @@
       "route": "/public-housing/notices/socos-boardid-6882/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6882&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6881",
@@ -1787,7 +1787,7 @@
       "route": "/public-housing/notices/socos-boardid-6881/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6881&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6886",
@@ -1846,7 +1846,7 @@
       "route": "/public-housing/notices/socos-boardid-6886/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6886&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6885",
@@ -1905,7 +1905,7 @@
       "route": "/public-housing/notices/socos-boardid-6885/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6885&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SH:seq:313843",
@@ -1958,7 +1958,7 @@
       "route": "/public-housing/notices/sh-313843/",
       "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=313843",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6833",
@@ -2017,7 +2017,7 @@
       "route": "/public-housing/notices/socos-boardid-6833/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6833&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "LH:panId:2015122300021131",
@@ -2049,7 +2049,7 @@
       "route": "/public-housing/notices/lh-2015122300021131/",
       "official_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021131&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6796",
@@ -2111,7 +2111,7 @@
       "route": "/public-housing/notices/socos-boardid-6796/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6796&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6797",
@@ -2170,7 +2170,7 @@
       "route": "/public-housing/notices/socos-boardid-6797/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6797&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6803",
@@ -2232,7 +2232,7 @@
       "route": "/public-housing/notices/socos-boardid-6803/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6803&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6800",
@@ -2294,7 +2294,7 @@
       "route": "/public-housing/notices/socos-boardid-6800/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6800&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6804",
@@ -2356,7 +2356,7 @@
       "route": "/public-housing/notices/socos-boardid-6804/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6804&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6798",
@@ -2418,7 +2418,7 @@
       "route": "/public-housing/notices/socos-boardid-6798/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6798&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6805",
@@ -2477,7 +2477,7 @@
       "route": "/public-housing/notices/socos-boardid-6805/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6805&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6802",
@@ -2539,7 +2539,7 @@
       "route": "/public-housing/notices/socos-boardid-6802/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6802&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6806",
@@ -2601,7 +2601,7 @@
       "route": "/public-housing/notices/socos-boardid-6806/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6806&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6801",
@@ -2663,7 +2663,7 @@
       "route": "/public-housing/notices/socos-boardid-6801/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6801&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6799",
@@ -2725,7 +2725,7 @@
       "route": "/public-housing/notices/socos-boardid-6799/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6799&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SHYOUTH:e5557495bfabd7d2bb95",
@@ -2762,7 +2762,7 @@
       "route": "/public-housing/notices/shyouth-e5557495bfabd7d2bb95/",
       "official_url": "https://youth.seoul.go.kr/api/sh/list.do?key=2309250014#none",
       "official_link_label": "기관 공고목록에서 확인 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "LH:panId:2015122300021109",
@@ -2792,7 +2792,7 @@
       "route": "/public-housing/notices/lh-2015122300021109/",
       "official_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021109&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6727",
@@ -2856,7 +2856,7 @@
       "route": "/public-housing/notices/socos-boardid-6727/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6727&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6726",
@@ -2918,7 +2918,7 @@
       "route": "/public-housing/notices/socos-boardid-6726/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6726&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6728",
@@ -2977,7 +2977,7 @@
       "route": "/public-housing/notices/socos-boardid-6728/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6728&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6725",
@@ -3039,7 +3039,7 @@
       "route": "/public-housing/notices/socos-boardid-6725/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6725&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6729",
@@ -3101,7 +3101,7 @@
       "route": "/public-housing/notices/socos-boardid-6729/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6729&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6731",
@@ -3163,7 +3163,7 @@
       "route": "/public-housing/notices/socos-boardid-6731/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6731&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6730",
@@ -3222,7 +3222,7 @@
       "route": "/public-housing/notices/socos-boardid-6730/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6730&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6732",
@@ -3284,7 +3284,7 @@
       "route": "/public-housing/notices/socos-boardid-6732/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6732&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6724",
@@ -3343,7 +3343,7 @@
       "route": "/public-housing/notices/socos-boardid-6724/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6724&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6721",
@@ -3402,7 +3402,7 @@
       "route": "/public-housing/notices/socos-boardid-6721/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6721&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6720",
@@ -3461,7 +3461,7 @@
       "route": "/public-housing/notices/socos-boardid-6720/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6720&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6722",
@@ -3520,7 +3520,7 @@
       "route": "/public-housing/notices/socos-boardid-6722/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6722&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6718",
@@ -3582,7 +3582,7 @@
       "route": "/public-housing/notices/socos-boardid-6718/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6718&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SOCOS:boardId:6719",
@@ -3645,7 +3645,7 @@
       "route": "/public-housing/notices/socos-boardid-6719/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6719&menuNo=400008",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SHYOUTH:db49a71539fdb015a17d",
@@ -3684,7 +3684,7 @@
       "route": "/public-housing/notices/shyouth-db49a71539fdb015a17d/",
       "official_url": "https://youth.seoul.go.kr/api/sh/list.do?key=2309250014#none",
       "official_link_label": "기관 공고목록에서 확인 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SHYOUTH:1f4bd36cd85fe4c83b57",
@@ -3721,7 +3721,7 @@
       "route": "/public-housing/notices/shyouth-1f4bd36cd85fe4c83b57/",
       "official_url": "https://youth.seoul.go.kr/api/sh/list.do?key=2309250014#none",
       "official_link_label": "기관 공고목록에서 확인 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SHYOUTH:23a63706ef0b942659cb",
@@ -3764,7 +3764,7 @@
       "route": "/public-housing/notices/shyouth-23a63706ef0b942659cb/",
       "official_url": "https://youth.seoul.go.kr/api/sh/list.do?key=2309250014#none",
       "official_link_label": "기관 공고목록에서 확인 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SHYOUTH:e14f796069d603741e53",
@@ -3807,7 +3807,7 @@
       "route": "/public-housing/notices/shyouth-e14f796069d603741e53/",
       "official_url": "https://youth.seoul.go.kr/api/sh/list.do?key=2309250014#none",
       "official_link_label": "기관 공고목록에서 확인 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "LH:panId:2015122300020753",
@@ -3841,7 +3841,7 @@
       "route": "/public-housing/notices/lh-2015122300020753/",
       "official_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=48&ccrCnntSysDsCd=03&mi=1026&panId=2015122300020753&uppAisTpCd=06",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "LH:panId:2015122300020759",
@@ -3876,7 +3876,7 @@
       "route": "/public-housing/notices/lh-2015122300020759/",
       "official_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=26&ccrCnntSysDsCd=03&mi=1026&panId=2015122300020759&uppAisTpCd=13",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "LH:panId:2015122300020749",
@@ -3914,7 +3914,7 @@
       "route": "/public-housing/notices/lh-2015122300020749/",
       "official_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=26&ccrCnntSysDsCd=03&mi=1026&panId=2015122300020749&uppAisTpCd=13",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "LH:panId:2015122300020750",
@@ -3951,7 +3951,7 @@
       "route": "/public-housing/notices/lh-2015122300020750/",
       "official_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=26&ccrCnntSysDsCd=03&mi=1026&panId=2015122300020750&uppAisTpCd=13",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SH:seq:312339",
@@ -3993,7 +3993,7 @@
       "route": "/public-housing/notices/sh-312339/",
       "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=312339",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SH:seq:314150",
@@ -4035,7 +4035,7 @@
       "route": "/public-housing/notices/sh-314150/",
       "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314150",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SH:seq:313610",
@@ -4072,7 +4072,7 @@
       "route": "/public-housing/notices/sh-313610/",
       "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=313610",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     },
     {
       "id": "SH:seq:314144",
@@ -4111,7 +4111,7 @@
       "route": "/public-housing/notices/sh-314144/",
       "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314144",
       "official_link_label": "공식 모집공고 원문 →",
-      "indexable": false
+      "indexable": true
     }
   ]
 }

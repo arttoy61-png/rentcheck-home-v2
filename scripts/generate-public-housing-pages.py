@@ -324,16 +324,8 @@ def state(item: dict) -> str:
 
 
 def indexable_auto_page(item: dict) -> bool:
-    """Keep thin/expired auto summaries out of search until they are useful."""
-    if item.get('editorial_ready') is True and direct_official_url(item):
-        return True
-    return bool(
-        direct_official_url(item)
-        and str(item.get('schedule_source') or '') == 'official_detail_html'
-        and parse_date(item.get('application_start'))
-        and parse_date(item.get('deadline'))
-        and state(item) != '접수 마감'
-    )
+    """Recruitment records remain eligible for search after applications close."""
+    return is_recruitment(item)
 
 
 def schedule_rows(item: dict) -> list[tuple[str, str]]:

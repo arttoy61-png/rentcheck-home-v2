@@ -44,17 +44,31 @@ def notice_path(route: str) -> Path | None:
     return NOTICE_ROOT / m.group(1) / 'index.html'
 
 
-def make_noindex(path: Path) -> None:
-    if not path.exists():
-        return
+def set_robots(path: Path, indexable: bool) -> None:
     text = path.read_text(encoding='utf-8')
-    changed = text.replace(
-        '<meta name="robots" content="index,follow">',
-        '<meta name="robots" content="noindex,follow">',
-        1,
+    policy = 'index,follow' if indexable else 'noindex,follow'
+    changed = re.sub(
+        r'<meta name="robots" content="(?:noindex|index),follow">',
+        f'<meta name="robots" content="{policy}">',
+        text, count=1,
     )
     if changed != text:
         path.write_text(changed, encoding='utf-8')
+
+
+def canonical_recruitment_page(path: Path, route: str) -> bool:
+    if not path.is_file():
+        return False
+    text = path.read_text(encoding='utf-8')
+    title = re.search(r'<h1>(.*?)</h1>', text, re.S)
+    return bool(
+        title
+        and '<meta http-equiv="refresh"' not in text
+        and 'Rent Check 공고 안내 · 공고 ID ' in text
+        and 'class="housing-hero"' in text
+        and f'<link rel="canonical" href="https://rent-check.kr{route}">' in text
+        and not is_non_recruitment({'title': html.unescape(title.group(1))})
+    )
 
 
 def retired_page(item: dict) -> str:
@@ -98,9 +112,9 @@ def retired_page(item: dict) -> str:
 '''
 
 
-def write_sitemap(items: list[dict]) -> None:
+def write_sitemap(items: list[dict], archived: list[str]) -> None:
     today = date.today().isoformat()
-    routes: dict[str, str] = {
+    routes: dict[str, str | None] = {
         '/public-housing/': today,
         '/public-housing/sh-happy-housing-2026-2/': today,
         '/public-housing/sh-long-vacant-purchase-2026-2/': today,
@@ -113,9 +127,13 @@ def write_sitemap(items: list[dict]) -> None:
         published = clean(item.get('published_at'))
         routes[route] = published[:10] if re.fullmatch(r'20\d{2}-\d{2}-\d{2}', published[:10]) else today
 
+    for route in archived:
+        routes.setdefault(route, None)
+
     body = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for route, lastmod in routes.items():
-        body.append(f'  <url><loc>https://rent-check.kr{html.escape(route)}</loc><lastmod>{lastmod}</lastmod></url>')
+        mod = f'<lastmod>{lastmod}</lastmod>' if lastmod else ''
+        body.append(f'  <url><loc>https://rent-check.kr{html.escape(route)}</loc>{mod}</url>')
     body.append('</urlset>')
     SITEMAP_PATH.write_text('\n'.join(body) + '\n', encoding='utf-8')
 
@@ -136,11 +154,11 @@ def main() -> None:
             continue
 
         route = clean(item.get('route'))
-        if route.startswith('/public-housing/notices/') and item.get('editorial_ready') is not True:
-            item['indexable'] = False
-            path = notice_path(route)
-            if path:
-                make_noindex(path)
+        path = notice_path(route)
+        if path:
+            item['indexable'] = canonical_recruitment_page(path, route)
+            if path.is_file():
+                set_robots(path, item['indexable'])
         kept.append(item)
 
     current['items'] = kept
@@ -167,21 +185,24 @@ def main() -> None:
 
     active_routes = {clean(item.get('route')) for item in kept}
     active_paths = {notice_path(route) for route in active_routes}
+    archived: list[str] = []
     if NOTICE_ROOT.exists():
-        for folder in NOTICE_ROOT.iterdir():
+        for folder in sorted(NOTICE_ROOT.iterdir()):
             if not folder.is_dir():
                 continue
             page = folder / 'index.html'
             if page in active_paths or not page.exists():
                 continue
-            text = page.read_text(encoding='utf-8')
-            if '<meta name="robots" content="index,follow">' in text:
-                make_noindex(page)
+            route = f'/public-housing/notices/{folder.name}/'
+            indexable = canonical_recruitment_page(page, route)
+            set_robots(page, indexable)
+            if indexable:
+                archived.append(route)
 
-    write_sitemap(kept)
+    write_sitemap(kept, archived)
     print(
         f'public housing quality gate: kept={len(kept)}, removed_non_recruitment={len(removed)}, '
-        f'indexable={sum(1 for item in kept if item.get("indexable"))}'
+        f'indexable={sum(1 for item in kept if item.get("indexable"))}, archived_indexable={len(archived)}'
     )
 
 
