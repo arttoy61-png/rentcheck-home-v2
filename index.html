@@ -448,7 +448,7 @@ function renderCatalog() {
   const items = [...catalogSource.querySelectorAll('a.calculator-card[href]')].map(a => {
     const url = new URL(a.href);
     const key = url.hash.slice(1) || url.pathname.split('/').filter(Boolean).pop();
-    const calculatorPreview = key !== 'redevelopment' && document.getElementById(key+'-screen')?.classList.contains('calc-suite');
+    const calculatorPreview = !['redevelopment', 'brokerage-fee'].includes(key) && document.getElementById(key+'-screen')?.classList.contains('calc-suite');
     if (['tenant-message', 'apartment', 'youth-score', 'neighborhood-price', 'rent-check', 'rent-vs-monthly'].includes(key) || calculatorPreview) {
       const target = new URL(location.href);
       for (const param of ['panel', 'id', 'area']) target.searchParams.delete(param);
@@ -1123,7 +1123,8 @@ function compute(){
     if (Object.hasOwn(views,key.split('?')[0]) && a.href === new URL('#'+key,base).href) return key;
     if ((a.origin === location.origin || a.origin === 'https://rent-check.kr')) {
       const path=a.pathname.replace(/\/$/,'');
-      if (path === '/tools/brokerage-fee' && new URLSearchParams(a.search).get('example') === 'housing-monthly') return 'brokerage-fee?example=housing-monthly';
+      // Keep canonical calculator links as full pages; existing #brokerage-fee URLs still work.
+      if (path === '/tools/brokerage-fee') return;
       if (path === '/tools/neighborhood-price') return 'neighborhood-price'+a.search;
       if (path === '/public-housing' && (!a.hash || a.hash === '#housingLatest')) {
         const params=new URLSearchParams(a.search);
