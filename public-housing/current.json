@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-11T00:42:37+00:00",
-  "source_generated_at": "2026-12-10T18:36:01",
+  "generated_at": "2026-12-11T10:43:47+00:00",
+  "source_generated_at": "2026-12-11T14:53:53",
   "source_status": {
     "LH": {
       "count": 9,
@@ -21,7 +21,7 @@
       ],
       "fresh_count": 9,
       "carried_count": 14,
-      "failure_streak": 221
+      "failure_streak": 222
     },
     "SH": {
       "count": 21,
@@ -30,7 +30,7 @@
     "SEOUL": {
       "count": 56,
       "errors": [],
-      "excluded_noise": 15
+      "excluded_noise": 16
     },
     "SOCO": {
       "count": 51,
@@ -68,7 +68,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -127,7 +127,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -186,7 +186,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -245,7 +245,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -304,7 +304,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -351,7 +351,7 @@
       "id": "SH:seq:314746",
       "agency": "SH",
       "agency_group": "SH",
-      "title": "NEW (유니버설하우징협동조합) 토지임대부 사회주택 유니버설하우징협동조합 화곡 입주자 모집공고",
+      "title": "(유니버설하우징협동조합) 토지임대부 사회주택 유니버설하우징협동조합 화곡 입주자 모집공고",
       "housing_types": [
         "기타임대"
       ],
@@ -360,8 +360,8 @@
       "published_at": "2026-12-10",
       "deadline": "",
       "open_state": "일정 확인",
-      "event": "신규",
-      "change": "신규",
+      "event": "수정",
+      "change": "수정",
       "status_text": "일정 확인 중",
       "is_gangseo": true,
       "keywords": [
@@ -370,7 +370,7 @@
       ],
       "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314746",
       "source": "SH 공식 주택임대 게시판",
-      "content_signature": "5bbb5eccbdabce91a3ca9d3f57ff51efb2fecb40e721591a0c55929565809755",
+      "content_signature": "d214d05c752942b99c062826a2acf29bd4d6f1dae7008a35474b9e7b33f5cc12",
       "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
       "published_source": "official_list_registration",
       "notice_kind": "recruitment",
@@ -521,7 +521,7 @@
         "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314237",
         "kind": "official_notice_body",
         "excerpt": "신청기간: 2026. 12. 7 ~ 2026. 12. 18",
-        "verified_at": "2026-12-10T18:35:24"
+        "verified_at": "2026-12-11T14:53:23"
       },
       "sh_schedule_version": 1,
       "naver_detail": null,
