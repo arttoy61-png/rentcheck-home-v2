@@ -3,20 +3,36 @@
   "collection": {
     "schema_version": 1,
     "status": "success",
-    "attempted_at": "2026-12-11T10:15:05+00:00",
-    "last_success_at": "2026-12-11T10:15:05+00:00",
-    "snapshot_sha256": "d8fc3cdde034932fc8617be919b471d8493cc3381cc6a8417efa92616a0d98d3",
-    "snapshot_changed": false,
+    "attempted_at": "2026-12-11T23:22:26+00:00",
+    "last_success_at": "2026-12-11T23:22:26+00:00",
+    "snapshot_sha256": "15af773e2de15d6d6d57d8cf71f3d09cef5243cd6c213a1d185caac699238155",
+    "snapshot_changed": true,
     "expected_partitions": 144,
     "succeeded_partitions": 144,
     "cache_policy": "recent_two_months_live; older_months_may_use_cache"
   },
-  "generated_at": "2026-12-11T20:46:41+09:00",
-  "data_until": "2026-12-10",
+  "generated_at": "2026-12-12T09:11:34+09:00",
+  "data_until": "2026-12-11",
   "source": "국토교통부 실거래가 공개시스템",
   "scope": "서울특별시 강서구",
   "jeonse_ratio": null,
   "recent_deals": [
+    {
+      "dong": "화곡동",
+      "name": "강서그랜드아이파크주상복합",
+      "area_m2": 118,
+      "amount_eok": 11.5,
+      "date": "2026.12.09",
+      "complex_id": "0f4d76e2"
+    },
+    {
+      "dong": "내발산동",
+      "name": "천우네오젠5차",
+      "area_m2": 71,
+      "amount_eok": 5.6,
+      "date": "2026.12.09",
+      "complex_id": "65c61624"
+    },
     {
       "dong": "마곡동",
       "name": "마곡현대아파트",
@@ -24,22 +40,6 @@
       "amount_eok": 9.4,
       "date": "2026.12.08",
       "complex_id": "c06c6766"
-    },
-    {
-      "dong": "등촌동",
-      "name": "등촌라인(조합)",
-      "area_m2": 59,
-      "amount_eok": 9.95,
-      "date": "2026.12.07",
-      "complex_id": "7b87793f"
-    },
-    {
-      "dong": "방화동",
-      "name": "방화4단지",
-      "area_m2": 135,
-      "amount_eok": 11.0,
-      "date": "2026.12.07",
-      "complex_id": "d0035e6d"
     }
   ],
   "monthly_trend": [
@@ -61,11 +61,11 @@
     },
     {
       "month": "2026-11",
-      "count": 248
+      "count": 253
     },
     {
       "month": "2026-12",
-      "count": 20
+      "count": 26
     }
   ]
 }
