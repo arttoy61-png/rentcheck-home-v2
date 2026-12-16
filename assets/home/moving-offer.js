@@ -16,6 +16,7 @@
              alt="이사피플 원룸·투룸 소형이사 견적 알아보기 (새 창)"
              width="600" height="130" style="display:block;width:100%;height:auto"
              referrerpolicy="no-referrer" loading="lazy" decoding="async">
+        ${placement === "home" ? '<span style="display:block;padding:7px 1px 0;color:#0d1f3c;font-size:14px;font-weight:700;line-height:1.5">원룸·투룸 이사비, 내 조건으로 견적 보기 (새 창)</span>' : ""}
       </a>
     `;
     const link = offer.querySelector('a');
