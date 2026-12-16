@@ -8,7 +8,7 @@
     offer.setAttribute('aria-label', '제휴 광고 · 이사피플');
     offer.style.cssText = 'box-sizing:border-box;max-width:630px;margin:16px auto;scroll-margin-bottom:90px;padding:14px;border:1px solid #d6dfe8;border-radius:13px;background:#fff;text-align:left;word-break:keep-all';
     offer.innerHTML = `
-      <p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:#33445b"><strong style="color:#0d1f3c">제휴 광고</strong> · 이사피플 견적 신청이 승인되면 렌트체크가 마케팅이즈로부터 수수료를 받습니다.</p>
+      <p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:#33445b"><strong style="color:#0d1f3c">제휴 광고</strong>${placement === 'home' ? '' : ' · 이사피플 견적 신청이 승인되면 렌트체크가 마케팅이즈로부터 수수료를 받습니다.'}</p>
       <a href="https://dbdbdeep.com/ma/link.php?lncd=S00281123AC06145488Q"
          target="_blank" rel="sponsored noopener" referrerpolicy="origin"
          style="display:block;max-width:600px;margin:auto;scroll-margin-bottom:90px">
