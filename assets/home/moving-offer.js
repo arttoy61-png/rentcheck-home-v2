@@ -17,7 +17,6 @@
              width="600" height="130" style="display:block;width:100%;height:auto"
              referrerpolicy="no-referrer" loading="lazy" decoding="async">
       </a>
-      <p style="margin:10px 0 0;font-size:14px;line-height:1.6;color:#33445b">제휴 기준: 20평 미만 원룸·투룸, 이사일까지 40일 미만. 단순 용달 제외 · 방문 견적 불가</p>
     `;
     const link = offer.querySelector('a');
     const banner = offer.querySelector('img');
