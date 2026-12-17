@@ -132,7 +132,7 @@
       const link = document.createElement('a');
       link.className = 'rc-promo';
       link.href = item.href;
-      link.target = '_blank';
+      link.target = '_top';
       link.rel = 'sponsored noopener';
       link.referrerPolicy = 'origin';
       link.innerHTML = `<span class="rc-copy"><small>12월 20일까지</small>${item.title}<span>기획전 보기　→</span></span>
@@ -159,18 +159,15 @@
   const offers = {
     kitchen: {
       label: '자취방 주방용품',
-      href: 'https://link.coupang.com/a/jxS5UjVOpM',
-      image: 'https://ads-partners.coupang.com/banners/1067972?trackingCode=AF3885044&subId=&traceId=V0-301-2b8ef06377ec8f50-I1067972&w=728&h=90'
+      href: 'https://link.coupang.com/a/jxS5UjVOpM'
     },
     interior: {
       label: '가구·홈인테리어',
-      href: 'https://link.coupang.com/a/jxTcg9F81I',
-      image: 'https://ads-partners.coupang.com/banners/1067971?trackingCode=AF3885044&subId=&traceId=V0-301-2f679fc6bd8f2e58-I1067971&w=728&h=90'
+      href: 'https://link.coupang.com/a/jxTcg9F81I'
     },
     appliances: {
       label: '가전·디지털',
-      href: 'https://link.coupang.com/a/jxS415U7VY',
-      image: 'https://ads-partners.coupang.com/banners/1067965?trackingCode=AF3885044&subId=&traceId=V0-301-5f9bd61900e673c0-I1067965&w=728&h=90'
+      href: 'https://link.coupang.com/a/jxS415U7VY'
     },
     boxes: {
       label: '이삿짐 포장용 코멧 이사박스',
@@ -184,58 +181,79 @@
     tenant: 'boxes', district: 'interior', ratio: 'appliances'
   };
 
+  const designs = {
+    kitchen: ['#fff1d5','#83360a','첫 자취에 필요한 냄비와 식기, 조리도구를 한곳에서 비교해 보세요.',
+      'M8 25h48M16 27v17q0 8 8 8h16q8 0 8-8V27M14 20h36M25 19v-5h14v5M24 33v8'],
+    interior: ['#dff5ed','#08574d','집 구조와 방 크기에 맞는 가구와 수납용품을 찾아보세요.',
+      'M14 31V20q0-6 6-6h24q6 0 6 6v11M19 39h26V31a6 6 0 0112 0v17H7V31a6 6 0 0112 0zM14 49v5M50 49v5M32 15v16'],
+    appliances: ['#e5edff','#183f91','입주 예산을 잡을 때 냉장고와 세탁기 가격도 비교해 보세요.',
+      'M14 7h36v50H14zM15 19h34M21 13h4M40 13h3M44 37a12 12 0 11-24 0 12 12 0 1124 0M21 37q5-5 11 0t11 0'],
+    boxes: ['#ffe5dc','#872f20','포장할 짐에 맞춰 박스 크기와 묶음 수량을 확인해 보세요.',
+      'M7 19 32 7l25 12v26L32 57 7 45zM7 19l25 12 25-12M32 31v26M20 13l25 12v10M14 37l9 4']
+  };
+  const captions = {
+    monthly: '월 주거비와 별도로 준비할 식기와 조리도구 가격을 비교해 보세요.',
+    conversion: '이사할 집에 맞는 수납장과 가구를 살펴보세요.',
+    registration: '등기 비용과 별도로 가구 구입 예산도 확인해 보세요.',
+    contribution: '분담금과 별도로 준비할 입주 가전 가격을 비교해 보세요.',
+    apartment: '관심 평형에 놓을 가구와 수납용품을 살펴보세요.'
+  };
+
   function relatedOffer(key, placement) {
-    const item = offers[topics[key]];
+    const category = topics[key] || key;
+    const item = offers[category];
+    const [bg,ink,summary,path] = designs[category];
     const box = document.createElement('aside');
     box.dataset.rcShop = placement;
-    box.setAttribute('aria-label', '쿠팡 파트너스 제휴 광고');
-    box.style.cssText = 'box-sizing:border-box;width:100%;max-width:758px;min-width:0;margin:20px auto;padding:14px;border:1px solid #dce3ec;border-radius:14px;background:white;text-align:left;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere';
+    box.setAttribute('aria-label','쿠팡 파트너스 제휴 광고');
+    box.style.cssText = 'box-sizing:border-box;width:100%;max-width:728px;min-width:0;margin:18px auto;text-align:left;word-break:keep-all;overflow-wrap:anywhere;line-height:1.5;font-family:Gmarket,sans-serif';
     box.innerHTML = `
-      <div style="font-size:12px;font-weight:700;color:#48586e">제휴 광고 · 쿠팡 파트너스</div>
-      <div style="margin:4px 0 10px;font-size:12px;color:#48586e">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
-      <a target="_blank" rel="sponsored noopener" referrerpolicy="origin" style="display:block;text-decoration:none;border:0;background:#f1f5fa;border-radius:10px;overflow:hidden;padding:0">
-        <span style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 14px;font-size:16px;font-weight:700;color:#0d1f3c">${item.label}
-          <span style="font-size:12px;color:#305580;white-space:nowrap">쿠팡에서 보기 ↗</span>
+      <div style="background:white;border-radius:12px 12px 0 0;padding:6px 10px;color:#42516a;font-size:12px;font-weight:500">제휴 광고 · 쿠팡 파트너스</div>
+      <a href="${item.href}" target="_top" rel="sponsored noopener" referrerpolicy="origin"
+         style="display:flex;align-items:center;gap:12px;text-decoration:none;background:${bg};border-radius:12px;padding:16px;box-sizing:border-box">
+        <span style="display:block;flex:1;min-width:0">
+          <span style="display:block;color:${ink};font-size:18px;font-weight:700;line-height:1.4">${item.label}</span>
+          <span style="display:block;margin:5px 0 10px;color:#24354c;font-size:14px;font-weight:500;line-height:1.55">${captions[key] || summary}</span>
+          <span style="display:inline-block;background:${ink};color:white;border-radius:8px;font-size:13px;font-weight:700;padding:7px 12px">쿠팡에서 보기 →</span>
         </span>
-      </a>`;
-    const link = box.querySelector('a');
-    link.href = item.href;
-    if (item.image) {
-      const img = document.createElement('img');
-      img.alt = '';
-      img.loading = 'lazy';
-      img.referrerPolicy = 'no-referrer';
-      img.width = 728;
-      img.height = 90;
-      img.style.cssText = 'display:block;width:100%;height:auto;margin:0;border:0';
-      img.addEventListener('error', () => img.remove(), {once:true});
-      img.src = item.image;
-      link.append(img);
-    }
+        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex:none;width:20%;max-width:80px;height:auto">
+          <circle cx="32" cy="32" r="32" fill="white" opacity=".72"/>
+          <path d="${path}" transform="translate(6 6) scale(.81)" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <div style="padding:6px 9px;color:#45556e;background:white;font-size:12px;font-weight:500;border-radius:0 0 12px 12px">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>`;
     return box;
   }
   if (surface === 'guide') {
-    const slot = find('[data-guide-ad]');
-    if (slot && offers[topics[slot.dataset.guideAd]] && !slot.firstElementChild) {
-      slot.append(relatedOffer(slot.dataset.guideAd, 'guide_' + slot.dataset.guideAd));
-    }
+    document.querySelectorAll('[data-guide-ad]').forEach((slot, i) => {
+      const key = slot.dataset.guideAd;
+      if (offers[topics[key] || key] && !slot.firstElementChild) {
+        slot.append(relatedOffer(key, 'guide_' + key + '_' + i));
+      }
+    });
     return;
   }
+
   function bind(key, target, anchor, ready, guide, placement=key) {
     if(!target || !anchor) return;
     let cards, moving;
     function sync(){
       const active=ready();
-      if(active && !cards){
-        cards=relatedOffer(key,placement);
-        const nav=anchor.nextElementSibling;
-        (nav?.matches('.v2-result-next') ? nav : anchor).after(cards);
-        if(!['contribution','apartment'].includes(key)) moving=mount(guide || cards,placement);
+      if(active) {
+        if(!cards) cards=relatedOffer(key,placement);
+        // Apartment details are rebuilt when the area or contract type changes.
+        const result = key==='apartment'
+          ? target.querySelector('.deals, section.card') || anchor
+          : anchor;
+        if(result.nextElementSibling!==cards) result.after(cards);
+        if(!moving && !['contribution','apartment'].includes(key)) {
+          moving=mount(guide || (target!==anchor && target.contains(anchor) ? target : cards),placement);
+        }
       }
       if(cards) cards.hidden=!active;
       if(moving) moving.hidden=!active;
     }
-    new MutationObserver(sync).observe(target,{attributes:true,attributeFilter:['hidden','class','style']});
+    new MutationObserver(sync).observe(target,{attributes:true,attributeFilter:['hidden','class','style'],childList:key==='apartment'});
     sync();
   }
   if(surface==='home'){
@@ -243,24 +261,24 @@
     const reading=find('#compact-home #insights');
     if(reading) mount(reading,'home');
     const score=find('#ys-result');
-    bind('youth',score,score,()=>!score.hidden,find('.ys-sources'),'home_youth');
+    bind('youth',score,find('#ys-result .ys-scores') || score,()=>!score.hidden,find('.ys-sources'),'home_youth');
   } else if(surface==='youth'){
     const modal=find('#modalBg');
-    bind('youth',modal,find('#resetBtn'),()=>modal.classList.contains('on'));
+    bind('youth',modal,find('#mTop') || find('#resetBtn'),()=>modal.classList.contains('on'),find('#resetBtn'));
   } else if(surface==='contribution'){
     for(const id of ['ownerResult','buyerResult']){
       const result=find('#'+id);
-      bind(surface,result,result,()=>result.style.display==='block',null,id);
+      bind(surface,result,result?.querySelector('.rcard.main') || result,()=>result.style.display==='block',null,id);
     }
   } else if(surface==='apartment'){
     const view=find('#view'), content=find('#content');
-    if(view) bind(surface,view,find('#fixbar')||view,()=>view.classList.contains('detpad'));
+    if(view) bind(surface,view,view,()=>view.classList.contains('detpad'));
     else if(content) bind(surface,content,content,()=>!content.hidden);
   } else if(surfaces.has(surface)){
     const result=find('#result'), guide=find('.v2-content-guide');
     const bottom=guide?.closest('details') || guide || find('details.sources') || find('section.basis');
     const embedded=location.pathname.includes('/renewal/');
-    bind(surface,result,result,()=>embedded && surface==='monthly' ? !result.hidden : result.classList.contains('show'),bottom,embedded?'home_'+surface:surface);
+    bind(surface,result,result?.querySelector(':scope > .main, :scope > .result-main, :scope > .costs') || result,()=>embedded && surface==='monthly' ? !result.hidden : result.classList.contains('show'),bottom,embedded?'home_'+surface:surface);
   }
   const list = find('#list[aria-label="모집공고 목록"]');
   watch('home_housing', list, find('#retry'), () => !!list.querySelector('article.card'), { childList: true });
