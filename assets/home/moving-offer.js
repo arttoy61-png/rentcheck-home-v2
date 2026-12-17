@@ -62,78 +62,92 @@
   }
 
   const surface = document.currentScript?.dataset.offerSurface;
-  const checked = '12월 16일';
-  const products = {
-    "tv": {
-        "href": "https://link.coupang.com/a/jwi4Bl2lUq",
-        "image": "https://image9.coupangcdn.com/image/affiliate/banner/b1c90489526a10914d0203eda1d8d499@2x.jpg",
-        "name": "삼성 55인치 4K Crystal UHD TV",
-        "detail": "벽걸이형 · 방문설치",
-        "price": "585,000원"
-    },
-    "mat": {
-        "href": "https://link.coupang.com/a/jw1XPOX336",
-        "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/213106184456189-3078eb08-02fd-42a5-b9d2-5d00d03628c8.jpg",
-        "name": "한일의료기 북극곰 탄소 전기요",
-        "detail": "L · 135 × 180cm",
-        "price": "28,900원"
-    },
-    "mist": {
-        "href": "https://link.coupang.com/a/jw1Yux7Db2",
-        "image": "https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/26159416953419-37907c07-742f-4851-af1e-1d2a176b996f.jpg",
-        "name": "홈플래닛 초음파 가습기 4L",
-        "detail": "RD210 · 화이트",
-        "price": "23,690원"
+  const surfaces = new Set(['home','youth','conversion','monthly','acquisition','registration','brokerage','contribution','apartment']);
+  const end = Date.parse('2026-12-21T00:00:00+09:00');
+  const campaigns = [
+    {
+      title: '세제 할인 대전',
+      href: 'https://link.coupang.com/a/jxSVOkJ1yu',
+      image: 'https://img4a.coupangcdn.com/image/affiliate/event/promotion/2026/12/16/d5719d07c6bf009d011484736d306914.png'
     }
-};
-  const picks = {
-    home: ['tv','mat','mist'], youth: ['mat','mist'], conversion: ['mist','mat'],
-    monthly: ['tv','mist'], acquisition: ['tv','mist'], registration: ['tv','mat'],
-    contribution: ['tv','mat'], brokerage: ['mat','mist'], apartment: ['tv','mist']
-  };
-  function node(tag, label) {
-    const el = document.createElement(tag);
-    if (label) el.textContent = label;
-    return el;
+  ];
+  if (surfaces.has(surface)) {
+    const style = document.createElement('style');
+    style.textContent = `
+      [data-rc-shop][hidden],[data-moving-offer][hidden]{display:none!important}
+      [data-rc-shop]{container-type:inline-size;width:100%;min-width:0;box-sizing:border-box;margin:26px auto 34px;color:#112743;font-family:Gmarket,sans-serif;text-align:left;letter-spacing:-.03em;line-height:1.45;word-break:keep-all}
+      [data-rc-shop] .rc-head{display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap;margin-bottom:12px;font-size:21px;font-weight:700}
+      [data-rc-shop] .rc-tag{font-size:12px;color:#586982;font-weight:500;margin-left:auto}
+      [data-rc-shop] .rc-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+      [data-rc-shop] a.rc-promo{display:flex;align-items:center;background:#e2f5fc;color:#112743;text-decoration:none;border-radius:15px;overflow:hidden;justify-content:space-between;min-width:0}
+      [data-rc-shop] a.rc-promo:only-child{grid-column:1/-1}
+      [data-rc-shop] a.rc-promo:nth-child(2){background:#214d80;color:white}
+      [data-rc-shop] a:focus-visible{outline:2px solid #1565c0;outline-offset:2px}
+      [data-rc-shop] .rc-copy{padding-left:26px;font-size:22px;line-height:1.35;font-weight:700}
+      [data-rc-shop] .rc-copy small,[data-rc-shop] .rc-copy span{display:block;font-weight:500;font-size:13px}
+      [data-rc-shop] .rc-copy small{margin-bottom:9px}
+      [data-rc-shop] .rc-copy span{margin-top:15px}
+      [data-rc-shop] .rc-promo img{width:164px;height:auto;display:block;mask-image:linear-gradient(90deg,transparent,black 12%)}
+      [data-rc-shop] iframe{display:block;border:0;width:100%;height:44px;margin-top:12px;min-height:0}
+      [data-rc-shop] .rc-disc{font-size:12px;color:#59687b;line-height:1.6;margin-top:9px}
+      @container (max-width:800px){
+        [data-rc-shop] .rc-promo img{width:124px}
+        [data-rc-shop] .rc-copy{padding-left:14px;font-size:17px}
+        [data-rc-shop] .rc-copy small,[data-rc-shop] .rc-copy span{font-size:12px}
+      }
+      @container (max-width:550px){
+        [data-rc-shop] .rc-pair{gap:10px}
+        [data-rc-shop] a.rc-promo:not(:only-child){flex-direction:column-reverse;align-items:stretch;border-radius:12px}
+        [data-rc-shop] .rc-promo:not(:only-child) img{width:100%;mask-image:none}
+        [data-rc-shop] .rc-promo:only-child img{width:min(40%,136px)}
+        [data-rc-shop] .rc-copy{padding:12px;font-size:15px}
+        [data-rc-shop] .rc-copy small{font-size:11px;margin-bottom:5px}
+        [data-rc-shop] .rc-promo:not(:only-child) .rc-copy span{display:none}
+        [data-rc-shop] .rc-head{font-size:17px;gap:3px}
+        [data-rc-shop] .rc-tag{font-size:11px}
+      }`;
+    document.head.append(style);
   }
-  function shop(key, placement) {
-    const box = node('aside');
+
+  function shop(placement) {
+    const box = document.createElement('aside');
     box.dataset.rcShop = placement;
     box.setAttribute('aria-label','쿠팡 파트너스 제휴 광고');
-    box.style.cssText = 'container-type:inline-size;box-sizing:border-box;width:100%;min-width:0;margin:16px auto;padding:14px;border:1px solid #d6dfe8;border-radius:13px;background:#fff;color:#0d1f3c;text-align:left;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;'+(key==='home'?'':'max-width:630px;');
-    const head = node('div');
-    head.style.cssText='display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 12px';
-    const title=node('strong','지금 눈여겨볼 만한 특가');
-    title.style.cssText='font-size:15px;color:#0d1f3c;font-weight:700';
-    const date=node('small',checked+' 가격 확인 · 판매 가격은 변동될 수 있습니다.');
-    date.style.cssText='font-size:12px;color:#48586e';
-    head.append(title,date);
-    const disclosure=node('div','쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.');
-    disclosure.style.cssText='margin:5px 0 10px;font-size:13px;color:#33445b';
-    if(key==='home') disclosure.prepend('가전부터 생활용품까지, 가격과 실용성을 기준으로 골랐습니다.',node('br'));
-    const grid=node('div');
-    grid.className='rc-product-list';
-    grid.style.cssText='display:grid;gap:8px;grid-template-columns:repeat('+picks[key].length+',minmax(0,1fr))';
-    box.append(head,disclosure,grid);
-    for(const id of picks[key]){
-      const item=products[id], link=node('a'), img=node('img'), copy=node('span');
-      link.href=item.href; link.target='_blank'; link.rel='sponsored noopener'; link.referrerPolicy='origin';
-      link.style.cssText='box-sizing:border-box;min-width:0;display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:10px;padding:10px;border:1px solid #e0e7ef;border-radius:10px;background:#f7f9fc;text-decoration:none;text-align:left;white-space:normal';
-      img.alt=''; img.loading='lazy'; img.referrerPolicy='no-referrer'; img.src=item.image;
-      img.style.cssText='display:block;width:60px;height:78px;object-fit:contain';
-      copy.style.cssText='display:grid;gap:3px;min-width:0;color:#33445b;font-size:12px;line-height:1.4';
-      const name=node('strong',item.name), price=node('b',item.price);
-      name.style.cssText='font-size:15px;color:#0d1f3c;font-weight:700';
-      price.style.cssText='font-size:16px;color:#a3262b;font-weight:700';
-      copy.append(name,node('span',item.detail),price);
-      link.append(img,copy); grid.append(link);
+    box.innerHTML = `
+      <div class="rc-head"><span>쿠팡 상품 검색</span><span class="rc-tag">제휴 광고 · 쿠팡 파트너스</span></div>
+      <iframe title="쿠팡 상품 검색" src="https://coupa.ng/crYWGx" width="100%" height="44" frameborder="0" scrolling="no" referrerpolicy="origin" loading="lazy"></iframe>
+      <div class="rc-disc">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>`;
+    if (Date.now() >= end) return box;
+    const title = box.querySelector('.rc-head span');
+    const pair = document.createElement('div');
+    pair.className = 'rc-pair';
+    title.textContent = '이번 주 생활용품 기획전';
+    for (const item of campaigns) {
+      const link = document.createElement('a');
+      link.className = 'rc-promo';
+      link.href = item.href;
+      link.target = '_blank';
+      link.rel = 'sponsored noopener';
+      link.referrerPolicy = 'origin';
+      link.innerHTML = `<span class="rc-copy"><small>12월 20일까지</small>${item.title}<span>기획전 보기　→</span></span>
+        <img width="545" height="545" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
+      const img = link.querySelector('img');
+      img.addEventListener('error', () => img.remove(), { once: true });
+      img.src = item.image;
+      pair.append(link);
     }
+    box.querySelector('.rc-head').after(pair);
+    function expire() {
+      if (Date.now() < end) return;
+      pair.remove();
+      title.textContent = '쿠팡 상품 검색';
+      window.removeEventListener('pageshow', expire);
+      document.removeEventListener('visibilitychange', expire);
+    }
+    window.addEventListener('pageshow', expire);
+    document.addEventListener('visibilitychange', expire);
+    setTimeout(expire, Math.max(0,end-Date.now()));
     return box;
-  }
-  if (surface && picks[surface]) {
-    const style=node('style');
-    style.textContent='@container (max-width: 535px){[data-rc-shop] .rc-product-list{grid-template-columns:minmax(0,1fr)!important}} @container (max-width: 780px){[data-rc-shop="home"] .rc-product-list{grid-template-columns:minmax(0,1fr)!important}} [data-rc-shop][hidden],[data-moving-offer][hidden]{display:none!important} [data-rc-shop] a:focus-visible{outline:2px solid #1565c0;outline-offset:2px}';
-    document.head.append(style);
   }
   function bind(key, target, anchor, ready, guide, placement=key) {
     if(!target || !anchor) return;
@@ -141,7 +155,7 @@
     function sync(){
       const active=ready();
       if(active && !cards){
-        cards=shop(key,placement);
+        cards=shop(placement);
         const nav=anchor.nextElementSibling;
         (nav?.matches('.v2-result-next') ? nav : anchor).after(cards);
         if(!['contribution','apartment'].includes(key)) moving=mount(guide || cards,placement);
@@ -153,7 +167,7 @@
     sync();
   }
   if(surface==='home'){
-    find('#compact-home .housing-line')?.after(shop('home','home'));
+    find('#compact-home .housing-line')?.after(shop('home'));
     const reading=find('#compact-home #insights');
     if(reading) mount(reading,'home');
     const score=find('#ys-result');
@@ -170,7 +184,7 @@
     const view=find('#view'), content=find('#content');
     if(view) bind(surface,view,find('#fixbar')||view,()=>view.classList.contains('detpad'));
     else if(content) bind(surface,content,content,()=>!content.hidden);
-  } else if(picks[surface]){
+  } else if(surfaces.has(surface)){
     const result=find('#result'), guide=find('.v2-content-guide');
     const bottom=guide?.closest('details') || guide || find('details.sources') || find('section.basis');
     const embedded=location.pathname.includes('/renewal/');
@@ -181,4 +195,3 @@
   const notices = find('.housing-index #housingLatest');
   watch('housing', notices, notices, () => !!notices.querySelector('a.housing-card'), { childList: true });
 })();
-
