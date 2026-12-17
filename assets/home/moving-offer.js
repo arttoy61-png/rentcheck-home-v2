@@ -253,13 +253,53 @@
     appliances: ['#e5edff','#183f91','입주 예산을 잡을 때 냉장고와 세탁기 가격도 비교해 보세요.'],
     boxes: ['#ffe5dc','#872f20','포장할 짐에 맞춰 박스 크기와 묶음 수량을 확인해 보세요.']
   };
-  const captions = {
-    monthly: '월 주거비와 별도로 준비할 식기와 조리도구 가격을 비교해 보세요.',
-    conversion: '이사할 집에 맞는 수납장과 가구를 살펴보세요.',
-    registration: '등기 비용과 별도로 가구 구입 예산도 확인해 보세요.',
-    contribution: '분담금과 별도로 준비할 입주 가전 가격을 비교해 보세요.',
-    apartment: '관심 평형에 놓을 가구와 수납용품을 살펴보세요.'
+  const resultLabels = {
+    youth: '첫 자취에 필요한 냄비와 식기',
+    monthly: '자취방 주방용품 둘러보기',
+    conversion: '이사할 집에 맞는 가구와 수납장',
+    acquisition: '입주 가전 가격 비교하기',
+    registration: '새집에 놓을 가구와 수납용품',
+    contribution: '입주 전 가전 예산 알아보기',
+    apartment: '우리 집에 맞는 가구 찾기',
+    brokerage: '이사박스 크기와 수량 확인하기'
   };
+
+  function resultOffer(key, placement) {
+    const item = offers[topics[key]];
+    const square = topics[key] === 'boxes';
+    const modal = placement === 'youth';
+    const box = document.createElement('aside');
+    box.dataset.rcShop = placement;
+    box.setAttribute('aria-label','쿠팡 파트너스 제휴 광고');
+    box.style.cssText = `box-sizing:border-box;width:${modal ? 'calc(100% - 40px)' : '100%'};max-width:728px;min-width:0;margin:${modal ? '16px auto 0' : '14px auto'};text-align:left;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.025em;font-family:Gmarket,sans-serif;`;
+    box.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 8px">
+        <span style="font-size:14px;line-height:1.45;color:#102440;font-weight:700">${resultLabels[key]}</span>
+        <span style="flex:none;border:1px solid #ced6df;border-radius:5px;color:#485b72;font-size:11px;font-weight:500;line-height:18px;white-space:nowrap;padding:1px 6px">제휴 광고</span>
+      </div>
+      <a href="${item.href}" target="_top" rel="sponsored noopener" referrerpolicy="origin"
+         style="display:flex;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;min-height:40px;width:100%;margin:0;padding:0;border:0;background:transparent;text-decoration:none">
+        <span style="display:${square ? 'block' : 'none'};font-size:14px;font-weight:700;color:#24579c;line-height:1.5">${square ? '코멧 이사박스' : item.label} 보기 →</span>
+      </a>
+      <div style="margin:7px 0 0;color:#45556e;font-weight:500;font-size:12px;line-height:1.55;text-wrap:balance">쿠팡 파트너스 활동의 일환으로, <span style="display:inline-block;font:inherit;color:inherit">이에 따른 일정액의 수수료를 제공받습니다.</span></div>`;
+    const link = box.querySelector('a');
+    const img = document.createElement('img');
+    img.alt = square ? '' : item.label + ' 쿠팡에서 보기';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.referrerPolicy = 'no-referrer';
+    img.width = square ? 230 : 728;
+    img.height = square ? 230 : 90;
+    img.style.cssText = 'display:block;object-fit:contain;flex:none;height:auto;padding:0;margin:0;border:0;border-radius:0;' +
+      (square ? 'width:68px;max-width:30%' : 'width:100%;max-width:728px');
+    img.addEventListener('error', () => {
+      img.remove();
+      link.firstElementChild.style.display = 'block';
+    }, { once:true });
+    link.append(img);
+    img.src = item.image;
+    return box;
+  }
 
   function relatedOffer(key, placement) {
     const category = topics[key] || key;
@@ -276,7 +316,7 @@
          style="display:flex;flex-direction:${square ? 'row' : 'column'};align-items:center;text-decoration:none;background:${bg};border-radius:12px;box-sizing:border-box">
         <span style="box-sizing:border-box;display:block;width:100%;min-width:0;padding:14px 16px">
           <span style="display:block;color:${ink};font-size:18px;font-weight:700;line-height:1.4">${item.label}</span>
-          <span style="display:block;margin-top:5px;color:#24354c;font-size:14px;font-weight:500;line-height:1.55">${captions[key] || summary}</span>
+          <span style="display:block;margin-top:5px;color:#24354c;font-size:14px;font-weight:500;line-height:1.55">${summary}</span>
           <span style="display:${square ? 'inline-block' : 'none'};margin-top:10px;background:${ink};color:white;border-radius:8px;font-size:13px;font-weight:700;padding:7px 12px">쿠팡에서 보기 →</span>
         </span>
       </a>
@@ -316,7 +356,7 @@
     function sync(){
       const active=ready();
       if(active) {
-        if(!cards) cards=relatedOffer(key,placement);
+        if(!cards) cards=resultOffer(key,placement);
         // Apartment details are rebuilt when the area or contract type changes.
         const result = key==='apartment'
           ? target.querySelector('.deals, section.card') || anchor
