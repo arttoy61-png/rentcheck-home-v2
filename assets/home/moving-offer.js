@@ -62,7 +62,7 @@
   }
 
   const surface = document.currentScript?.dataset.offerSurface;
-  const surfaces = new Set(['home','youth','conversion','monthly','acquisition','registration','brokerage','contribution','apartment']);
+  const surfaces = new Set(['home','message','youth','conversion','monthly','acquisition','registration','brokerage','contribution','apartment']);
   const [homeFood, homeElectronics, kitchenCampaign, searchCampaign, reserveCampaign] = [
     {
       "title": "크리스마스 & 연말 홈파티",
@@ -419,7 +419,7 @@
   function candidates(key) {
     const gift = isLive(searchCampaign) ? searchCampaign : reserveCampaign;
     const first = {
-      youth: kitchenCampaign, monthly: kitchenCampaign, conversion: gift,
+      message: gift, youth: kitchenCampaign, monthly: kitchenCampaign, conversion: gift,
       acquisition: homeElectronics, registration: homeFood, brokerage: gift,
       contribution: homeElectronics, apartment: homeFood,
       boxes: gift, interior: homeFood, appliances: homeElectronics
@@ -480,6 +480,24 @@
     refreshAtEnd(sync);
     new MutationObserver(sync).observe(target,{attributes:true,attributeFilter:['hidden','class','style'],childList:key==='apartment'});
     sync();
+  }
+  if(surface==='message'){
+    const result = find('.resultbox');
+    if (!result) return;
+    let card, current;
+    function showOffer(){
+      const item = candidates('message')[0];
+      if (card && current === item) return;
+      current = item;
+      const next = item ? campaignCard(item, 'message') : relatedOffer('interior', 'message');
+      if (card) card.replaceWith(next);
+      else result.after(next);
+      card = next;
+    }
+    find('#make')?.addEventListener('click', showOffer);
+    find('#copy')?.addEventListener('click', showOffer);
+    refreshAtEnd(() => { if (card) showOffer(); });
+    return;
   }
   if(surface==='home'){
     find('#compact-home .housing-line')?.after(shop('home'));

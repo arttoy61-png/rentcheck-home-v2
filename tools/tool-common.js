@@ -339,6 +339,38 @@
     });
   }
 
+  function compactToolNotes(body){
+    const sections = body.querySelectorAll('section.basis, section.v2-content-guide');
+    for(const section of sections){
+      if(section.closest('details') || section.querySelector('input,textarea,select')) continue;
+      const group = document.createElement('details');
+      group.className = 'rc-tool-notes';
+      const summary = document.createElement('summary');
+      summary.textContent = section.matches('.basis')
+        ? section.querySelector('h2,h3')?.textContent || '계산 기준'
+        : body.dataset.toolId === 'tenant-message' ? '문자 작성 예시와 주의사항' : '사용법과 결과 해석';
+      section.before(group);
+      group.append(summary,section);
+    }
+    if(!body.querySelector('.rc-tool-notes')) return;
+    const style = document.createElement('style');
+    style.textContent = `
+      details.rc-tool-notes{margin:14px auto;box-sizing:border-box;width:100%;padding:0;border:1px solid #dce3eb;border-radius:14px;background:#fff;color:#112743;text-align:left}
+      details.rc-tool-notes>summary{cursor:pointer;padding:15px 17px;font-size:15px;font-weight:700;line-height:1.5}
+      details.rc-tool-notes>section{margin:0;box-shadow:none;border:none}
+    `;
+    document.head.append(style);
+    function revealNote(){
+      const target = document.getElementById(location.hash.slice(1));
+      const group = target?.closest('details.rc-tool-notes');
+      if(!group) return;
+      group.open = true;
+      target.scrollIntoView({block:'start'});
+    }
+    window.addEventListener('hashchange',revealNote);
+    revealNote();
+  }
+
   function initializeToolShell(){
     const body=document.body;
     if(!body)return;
@@ -363,6 +395,7 @@
     addContentGuide(body,activeTool,root);
     addDisclaimer(body,activeTool);
     addResultNext(body,root);
+    compactToolNotes(body);
 
     if(!document.querySelector('.v2-tool-footer')){
       const footer=document.createElement('footer');

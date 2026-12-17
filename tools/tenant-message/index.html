@@ -24,6 +24,7 @@
     .resulthead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.resulthead span{padding:4px 8px;border-radius:999px;background:var(--goldsoft);color:#745b13;font-size:11px;font-weight:700}.message{width:100%;min-height:205px;padding:15px;border:1px solid var(--line);border-radius:12px;resize:vertical;background:#fff;color:var(--ink);font-size:15px;line-height:1.75}.copy{width:100%;height:50px;margin-top:10px;border:0;border-radius:11px;background:var(--gold);color:var(--navy);font-size:14px;font-weight:700}.copy.done{background:#e9f4ee;color:#1f6d46}.tip{margin-top:12px;padding:13px 14px;border-left:3px solid var(--gold);border-radius:10px;background:var(--goldsoft);color:#62501f;font-size:12px;line-height:1.7}
     .quick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.quick div{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff}.quick strong{display:block;color:var(--navy);font-size:13px}.quick p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.7}.source{margin-top:13px;color:var(--muted);font-size:11px;line-height:1.65}.source a{color:var(--blue);font-weight:700}.search-note{margin-top:12px;padding:12px 13px;border-radius:10px;background:var(--soft);color:var(--muted);font-size:12px;line-height:1.7}
     @media(max-width:650px){.situations{grid-template-columns:1fr 1fr}.situations button:last-child{grid-column:1/-1}.form,.quick{grid-template-columns:1fr}.field.full{grid-column:auto}.page{width:min(calc(100% - 20px),760px);padding-top:12px}.card,.resultbox{padding:17px}.v2-tool-hero{padding:22px 18px!important}.v2-tool-hero h1{font-size:23px}.message{min-height:230px;font-size:15px}}
+   .rc-message-check>summary{cursor:pointer;font-size:16px;font-weight:700;color:var(--navy)}.resultbox{scroll-margin-top:16px}textarea#message{font-size:16px;min-height:96px!important;line-height:1.55}
   </style>
   <script defer src="../tool-common.js?v=journeys-20260925"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"전월세 문자 만들기","url":"https://rent-check.kr/tools/tenant-message/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"전세·월세 임대차에서 세입자와 집주인이 상황별 문자를 만들어 복사하는 무료 도구입니다.","image":"https://rent-check.kr/assets/share/rent-check-og-v2.png?v=20260829-2","provider":{"@id":"https://rent-check.kr/#organization"},"isPartOf":{"@id":"https://rent-check.kr/#website"}}</script>
@@ -43,13 +44,13 @@
 <meta name="twitter:image" content="https://rent-check.kr/assets/share/rent-check-og-v2.png?v=20260829-2">
 <!-- /Rent Check share preview -->
 <!-- rc-journey:tool-style --><link rel="stylesheet" href="../tool-guides.css?v=20260925"><!-- /rc-journey:tool-style --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8959488096156116" crossorigin="anonymous"></script>
-</head>
+<script defer data-offer-surface="message" src="/assets/home/moving-offer.js?v=20261218-message"></script></head>
 <body class="v2-tool-page" data-v2-root="../../" data-tool-id="tenant-message">
 <main class="page"><!-- rc-journey:tool-nav --><nav class="rc-tool-reading-nav" aria-label="도구 사용 안내"><a href="#v2-content-guide-title">입력 전 확인</a><a href="#rc-guide-interpretation">결과 해석</a><a href="#rc-guide-next">다음 행동</a></nav><!-- /rc-journey:tool-nav -->
-  <section class="v2-tool-hero"><p class="brandline">Rent Check</p><h1>전월세 문자 만들기</h1><p>세입자·집주인 중 내 입장을 고르고 상황만 선택하면 바로 보낼 문자를 만들어 복사할 수 있습니다.</p></section>
+  <section class="v2-tool-hero"><p class="brandline">Rent Check</p><h1>전월세 문자 만들기</h1><p>상황을 고르고 완성된 문자를 복사하세요.</p></section>
 
   <section class="card">
-    <h2>1. 나는 누구인가요?</h2><p class="lead">먼저 보내는 사람의 입장을 고르세요.</p>
+    <h2>1. 나는 누구인가요?</h2>
     <div class="role-tabs" id="roleTabs">
       <button type="button" class="active" data-role="tenant">세입자<small>임차인 → 집주인</small></button>
       <button type="button" data-role="landlord">집주인<small>임대인 → 세입자</small></button>
@@ -86,8 +87,8 @@
     <div class="tip" id="tip"></div>
   </section>
 
-  <section class="card">
-    <h2>문자 보내기 전 확인</h2>
+  <details class="card rc-message-check">
+    <summary>문자 보내기 전 확인할 사항</summary>
     <div class="quick">
       <div><strong>갱신·갱신거절 통지</strong><p>주택임대차보호법의 통지 기간과 내 계약의 만료일을 먼저 확인하세요. 문자만 보냈다는 사실보다 상대방에게 의사가 제대로 전달됐는지도 중요합니다.</p></div>
       <div><strong>계약갱신요구권</strong><p>임차인의 법정 갱신요구권은 1회 행사할 수 있고, 갱신되는 임대차기간은 2년으로 봅니다. 임대인에게 법에서 정한 거절 사유가 있는지는 별도로 확인해야 합니다.</p></div>
@@ -96,7 +97,7 @@
     </div>
     <p class="source">법령 확인: 주택임대차보호법 제6조·제6조의2·제6조의3, 민법 제640조 · 2026. 8. 24. 확인 · <a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=276291" target="_blank" rel="noopener noreferrer">국가법령정보센터</a></p>
     <div class="search-note">이 도구는 법률문서를 대신 작성하는 서비스가 아닙니다. 보증금 반환, 갱신거절, 계약해지처럼 분쟁 가능성이 큰 상황은 계약서와 최신 법령을 함께 확인하세요.</div>
-  </section>
+  </details>
 <!-- rc-journey:tool-guide --><section class="v2-content-guide" data-journey-version="20260925" aria-labelledby="v2-content-guide-title"><p class="v2-content-guide__eyebrow">입력 전 확인 · 결과 해석</p><h2 id="v2-content-guide-title">문자는 자동 발송되지 않습니다. 계약 상황을 확인하고 복사하세요</h2><p class="v2-content-guide__lead">상황별 문구를 만드는 보조도구입니다. 세입자·집주인 입장과 요청 목적을 선택한 뒤 실제 계약과 다른 표현이 없는지 읽어보세요. 문구를 만들었다는 사실만으로 계약 해지나 보증금 반환 일정이 확정되는 것은 아닙니다.</p><ol><li>내 입장과 계약 갱신·수리·퇴거·보증금 등 해당 상황을 고릅니다.</li><li>날짜·금액·요청 내용을 확인하고 본인 계약에 맞지 않는 표현을 고칩니다.</li><li>복사한 문구를 직접 보내고 발송일·수신 여부·합의 내용을 따로 보관합니다.</li></ol><div class="v2-content-guide__box v2-content-guide__example rc-tool-interpretation" id="rc-guide-interpretation"><strong>결과는 이렇게 읽으세요</strong><br>문구는 검토할 초안입니다. 복사·발송·상대방의 확인·합의는 각각 별개 단계입니다.</div><div class="v2-content-guide__box v2-content-guide__example"><strong>비교 예시</strong><br>확인할 날짜가 정해지지 않았다면 확정일처럼 적지 말고 협의 요청으로 표현하세요. 예를 들어 원하는 이사일과 보증금 반환 가능일이 서로 맞는지 묻는 문장으로 시작할 수 있습니다.</div><div class="v2-content-guide__box v2-content-guide__caution"><strong>이 결과로 확정할 수 없는 것</strong><br>분쟁 중인 계약의 법적 효력이나 상대방의 의무를 자동 판정하지 않습니다. 연락처·계좌·주민등록번호 등 민감한 정보는 오류 제보에 넣지 마세요.</div><p class="v2-content-guide__source">상황별 문구 작성 보조용입니다. 계약 유형에 따른 차이는 관련 가이드와 해당 계약서에서 확인합니다.</p><h3 id="rc-guide-next" style="margin:18px 0 8px;font-size:16px;color:#0d1f3c">확인한 뒤, 다음 단계</h3><nav class="v2-content-guide__links" aria-label="관련 Rent Check 페이지"><a class="v2-content-guide__link" data-primary-guide="true" href="../../blog/early-move-deposit-return/">중도퇴거와 보증금 반환 확인 →</a><a class="v2-content-guide__link alt" href="../../blog/tacit-renewal-move-out-3-months/">갱신된 계약인지 먼저 구분 →</a></nav><p class="rc-tool-help"><a href="../../about/">자료·계산 안내 원칙</a> · <a href="../../contact/">계산·표시 오류 제보</a></p><noscript><p class="rc-tool-help">계산 버튼은 JavaScript가 켜진 브라우저에서 작동합니다. 사용 설명과 관련 글은 이 상태에서도 읽을 수 있습니다.</p></noscript></section><!-- /rc-journey:tool-guide --></main>
 <script>
 (()=>{
@@ -137,10 +138,10 @@
       if(mode==='visit') text=`안녕하세요, ${unit} 임대인 ${sender}입니다. ${recipient}님께 ${show(val('visitPurpose'))} 때문에 방문 일정을 협의드리려고 연락드립니다. ${show(val('visitDate'))} 방문이 가능하실까요? 불편한 시간이면 가능한 일정을 알려주세요. 동의 없이 방문하지 않고 일정 확인 후 찾아뵙겠습니다.`;
       if(mode==='settle') text=`안녕하세요, ${unit} 임대인 ${sender}입니다. 임대차계약 만료일 ${expiry}에 맞춰 퇴거 일정을 확인드리려고 연락드립니다. 보증금은 ${show(val('deposit'))}이며, ${show(val('settlement'))}. 퇴거일·열쇠 인도·정산 및 보증금 반환 일정을 서로 확인해 두고 싶으니 회신 부탁드립니다.`;
     }
-    $('#message').value=text;return text
+    const output=$('#message');output.value=text;output.style.height='auto';output.style.height=(output.scrollHeight+2)+'px';return text
   }
   $('#roleTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;role=b.dataset.role;$('#roleTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderSituations();makeMessage();try{gtag('event','rental_message_role',{role})}catch(e){}});
-  $('#make').addEventListener('click',()=>{makeMessage();$('#message').focus();try{gtag('event','rental_message_generate',{role,scenario:mode})}catch(e){}});
+  $('#make').addEventListener('click',()=>{makeMessage();document.querySelector('.resultbox').scrollIntoView({block:'start',behavior:'instant'});try{gtag('event','rental_message_generate',{role,scenario:mode})}catch(e){}});
   $('#copy').addEventListener('click',async()=>{const t=makeMessage();try{await navigator.clipboard.writeText(t)}catch(e){$('#message').select();document.execCommand('copy')}const b=$('#copy');b.textContent='복사됐습니다';b.classList.add('done');setTimeout(()=>{b.textContent='문자 복사하기';b.classList.remove('done')},1800);try{gtag('event','rental_message_copy',{role,scenario:mode})}catch(e){}});
   renderSituations();makeMessage();
 })();
