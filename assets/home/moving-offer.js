@@ -155,13 +155,79 @@
     setTimeout(expire, Math.max(0,end-Date.now()));
     return box;
   }
+  // Use the approved links without adding page data or changing the destination.
+  const offers = {
+    kitchen: {
+      label: '자취방 주방용품',
+      href: 'https://link.coupang.com/a/jxS5UjVOpM',
+      image: 'https://ads-partners.coupang.com/banners/1067972?trackingCode=AF3885044&subId=&traceId=V0-301-2b8ef06377ec8f50-I1067972&w=728&h=90'
+    },
+    interior: {
+      label: '가구·홈인테리어',
+      href: 'https://link.coupang.com/a/jxTcg9F81I',
+      image: 'https://ads-partners.coupang.com/banners/1067971?trackingCode=AF3885044&subId=&traceId=V0-301-2f679fc6bd8f2e58-I1067971&w=728&h=90'
+    },
+    appliances: {
+      label: '가전·디지털',
+      href: 'https://link.coupang.com/a/jxS415U7VY',
+      image: 'https://ads-partners.coupang.com/banners/1067965?trackingCode=AF3885044&subId=&traceId=V0-301-5f9bd61900e673c0-I1067965&w=728&h=90'
+    },
+    boxes: {
+      label: '이삿짐 포장용 코멧 이사박스',
+      href: 'https://link.coupang.com/a/jxQtkmYBO0'
+    }
+  };
+  const topics = {
+    youth: 'kitchen', monthly: 'kitchen', conversion: 'interior',
+    acquisition: 'appliances', registration: 'interior', brokerage: 'boxes',
+    contribution: 'appliances', apartment: 'interior',
+    tenant: 'boxes', district: 'interior', ratio: 'appliances'
+  };
+
+  function relatedOffer(key, placement) {
+    const item = offers[topics[key]];
+    const box = document.createElement('aside');
+    box.dataset.rcShop = placement;
+    box.setAttribute('aria-label', '쿠팡 파트너스 제휴 광고');
+    box.style.cssText = 'box-sizing:border-box;width:100%;max-width:758px;min-width:0;margin:20px auto;padding:14px;border:1px solid #dce3ec;border-radius:14px;background:white;text-align:left;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere';
+    box.innerHTML = `
+      <div style="font-size:12px;font-weight:700;color:#48586e">제휴 광고 · 쿠팡 파트너스</div>
+      <div style="margin:4px 0 10px;font-size:12px;color:#48586e">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+      <a target="_blank" rel="sponsored noopener" referrerpolicy="origin" style="display:block;text-decoration:none;border:0;background:#f1f5fa;border-radius:10px;overflow:hidden;padding:0">
+        <span style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 14px;font-size:16px;font-weight:700;color:#0d1f3c">${item.label}
+          <span style="font-size:12px;color:#305580;white-space:nowrap">쿠팡에서 보기 ↗</span>
+        </span>
+      </a>`;
+    const link = box.querySelector('a');
+    link.href = item.href;
+    if (item.image) {
+      const img = document.createElement('img');
+      img.alt = '';
+      img.loading = 'lazy';
+      img.referrerPolicy = 'no-referrer';
+      img.width = 728;
+      img.height = 90;
+      img.style.cssText = 'display:block;width:100%;height:auto;margin:0;border:0';
+      img.addEventListener('error', () => img.remove(), {once:true});
+      img.src = item.image;
+      link.append(img);
+    }
+    return box;
+  }
+  if (surface === 'guide') {
+    const slot = find('[data-guide-ad]');
+    if (slot && offers[topics[slot.dataset.guideAd]] && !slot.firstElementChild) {
+      slot.append(relatedOffer(slot.dataset.guideAd, 'guide_' + slot.dataset.guideAd));
+    }
+    return;
+  }
   function bind(key, target, anchor, ready, guide, placement=key) {
     if(!target || !anchor) return;
     let cards, moving;
     function sync(){
       const active=ready();
       if(active && !cards){
-        cards=shop(placement);
+        cards=relatedOffer(key,placement);
         const nav=anchor.nextElementSibling;
         (nav?.matches('.v2-result-next') ? nav : anchor).after(cards);
         if(!['contribution','apartment'].includes(key)) moving=mount(guide || cards,placement);
