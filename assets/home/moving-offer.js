@@ -158,18 +158,22 @@
   // Use the approved links without adding page data or changing the destination.
   const offers = {
     kitchen: {
+      image: 'https://ads-partners.coupang.com/banners/1067972?trackingCode=AF3885044&subId=&traceId=V0-301-2b8ef06377ec8f50-I1067972&w=728&h=90',
       label: '자취방 주방용품',
       href: 'https://link.coupang.com/a/jxS5UjVOpM'
     },
     interior: {
+      image: 'https://ads-partners.coupang.com/banners/1067971?trackingCode=AF3885044&subId=&traceId=V0-301-2f679fc6bd8f2e58-I1067971&w=728&h=90',
       label: '가구·홈인테리어',
       href: 'https://link.coupang.com/a/jxTcg9F81I'
     },
     appliances: {
+      image: 'https://ads-partners.coupang.com/banners/1067965?trackingCode=AF3885044&subId=&traceId=V0-301-5f9bd61900e673c0-I1067965&w=728&h=90',
       label: '가전·디지털',
       href: 'https://link.coupang.com/a/jxS415U7VY'
     },
     boxes: {
+      image: 'https://thumbnail.coupangcdn.com/thumbnails/remote/230x230ex/image/retail/images/1605038729244033-bfe43308-8f72-4b84-8150-2c140d00119d.jpg',
       label: '이삿짐 포장용 코멧 이사박스',
       href: 'https://link.coupang.com/a/jxQtkmYBO0'
     }
@@ -182,14 +186,10 @@
   };
 
   const designs = {
-    kitchen: ['#fff1d5','#83360a','첫 자취에 필요한 냄비와 식기, 조리도구를 한곳에서 비교해 보세요.',
-      'M8 25h48M16 27v17q0 8 8 8h16q8 0 8-8V27M14 20h36M25 19v-5h14v5M24 33v8'],
-    interior: ['#dff5ed','#08574d','집 구조와 방 크기에 맞는 가구와 수납용품을 찾아보세요.',
-      'M14 31V20q0-6 6-6h24q6 0 6 6v11M19 39h26V31a6 6 0 0112 0v17H7V31a6 6 0 0112 0zM14 49v5M50 49v5M32 15v16'],
-    appliances: ['#e5edff','#183f91','입주 예산을 잡을 때 냉장고와 세탁기 가격도 비교해 보세요.',
-      'M14 7h36v50H14zM15 19h34M21 13h4M40 13h3M44 37a12 12 0 11-24 0 12 12 0 1124 0M21 37q5-5 11 0t11 0'],
-    boxes: ['#ffe5dc','#872f20','포장할 짐에 맞춰 박스 크기와 묶음 수량을 확인해 보세요.',
-      'M7 19 32 7l25 12v26L32 57 7 45zM7 19l25 12 25-12M32 31v26M20 13l25 12v10M14 37l9 4']
+    kitchen: ['#fff1d5','#83360a','첫 자취에 필요한 냄비와 식기, 조리도구를 한곳에서 비교해 보세요.'],
+    interior: ['#fff0f1','#892e45','집 구조와 방 크기에 맞는 가구와 수납용품을 찾아보세요.'],
+    appliances: ['#e5edff','#183f91','입주 예산을 잡을 때 냉장고와 세탁기 가격도 비교해 보세요.'],
+    boxes: ['#ffe5dc','#872f20','포장할 짐에 맞춰 박스 크기와 묶음 수량을 확인해 보세요.']
   };
   const captions = {
     monthly: '월 주거비와 별도로 준비할 식기와 조리도구 가격을 비교해 보세요.',
@@ -202,7 +202,8 @@
   function relatedOffer(key, placement) {
     const category = topics[key] || key;
     const item = offers[category];
-    const [bg,ink,summary,path] = designs[category];
+    const square = category === 'boxes';
+    const [bg,ink,summary] = designs[category];
     const box = document.createElement('aside');
     box.dataset.rcShop = placement;
     box.setAttribute('aria-label','쿠팡 파트너스 제휴 광고');
@@ -210,18 +211,31 @@
     box.innerHTML = `
       <div style="background:white;border-radius:12px 12px 0 0;padding:6px 10px;color:#42516a;font-size:12px;font-weight:500">제휴 광고 · 쿠팡 파트너스</div>
       <a href="${item.href}" target="_top" rel="sponsored noopener" referrerpolicy="origin"
-         style="display:flex;align-items:center;gap:12px;text-decoration:none;background:${bg};border-radius:12px;padding:16px;box-sizing:border-box">
-        <span style="display:block;flex:1;min-width:0">
+         style="display:flex;flex-direction:${square ? 'row' : 'column'};align-items:center;text-decoration:none;background:${bg};border-radius:12px;box-sizing:border-box">
+        <span style="box-sizing:border-box;display:block;width:100%;min-width:0;padding:14px 16px">
           <span style="display:block;color:${ink};font-size:18px;font-weight:700;line-height:1.4">${item.label}</span>
-          <span style="display:block;margin:5px 0 10px;color:#24354c;font-size:14px;font-weight:500;line-height:1.55">${captions[key] || summary}</span>
-          <span style="display:inline-block;background:${ink};color:white;border-radius:8px;font-size:13px;font-weight:700;padding:7px 12px">쿠팡에서 보기 →</span>
+          <span style="display:block;margin-top:5px;color:#24354c;font-size:14px;font-weight:500;line-height:1.55">${captions[key] || summary}</span>
+          <span style="display:${square ? 'inline-block' : 'none'};margin-top:10px;background:${ink};color:white;border-radius:8px;font-size:13px;font-weight:700;padding:7px 12px">쿠팡에서 보기 →</span>
         </span>
-        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex:none;width:20%;max-width:80px;height:auto">
-          <circle cx="32" cy="32" r="32" fill="white" opacity=".72"/>
-          <path d="${path}" transform="translate(6 6) scale(.81)" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
       </a>
       <div style="padding:6px 9px;color:#45556e;background:white;font-size:12px;font-weight:500;border-radius:0 0 12px 12px">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>`;
+    const link = box.querySelector('a');
+    const img = document.createElement('img');
+    img.alt = square ? '코멧 이사박스' : item.label + ' 쿠팡에서 보기';
+    img.width = square ? 230 : 728;
+    img.height = square ? 230 : 90;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.referrerPolicy = 'no-referrer';
+    img.style.cssText = 'display:block;flex:none;height:auto;object-fit:contain;border:0;' +
+      (square ? 'width:33%;max-width:160px;margin:0 12px 0 0;border-radius:8px' :
+        'width:100%;max-width:728px;margin:0;border-radius:0');
+    img.addEventListener('error', () => {
+      img.remove();
+      link.querySelector('span > span:last-child').style.display = 'inline-block';
+    }, {once:true});
+    link.append(img);
+    img.src = item.image;
     return box;
   }
   if (surface === 'guide') {
