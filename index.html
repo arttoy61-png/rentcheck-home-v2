@@ -1121,10 +1121,10 @@ function compute(){
   const base = new URL(location.href); base.hash = '';
   const homeTitle = document.title;
   let current, priceRoute, opener, homeScroll = 0;
+  const standalone = new Set(['/tools/youth-score/', '/tools/tenant-message/', '/tools/rent-check/', '/tools/rent-yield/']);
   function routeOf(a) {
     if (!a) return;
-    if (a.matches('#tool-dialog .catalog-body a[data-service]') && a.pathname === '/tools/'+a.dataset.service+'/'
-        && ['youth-score', 'tenant-message', 'rent-yield', 'rent-check'].includes(a.dataset.service)) return;
+    if (a.origin === location.origin && standalone.has(a.pathname)) return;
     if (a.hasAttribute('data-public-housing-open')) return 'public-housing?status=open';
     const key = a.hash.slice(1);
     if (Object.hasOwn(views,key.split('?')[0]) && a.href === new URL('#'+key,base).href) return key;
@@ -1163,6 +1163,12 @@ function compute(){
     location.hash = key;
   },true);
   function route() {
+    // Preserve parameterized scenarios such as #tenant-message?scenario=moveout.
+    const destination = '/tools/' + location.hash.slice(1) + '/';
+    if (standalone.has(destination)) {
+      location.replace(destination + location.search);
+      return;
+    }
     const key = location.hash.slice(1).split('?')[0];
     const active = Object.hasOwn(views,key) ? views[key] : undefined;
     const priceChanged = active === 'price' && priceRoute !== location.hash;
