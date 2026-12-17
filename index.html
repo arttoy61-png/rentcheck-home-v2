@@ -452,7 +452,9 @@ function renderCatalog() {
     const url = new URL(a.href);
     const key = url.hash.slice(1) || url.pathname.split('/').filter(Boolean).pop();
     const calculatorPreview = !['redevelopment', 'brokerage-fee'].includes(key) && document.getElementById(key+'-screen')?.classList.contains('calc-suite');
-    if (['tenant-message', 'apartment', 'youth-score', 'neighborhood-price', 'rent-check', 'rent-vs-monthly'].includes(key) || calculatorPreview) {
+    if (['youth-score', 'tenant-message', 'rent-yield', 'rent-check'].includes(key)) {
+      url.href = new URL('/tools/'+key+'/', location.origin).href;
+    } else if (['apartment', 'neighborhood-price', 'rent-vs-monthly'].includes(key) || calculatorPreview) {
       const target = new URL(location.href);
       for (const param of ['panel', 'id', 'area']) target.searchParams.delete(param);
       target.hash = key;
@@ -1121,6 +1123,8 @@ function compute(){
   let current, priceRoute, opener, homeScroll = 0;
   function routeOf(a) {
     if (!a) return;
+    if (a.matches('#tool-dialog .catalog-body a[data-service]') && a.pathname === '/tools/'+a.dataset.service+'/'
+        && ['youth-score', 'tenant-message', 'rent-yield', 'rent-check'].includes(a.dataset.service)) return;
     if (a.hasAttribute('data-public-housing-open')) return 'public-housing?status=open';
     const key = a.hash.slice(1);
     if (Object.hasOwn(views,key.split('?')[0]) && a.href === new URL('#'+key,base).href) return key;
