@@ -69,6 +69,11 @@
       title: '세제 할인 대전',
       href: 'https://link.coupang.com/a/jxSVOkJ1yu',
       image: 'https://img4a.coupangcdn.com/image/affiliate/event/promotion/2026/12/16/d5719d07c6bf009d011484736d306914.png'
+    },
+    {
+      title: '겨울맞이 생필품',
+      href: 'https://link.coupang.com/a/jxYIL4XO8a',
+      image: 'https://img2c.coupangcdn.com/image/affiliate/event/promotion/2026/12/16/24719d07d0bf007901146f736d2fc27f.png'
     }
   ];
   if (surfaces.has(surface)) {
@@ -82,6 +87,7 @@
       [data-rc-shop] a.rc-promo{display:flex;align-items:center;background:#e2f5fc;color:#112743;text-decoration:none;border-radius:15px;overflow:hidden;justify-content:space-between;min-width:0}
       [data-rc-shop] a.rc-promo:only-child{grid-column:1/-1}
       [data-rc-shop] a.rc-promo:nth-child(2){background:#214d80;color:white}
+      [data-rc-shop] a.rc-promo:nth-child(2) :is(span,small){color:#fff!important}
       [data-rc-shop] a:focus-visible{outline:2px solid #1565c0;outline-offset:2px}
       [data-rc-shop] .rc-copy{padding-left:26px;font-size:22px;line-height:1.35;font-weight:700}
       [data-rc-shop] .rc-copy small,[data-rc-shop] .rc-copy span{display:block;font-weight:500;font-size:13px}
