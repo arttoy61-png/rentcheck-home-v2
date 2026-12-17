@@ -63,20 +63,54 @@
 
   const surface = document.currentScript?.dataset.offerSurface;
   const surfaces = new Set(['home','youth','conversion','monthly','acquisition','registration','brokerage','contribution','apartment']);
-  const end = Date.parse('2026-12-21T00:00:00+09:00');
-  const campaigns = [
+  const [homeFood, homeElectronics, kitchenCampaign, searchCampaign, reserveCampaign] = [
     {
-      title: '세제 할인 대전',
-      href: 'https://link.coupang.com/a/jxSVOkJ1yu',
-      image: 'https://img4a.coupangcdn.com/image/affiliate/event/promotion/2026/12/16/d5719d07c6bf009d011484736d306914.png'
+      "title": "크리스마스 & 연말 홈파티",
+      "copy": "연말 홈파티 장보기",
+      "href": "https://link.coupang.com/a/jypR1DmWUm",
+      "image": "https://image7.coupangcdn.com/image/affiliate/event/promotion/2026/12/15/51714007eabf0065011419731d24c0de.jpg",
+      "end": "2026-12-31",
+      "labelDate": "12월 31일까지",
+      "expires": 1798729200000
     },
     {
-      title: '겨울맞이 생필품',
-      href: 'https://link.coupang.com/a/jxYIL4XO8a',
-      image: 'https://img2c.coupangcdn.com/image/affiliate/event/promotion/2026/12/16/24719d07d0bf007901146f736d2fc27f.png'
+      "title": "가전·디지털 연말 어워즈 SALE",
+      "copy": "연말 가전·디지털 특가",
+      "href": "https://link.coupang.com/a/jypSmcsiQK",
+      "image": "https://image12.coupangcdn.com/image/affiliate/event/promotion/2026/12/08/609cbbac351b00be01a505a5448ba88c.png",
+      "end": "2026-12-30",
+      "labelDate": "12월 30일까지",
+      "expires": 1798642800000
+    },
+    {
+      "title": "주방용품 SALE",
+      "copy": "냄비·조리도구 둘러보기",
+      "href": "https://link.coupang.com/a/jypSKKJPMa",
+      "image": "https://img5c.coupangcdn.com/image/affiliate/event/promotion/2026/11/30/180c5ca8647000a101709e6939bd6e00.png",
+      "end": "2026-12-27",
+      "labelDate": "12월 27일까지",
+      "expires": 1798383600000
+    },
+    {
+      "title": "크리스마스 선물 마켓",
+      "href": "https://link.coupang.com/a/jypSxUydzN",
+      "image": "https://image4.coupangcdn.com/image/affiliate/event/promotion/2026/12/01/d90cfea85a70002f0170ec6983d5f5d0.png",
+      "end": "2026-12-24",
+      "labelDate": "12월 24일까지",
+      "expires": 1798124400000
+    },
+    {
+      "title": "유아동 X-MAS 홀리데이 특가",
+      "href": "https://link.coupang.com/a/jypSaqcCT6",
+      "image": "https://img4a.coupangcdn.com/image/affiliate/event/promotion/2026/12/15/7571a60728bf00830114ad731c21861d.png",
+      "end": "2026-12-25",
+      "labelDate": "12월 25일까지",
+      "expires": 1798210800000
     }
   ];
-  if (surfaces.has(surface)) {
+  const campaigns = [homeFood, homeElectronics];
+  const isLive = item => Date.now() < item.expires;
+  if (surfaces.has(surface) || surface === 'guide') {
     const style = document.createElement('style');
     style.textContent = `
       [data-rc-shop][hidden],[data-moving-offer][hidden]{display:none!important}
@@ -103,6 +137,8 @@
       [data-rc-shop] .rc-rotation .rc-next{font-size:26px}
       [data-rc-shop] .rc-rotation :focus-visible{outline:2px solid #1565c0}
       @container(max-width:340px){[data-rc-shop] .rc-rotation a{font-size:13px;padding-inline:2px}}
+      @container(max-width:380px){[data-rc-shop] .rc-rotation a.rc-reserve{font-size:clamp(12px,3.65cqw,14px);padding-inline:0;letter-spacing:-.05em;line-height:20.25px}}
+      @container(max-width:340px){[data-rc-shop] .rc-rotation a.rc-reserve{line-height:17.55px}}
       [data-rc-shop] iframe{display:block;border:0;width:100%;height:44px;margin-top:12px;min-height:0}
       [data-rc-shop] .rc-disc{font-size:12px;color:#59687b;line-height:1.6;margin-top:9px}
       @container (max-width:800px){
@@ -115,7 +151,7 @@
         [data-rc-shop] a.rc-promo:not(:only-child){flex-direction:column-reverse;align-items:stretch;border-radius:12px}
         [data-rc-shop] .rc-promo:not(:only-child) img{width:100%;mask-image:none}
         [data-rc-shop] .rc-promo:only-child img{width:min(40%,136px)}
-        [data-rc-shop] .rc-copy{padding:12px;font-size:15px}
+        [data-rc-shop] .rc-copy{padding:12px;font-size:15px;text-wrap:balance;overflow-wrap:anywhere}
         [data-rc-shop] .rc-copy small{font-size:11px;margin-bottom:5px}
         [data-rc-shop] .rc-promo:not(:only-child) .rc-copy span{display:none}
         [data-rc-shop] .rc-head{font-size:17px;gap:3px}
@@ -125,7 +161,7 @@
   }
 
   function addRecommendations(box) {
-    const items = [
+    const standardItems = [
       ['쿠팡 골드박스', 'https://link.coupang.com/a/jxS28tsveu'],
       ['가구·홈인테리어', offers.interior.href],
       ['자취방 주방용품', offers.kitchen.href],
@@ -145,10 +181,17 @@
     const play = row.querySelector('.rc-play');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let index = 0, paused = motion.matches, timer;
+    const liveItems = () => [
+      ...[searchCampaign, reserveCampaign].filter(isLive).slice(0, 1).map(x => [x.title, x.href]),
+      ...standardItems
+    ];
     function render() {
+      const items = liveItems();
+      index %= items.length;
       const [label, href] = items[index];
       link.textContent = label + ' ↗';
       link.href = href;
+      link.classList.toggle('rc-reserve', href === reserveCampaign.href);
       play.textContent = paused ? '▶' : 'Ⅱ';
       play.setAttribute('aria-label',paused ? '추천 자동 전환 시작' : '추천 자동 전환 정지');
     }
@@ -158,7 +201,7 @@
       timer = setTimeout(next, 3000);
     }
     function next() {
-      index = (index + 1) % items.length;
+      index = (index + 1) % liveItems().length;
       render();
       schedule();
     }
@@ -168,8 +211,12 @@
       link.addEventListener(event, () => clearTimeout(timer));
     }
     for (const event of ['pointerleave','pointercancel','blur']) link.addEventListener(event,schedule);
-    document.addEventListener('visibilitychange',schedule);
-    window.addEventListener('pageshow',schedule);
+    const refresh = () => { render(); schedule(); };
+    window.addEventListener('pageshow',refresh);
+    document.addEventListener('visibilitychange',refresh);
+    for (const item of [searchCampaign, reserveCampaign].filter(isLive)) {
+      setTimeout(() => { index = 0; refresh(); }, item.expires - Date.now());
+    }
     motion.addEventListener?.('change', () => { paused = motion.matches; render(); schedule(); });
     box.querySelector('iframe').before(row);
     render();
@@ -185,28 +232,34 @@
       <iframe title="쿠팡 상품 검색" src="https://coupa.ng/crYWGx" width="100%" height="44" frameborder="0" scrolling="no" referrerpolicy="origin" loading="lazy"></iframe>
       <div class="rc-disc">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>`;
     addRecommendations(box);
-    if (Date.now() >= end) return box;
+    const visible = campaigns.filter(isLive);
+    if (!visible.length) return box;
     const title = box.querySelector('.rc-head span');
     const pair = document.createElement('div');
     pair.className = 'rc-pair';
-    title.textContent = '이번 주 생활용품 기획전';
-    for (const item of campaigns) {
+    title.textContent = '오늘의 쿠팡 기획전';
+    for (const item of visible) {
       const link = document.createElement('a');
       link.className = 'rc-promo';
       link.href = item.href;
+      link.setAttribute('aria-label', item.copy + ' · ' + item.title + ' · ' + item.labelDate);
       link.target = '_top';
       link.rel = 'sponsored noopener';
       link.referrerPolicy = 'origin';
-      link.innerHTML = `<span class="rc-copy"><small>12월 20일까지</small>${item.title}<span>기획전 보기　→</span></span>
+      link.innerHTML = `<span class="rc-copy"><small>${item.labelDate}</small>${item.copy}<span>기획전 보기　→</span></span>
         <img width="545" height="545" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
       const img = link.querySelector('img');
       img.addEventListener('error', () => img.remove(), { once: true });
       img.src = item.image;
+      link.dataset.expires = String(item.expires);
       pair.append(link);
     }
     box.querySelector('.rc-head').after(pair);
     function expire() {
-      if (Date.now() < end) return;
+      for (const link of pair.children ? Array.from(pair.children) : []) {
+        if (Date.now() >= Number(link.dataset.expires)) link.remove();
+      }
+      if (pair.firstElementChild) return;
       pair.remove();
       title.textContent = '쿠팡 상품 검색';
       window.removeEventListener('pageshow', expire);
@@ -214,7 +267,7 @@
     }
     window.addEventListener('pageshow', expire);
     document.addEventListener('visibilitychange', expire);
-    setTimeout(expire, Math.max(0,end-Date.now()));
+    for (const item of visible) setTimeout(expire, Math.max(0, item.expires - Date.now()));
     return box;
   }
   // Use the approved links without adding page data or changing the destination.
@@ -340,23 +393,78 @@
     img.src = item.image;
     return box;
   }
+  function campaignCard(item, placement, modal = false) {
+    const box = document.createElement('aside');
+    box.dataset.rcShop = placement;
+    box.setAttribute('aria-label', '쿠팡 파트너스 제휴 광고');
+    box.style.cssText = `box-sizing:border-box;width:${modal ? 'calc(100% - 40px)' : '100%'};max-width:728px;min-width:0;margin:14px auto;text-align:left;word-break:keep-all;font-family:Gmarket,sans-serif`;
+    box.innerHTML = `<div class="rc-head"><span>오늘의 쿠팡 기획전</span><span class="rc-tag">제휴 광고 · 쿠팡 파트너스</span></div>
+      <div class="rc-pair"><a class="rc-promo" href="${item.href}" target="_top" rel="sponsored noopener" referrerpolicy="origin"><span class="rc-copy"><small>${item.labelDate}</small>${item.copy || item.title}<span>기획전 보기　→</span></span><img width="545" height="545" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div>
+      <div class="rc-disc">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>`;
+    const img = box.querySelector('img');
+    img.addEventListener('error', () => img.remove(), { once: true });
+    box.querySelector('a').setAttribute('aria-label', item.title + ' · ' + item.labelDate);
+    img.src = item.image;
+    return box;
+  }
+  // Use the same KST cutoffs for fresh visits and pages left open overnight.
+  function refreshAtEnd(refresh) {
+    for (const item of [searchCampaign, reserveCampaign, kitchenCampaign, ...campaigns]) {
+      if (isLive(item)) setTimeout(refresh, Math.max(0, item.expires - Date.now()));
+    }
+    window.addEventListener('pageshow', refresh);
+    document.addEventListener('visibilitychange', refresh);
+  }
+
+  function candidates(key) {
+    const gift = isLive(searchCampaign) ? searchCampaign : reserveCampaign;
+    const first = {
+      youth: kitchenCampaign, monthly: kitchenCampaign, conversion: gift,
+      acquisition: homeElectronics, registration: homeFood, brokerage: gift,
+      contribution: homeElectronics, apartment: homeFood,
+      boxes: gift, interior: homeFood, appliances: homeElectronics
+    }[key];
+    return [first, gift, homeElectronics, homeFood].filter(item => item && isLive(item));
+  }
+
   if (surface === 'guide') {
-    document.querySelectorAll('[data-guide-ad]').forEach((slot, i) => {
-      const key = slot.dataset.guideAd;
-      if (offers[topics[key] || key] && !slot.firstElementChild) {
-        slot.append(relatedOffer(key, 'guide_' + key + '_' + i));
-      }
-    });
+    const slots = Array.from(document.querySelectorAll('[data-guide-ad]'))
+      .filter(slot => !slot.firstElementChild && offers[topics[slot.dataset.guideAd] || slot.dataset.guideAd])
+      .map(slot => ({slot, key: slot.dataset.guideAd}));
+    function renderGuide() {
+      const used = new Set();
+      slots.forEach((entry, i) => {
+        const {slot, key} = entry;
+        const tenant = /^\/blog\/redevelopment-tenant\/(index\.html)?$/.test(location.pathname);
+        const preferred = tenant && key === 'interior' ? 'youth' : key;
+        const item = candidates(preferred).find(x => !used.has(x));
+        if (item) used.add(item);
+        if (entry.node && entry.item === item) return;
+        const placement = 'guide_' + key + '_' + i;
+        entry.item = item;
+        entry.node = item ? campaignCard(item, placement) : relatedOffer(key, placement);
+        slot.replaceChildren(entry.node);
+      });
+    }
+    renderGuide();
+    refreshAtEnd(renderGuide);
     return;
   }
 
   function bind(key, target, anchor, ready, guide, placement=key) {
     if(!target || !anchor) return;
-    let cards, moving;
+    let cards, moving, current;
     function sync(){
       const active=ready();
       if(active) {
-        if(!cards) cards=resultOffer(key,placement);
+        // Home already displays both main cards and the seasonal recommendation.
+        const item = candidates(key).find(x => surface !== 'home' || x === kitchenCampaign);
+        if (!cards || current !== item) {
+          current = item;
+          const next = item ? campaignCard(item, placement, placement === 'youth') : resultOffer(key, placement);
+          if (cards) cards.replaceWith(next);
+          cards = next;
+        }
         // Apartment details are rebuilt when the area or contract type changes.
         const result = key==='apartment'
           ? target.querySelector('.deals, section.card') || anchor
@@ -369,6 +477,7 @@
       if(cards) cards.hidden=!active;
       if(moving) moving.hidden=!active;
     }
+    refreshAtEnd(sync);
     new MutationObserver(sync).observe(target,{attributes:true,attributeFilter:['hidden','class','style'],childList:key==='apartment'});
     sync();
   }
