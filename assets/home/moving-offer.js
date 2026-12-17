@@ -94,6 +94,15 @@
       [data-rc-shop] .rc-copy small{margin-bottom:9px}
       [data-rc-shop] .rc-copy span{margin-top:15px}
       [data-rc-shop] .rc-promo img{width:164px;height:auto;display:block;mask-image:linear-gradient(90deg,transparent,black 12%)}
+      [data-rc-shop] .rc-rotation{display:flex;align-items:center;gap:4px;box-sizing:border-box;margin-top:12px;padding:3px 4px 3px 12px;border:1px solid #dce4ee;background:#f5f8fc;border-radius:10px;line-height:1.35}
+      [data-rc-shop] .rc-rotation .rc-chip{background:#143355;color:#ffe19a;padding:4px 8px;font-size:12px;border-radius:6px;font-weight:700;white-space:nowrap}
+      [data-rc-shop] .rc-rotation a{flex:1;min-width:0;padding:11px 5px;font-size:15px;font-weight:700;color:#132c4c;text-decoration:none}
+      [data-rc-shop] .rc-rotation a:hover{text-decoration:underline}
+      [data-rc-shop] .rc-rotation button{flex:0 0 40px;min-width:0;width:40px;height:40px;padding:0;margin:0;border:0;background:transparent;color:#305170;font:700 15px Arial,sans-serif;cursor:pointer;border-radius:7px}
+      [data-rc-shop] .rc-rotation button:hover{background:#e4ebf6}
+      [data-rc-shop] .rc-rotation .rc-next{font-size:26px}
+      [data-rc-shop] .rc-rotation :focus-visible{outline:2px solid #1565c0}
+      @container(max-width:340px){[data-rc-shop] .rc-rotation a{font-size:13px;padding-inline:2px}}
       [data-rc-shop] iframe{display:block;border:0;width:100%;height:44px;margin-top:12px;min-height:0}
       [data-rc-shop] .rc-disc{font-size:12px;color:#59687b;line-height:1.6;margin-top:9px}
       @container (max-width:800px){
@@ -115,6 +124,58 @@
     document.head.append(style);
   }
 
+  function addRecommendations(box) {
+    const items = [
+      ['쿠팡 골드박스', 'https://link.coupang.com/a/jxS28tsveu'],
+      ['가구·홈인테리어', offers.interior.href],
+      ['자취방 주방용품', offers.kitchen.href],
+      ['가전·디지털', offers.appliances.href],
+      ['코멧 이사박스', offers.boxes.href]
+    ];
+    const row = document.createElement('div');
+    row.className = 'rc-rotation';
+    row.setAttribute('role','group');
+    row.setAttribute('aria-label','쿠팡 추천 바로가기');
+    row.innerHTML = `
+      <span class="rc-chip">추천</span>
+      <a target="_top" rel="sponsored noopener" referrerpolicy="origin"></a>
+      <button type="button" class="rc-play"></button>
+      <button type="button" class="rc-next" aria-label="다음 추천 보기">›</button>`;
+    const link = row.querySelector('a');
+    const play = row.querySelector('.rc-play');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0, paused = motion.matches, timer;
+    function render() {
+      const [label, href] = items[index];
+      link.textContent = label + ' ↗';
+      link.href = href;
+      play.textContent = paused ? '▶' : 'Ⅱ';
+      play.setAttribute('aria-label',paused ? '추천 자동 전환 시작' : '추천 자동 전환 정지');
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (paused || document.hidden || link.matches(':hover, :focus, :active')) return;
+      timer = setTimeout(next, 3000);
+    }
+    function next() {
+      index = (index + 1) % items.length;
+      render();
+      schedule();
+    }
+    play.addEventListener('click', () => { paused = !paused; render(); schedule(); });
+    row.querySelector('.rc-next').addEventListener('click',next);
+    for (const event of ['pointerenter','pointerdown','focus']) {
+      link.addEventListener(event, () => clearTimeout(timer));
+    }
+    for (const event of ['pointerleave','pointercancel','blur']) link.addEventListener(event,schedule);
+    document.addEventListener('visibilitychange',schedule);
+    window.addEventListener('pageshow',schedule);
+    motion.addEventListener?.('change', () => { paused = motion.matches; render(); schedule(); });
+    box.querySelector('iframe').before(row);
+    render();
+    schedule();
+  }
+
   function shop(placement) {
     const box = document.createElement('aside');
     box.dataset.rcShop = placement;
@@ -123,6 +184,7 @@
       <div class="rc-head"><span>쿠팡 상품 검색</span><span class="rc-tag">제휴 광고 · 쿠팡 파트너스</span></div>
       <iframe title="쿠팡 상품 검색" src="https://coupa.ng/crYWGx" width="100%" height="44" frameborder="0" scrolling="no" referrerpolicy="origin" loading="lazy"></iframe>
       <div class="rc-disc">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>`;
+    addRecommendations(box);
     if (Date.now() >= end) return box;
     const title = box.querySelector('.rc-head span');
     const pair = document.createElement('div');
