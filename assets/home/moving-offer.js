@@ -62,7 +62,7 @@
   }
 
   const surface = document.currentScript?.dataset.offerSurface;
-  const surfaces = new Set(['home','message','youth','conversion','monthly','acquisition','registration','brokerage','contribution','apartment']);
+  const surfaces = new Set(['home','message','youth','conversion','monthly','acquisition','registration','brokerage','contribution','apartment','jeonse-ratio','rent-yield','rent-check','neighborhood-price']);
   const [homeFood, homeElectronics, kitchenCampaign, searchCampaign, reserveCampaign] = [
     {
       "title": "크리스마스 & 연말 홈파티",
@@ -297,6 +297,7 @@
     youth: 'kitchen', monthly: 'kitchen', conversion: 'interior',
     acquisition: 'appliances', registration: 'interior', brokerage: 'boxes',
     contribution: 'appliances', apartment: 'interior',
+    'jeonse-ratio': 'boxes', 'rent-yield': 'appliances', 'rent-check': 'kitchen', 'neighborhood-price': 'interior',
     tenant: 'boxes', district: 'interior', ratio: 'appliances'
   };
 
@@ -422,12 +423,20 @@
       message: gift, youth: kitchenCampaign, monthly: kitchenCampaign, conversion: gift,
       acquisition: homeElectronics, registration: homeFood, brokerage: gift,
       contribution: homeElectronics, apartment: homeFood,
+      'jeonse-ratio': gift, 'rent-yield': homeElectronics, 'rent-check': kitchenCampaign, 'neighborhood-price': homeFood,
       boxes: gift, interior: homeFood, appliances: homeElectronics
     }[key];
     return [first, gift, homeElectronics, homeFood].filter(item => item && isLive(item));
   }
 
   if (surface === 'guide') {
+    const profile = find('main .rc-author-profile');
+    if (!find('[data-guide-ad]') && find('main')) {
+      const slot = document.createElement('div');
+      slot.dataset.guideAd = 'interior';
+      if (profile) profile.before(slot);
+      else find('main').append(slot);
+    }
     const slots = Array.from(document.querySelectorAll('[data-guide-ad]'))
       .filter(slot => !slot.firstElementChild && offers[topics[slot.dataset.guideAd] || slot.dataset.guideAd])
       .map(slot => ({slot, key: slot.dataset.guideAd}));
@@ -448,6 +457,9 @@
     }
     renderGuide();
     refreshAtEnd(renderGuide);
+    if (slots.length && /이사|이주 통보|입주 준비/.test(document.title) && !find('[data-moving-offer]')) {
+      mount(profile?.previousElementSibling || slots[slots.length - 1].slot, 'guide_move');
+    }
     return;
   }
 
@@ -468,9 +480,9 @@
         // Apartment details are rebuilt when the area or contract type changes.
         const result = key==='apartment'
           ? target.querySelector('.deals, section.card') || anchor
-          : anchor;
+          : key==='rent-check' ? target.querySelector('.verdict') : anchor;
         if(result.nextElementSibling!==cards) result.after(cards);
-        if(!moving && !['contribution','apartment'].includes(key)) {
+        if(!moving && !['contribution','apartment','jeonse-ratio','rent-yield','rent-check','neighborhood-price'].includes(key)) {
           moving=mount(guide || (target!==anchor && target.contains(anchor) ? target : cards),placement);
         }
       }
@@ -478,7 +490,7 @@
       if(moving) moving.hidden=!active;
     }
     refreshAtEnd(sync);
-    new MutationObserver(sync).observe(target,{attributes:true,attributeFilter:['hidden','class','style'],childList:key==='apartment'});
+    new MutationObserver(sync).observe(target,{attributes:true,attributeFilter:['hidden','class','style'],childList:['apartment','neighborhood-price','rent-check'].includes(key)});
     sync();
   }
   if(surface==='message'){
@@ -517,6 +529,22 @@
     const view=find('#view'), content=find('#content');
     if(view) bind(surface,view,view,()=>view.classList.contains('detpad'));
     else if(content) bind(surface,content,content,()=>!content.hidden);
+  } else if(surface==='rent-check'){
+    function connectNearby(){
+      const box=find('#nearbyResult');
+      if(!box) return;
+      watcher.disconnect();
+      bind(surface,box,box,()=>!!box.querySelector('.verdict') && !!box.querySelector('tr[data-nearby-index]'));
+    }
+    const watcher=new MutationObserver(connectNearby);
+    watcher.observe(find('#result').parentNode,{childList:true});
+    connectNearby();
+  } else if(surface==='neighborhood-price'){
+    const deals=find('#deals');
+    if(deals) bind(surface,deals,find('#summary'),()=>!deals.matches('.loading,.empty') && deals.childElementCount>0);
+  } else if(surface==='jeonse-ratio' || surface==='rent-yield'){
+    const result=find('#result');
+    bind(surface,result,result?.querySelector('.main,.result-main'),()=>result.classList.contains('show'));
   } else if(surfaces.has(surface)){
     const result=find('#result'), guide=find('.v2-content-guide');
     const bottom=guide?.closest('details') || guide || find('details.sources') || find('section.basis');
