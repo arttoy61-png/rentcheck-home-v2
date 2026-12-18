@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T02:49:05+00:00",
+  "generated_at": "2026-12-18T05:40:40+00:00",
   "source_generated_at": "2026-12-16T09:59:38",
   "source_status": {
     "LH": {
@@ -49,8 +49,598 @@
       "published_count": 85
     }
   },
-  "recruitment_count": 77,
+  "recruitment_count": 87,
   "items": [
+    {
+      "id": "SOCOS:boardId:6937",
+      "agency": "서울시 청년안심주택",
+      "agency_group": "SEOUL",
+      "title": "[민간임대] 왕십리역 라봄성동 추가모집공고",
+      "housing_types": [
+        "안심주택"
+      ],
+      "audiences": [
+        "청년"
+      ],
+      "region": "서울 성동구",
+      "published_at": "2026-12-17",
+      "deadline": "",
+      "open_state": "대상별 일정 확인",
+      "event": "신규",
+      "change": "동일",
+      "status_text": "대상별 일정 확인",
+      "is_gangseo": false,
+      "keywords": [
+        "청년",
+        "안심주택"
+      ],
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6937&menuNo=400008",
+      "source": "서울시 청년안심주택",
+      "content_signature": "fe43b8efcaa4041bc20e1dab907f5d17bc7500d0b595dec363abfb94292297f7",
+      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
+      "notice_kind": "recruitment",
+      "application_start": "",
+      "application_start_at": "2026-12-18T10:00:00+09:00",
+      "application_windows": [
+        {
+          "label": "청약신청",
+          "start": "2026-12-18",
+          "end": "2026-12-21",
+          "start_at": "2026-12-18T10:00:00+09:00",
+          "end_at": "2026-12-21T10:00:00+09:00",
+          "precision": "minute",
+          "conditional": false,
+          "restricted": false,
+          "condition": ""
+        }
+      ],
+      "schedule_type": "windows",
+      "deadline_precision": "minute",
+      "schedule_source": "official_detail_html",
+      "schedule_note": "공식 본문: 청약신청 : ‘26. 12. 18. (금) 10:00 ~ 12. 21. (월) 10:00",
+      "schedule_evidence": {
+        "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6937&menuNo=400008",
+        "kind": "official_notice_body",
+        "excerpt": "청약신청 : ‘26. 12. 18. (금) 10:00 ~ 12. 21. (월) 10:00"
+      },
+      "source_id": "SOCO",
+      "naver_detail": null,
+      "route": "/public-housing/notices/socos-boardid-6937/",
+      "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6937&menuNo=400008",
+      "official_link_label": "공식 모집공고 원문 →",
+      "indexable": true
+    },
+    {
+      "id": "SOCOS:boardId:6942",
+      "agency": "서울시 청년안심주택",
+      "agency_group": "SEOUL",
+      "title": "[민간임대] 연신내역 루체스테이션 추가모집공고",
+      "housing_types": [
+        "안심주택"
+      ],
+      "audiences": [
+        "청년"
+      ],
+      "region": "서울 은평구",
+      "published_at": "2026-12-17",
+      "deadline": "",
+      "open_state": "대상별 일정 확인",
+      "event": "신규",
+      "change": "동일",
+      "status_text": "대상별 일정 확인",
+      "is_gangseo": false,
+      "keywords": [
+        "청년",
+        "안심주택"
+      ],
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6942&menuNo=400008",
+      "source": "서울시 청년안심주택",
+      "content_signature": "04caa44056c86aa3508045b9f6e6594c5cf460f6fd0fcbdf38d0df9a64701cf4",
+      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
+      "notice_kind": "recruitment",
+      "application_start": "",
+      "application_start_at": "2026-12-21T10:00:00+09:00",
+      "application_windows": [
+        {
+          "label": "청약신청",
+          "start": "2026-12-21",
+          "end": "2026-12-22",
+          "start_at": "2026-12-21T10:00:00+09:00",
+          "end_at": "2026-12-22T23:00:00+09:00",
+          "precision": "minute",
+          "conditional": false,
+          "restricted": false,
+          "condition": ""
+        }
+      ],
+      "schedule_type": "windows",
+      "deadline_precision": "minute",
+      "schedule_source": "official_detail_html",
+      "schedule_note": "공식 본문: 청약신청 : ‘26. 12. 21. (월) 10:00 ~ 12. 22. (화) 23:00",
+      "schedule_evidence": {
+        "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6942&menuNo=400008",
+        "kind": "official_notice_body",
+        "excerpt": "청약신청 : ‘26. 12. 21. (월) 10:00 ~ 12. 22. (화) 23:00"
+      },
+      "source_id": "SOCO",
+      "naver_detail": null,
+      "route": "/public-housing/notices/socos-boardid-6942/",
+      "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6942&menuNo=400008",
+      "official_link_label": "공식 모집공고 원문 →",
+      "indexable": true
+    },
+    {
+      "id": "SOCOS:boardId:6936",
+      "agency": "서울시 청년안심주택",
+      "agency_group": "SEOUL",
+      "title": "[민간임대] 연신내역 더스튜디오163 추가모집공고",
+      "housing_types": [
+        "안심주택"
+      ],
+      "audiences": [
+        "청년"
+      ],
+      "region": "서울 은평구",
+      "published_at": "2026-12-17",
+      "deadline": "",
+      "open_state": "대상별 일정 확인",
+      "event": "신규",
+      "change": "동일",
+      "status_text": "대상별 일정 확인",
+      "is_gangseo": false,
+      "keywords": [
+        "청년",
+        "안심주택"
+      ],
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6936&menuNo=400008",
+      "source": "서울시 청년안심주택",
+      "content_signature": "6745cb16b1ce2d0c83a67f39d56473fd9a3327df917be523d63317259e28ef7e",
+      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
+      "notice_kind": "recruitment",
+      "application_start": "",
+      "application_start_at": "2026-12-21T00:00:00+09:00",
+      "application_windows": [
+        {
+          "label": "청약신청",
+          "start": "2026-12-21",
+          "end": "2026-12-21",
+          "start_at": "2026-12-21T00:00:00+09:00",
+          "end_at": "2026-12-21T23:00:00+09:00",
+          "precision": "minute",
+          "conditional": false,
+          "restricted": false,
+          "condition": ""
+        }
+      ],
+      "schedule_type": "windows",
+      "deadline_precision": "minute",
+      "schedule_source": "official_detail_html",
+      "schedule_note": "공식 본문: 청약신청 : ‘26. 12. 21. (월) 00:00 ~ 23:00",
+      "schedule_evidence": {
+        "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6936&menuNo=400008",
+        "kind": "official_notice_body",
+        "excerpt": "청약신청 : ‘26. 12. 21. (월) 00:00 ~ 23:00"
+      },
+      "source_id": "SOCO",
+      "naver_detail": null,
+      "route": "/public-housing/notices/socos-boardid-6936/",
+      "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6936&menuNo=400008",
+      "official_link_label": "공식 모집공고 원문 →",
+      "indexable": true
+    },
+    {
+      "id": "SOCOS:boardId:6938",
+      "agency": "서울시 청년안심주택",
+      "agency_group": "SEOUL",
+      "title": "[민간임대] 아차산역 백악관타워 추가모집공고",
+      "housing_types": [
+        "안심주택"
+      ],
+      "audiences": [
+        "청년"
+      ],
+      "region": "서울 광진구",
+      "published_at": "2026-12-17",
+      "deadline": "",
+      "open_state": "대상별 일정 확인",
+      "event": "신규",
+      "change": "동일",
+      "status_text": "대상별 일정 확인",
+      "is_gangseo": false,
+      "keywords": [
+        "청년",
+        "안심주택"
+      ],
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6938&menuNo=400008",
+      "source": "서울시 청년안심주택",
+      "content_signature": "e303fee1c46897c5c66824c0255cdfb391aaebba72351ea41609c9bb69452a95",
+      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
+      "notice_kind": "recruitment",
+      "application_start": "",
+      "application_start_at": "2026-12-18T00:00:00+09:00",
+      "application_windows": [
+        {
+          "label": "청약신청",
+          "start": "2026-12-18",
+          "end": "2026-12-21",
+          "start_at": "2026-12-18T00:00:00+09:00",
+          "end_at": "2026-12-21T23:00:00+09:00",
+          "precision": "minute",
+          "conditional": false,
+          "restricted": false,
+          "condition": ""
+        }
+      ],
+      "schedule_type": "windows",
+      "deadline_precision": "minute",
+      "schedule_source": "official_detail_html",
+      "schedule_note": "공식 본문: 청약신청 : ‘26. 12. 18. (금) 00:00 ~ 12. 21. (월) 23:00",
+      "schedule_evidence": {
+        "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6938&menuNo=400008",
+        "kind": "official_notice_body",
+        "excerpt": "청약신청 : ‘26. 12. 18. (금) 00:00 ~ 12. 21. (월) 23:00"
+      },
+      "source_id": "SOCO",
+      "naver_detail": null,
+      "route": "/public-housing/notices/socos-boardid-6938/",
+      "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6938&menuNo=400008",
+      "official_link_label": "공식 모집공고 원문 →",
+      "indexable": true
+    },
+    {
+      "id": "SOCOS:boardId:6944",
+      "agency": "서울시 청년안심주택",
+      "agency_group": "SEOUL",
+      "title": "[민간임대] 숭곡초교역(예정) 성북펠릭스 추가모집공고",
+      "housing_types": [
+        "안심주택"
+      ],
+      "audiences": [
+        "청년"
+      ],
+      "region": "서울 성북구",
+      "published_at": "2026-12-17",
+      "deadline": "",
+      "open_state": "대상별 일정 확인",
+      "event": "신규",
+      "change": "동일",
+      "status_text": "대상별 일정 확인",
+      "is_gangseo": false,
+      "keywords": [
+        "청년",
+        "안심주택"
+      ],
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6944&menuNo=400008",
+      "source": "서울시 청년안심주택",
+      "content_signature": "f755242204acbcd019a4e9d567a6a9e693d1feaa5f331c776ffb5caff4cdd7ff",
+      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
+      "notice_kind": "recruitment",
+      "application_start": "",
+      "application_start_at": "2026-12-21T00:00:00+09:00",
+      "application_windows": [
+        {
+          "label": "청약신청",
+          "start": "2026-12-21",
+          "end": "2026-12-22",
+          "start_at": "2026-12-21T00:00:00+09:00",
+          "end_at": "2026-12-22T23:00:00+09:00",
+          "precision": "minute",
+          "conditional": false,
+          "restricted": false,
+          "condition": ""
+        }
+      ],
+      "schedule_type": "windows",
+      "deadline_precision": "minute",
+      "schedule_source": "official_detail_html",
+      "schedule_note": "공식 본문: 청약신청 : ‘26. 12. 21. (월) 00:00 ~ 12. 22. (화) 23:00",
+      "schedule_evidence": {
+        "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6944&menuNo=400008",
+        "kind": "official_notice_body",
+        "excerpt": "청약신청 : ‘26. 12. 21. (월) 00:00 ~ 12. 22. (화) 23:00"
+      },
+      "source_id": "SOCO",
+      "naver_detail": null,
+      "route": "/public-housing/notices/socos-boardid-6944/",
+      "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6944&menuNo=400008",
+      "official_link_label": "공식 모집공고 원문 →",
+      "indexable": true
+    },
+    {
+      "id": "SOCOS:boardId:6945",
+      "agency": "서울시 청년안심주택",
+      "agency_group": "SEOUL",
+      "title": "[민간임대] 상봉역 상봉동양엔파트 추가모집공고",
+      "housing_types": [
+        "안심주택"
+      ],
+      "audiences": [
+        "청년"
+      ],
+      "region": "서울 중랑구",
+      "published_at": "2026-12-17",
+      "deadline": "",
+      "open_state": "대상별 일정 확인",
+      "event": "신규",
+      "change": "동일",
+      "status_text": "대상별 일정 확인",
+      "is_gangseo": false,
+      "keywords": [
+        "청년",
+        "안심주택"
+      ],
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6945&menuNo=400008",
+      "source": "서울시 청년안심주택",
+      "content_signature": "1d9260c2cec29ff0a4e0c48130b2286387e0bf82eaf4edae95427af643ad8a1c",
+      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
+      "notice_kind": "recruitment",
+      "application_start": "",
+      "application_start_at": "2026-12-21T10:00:00+09:00",
+      "application_windows": [
+        {
+          "label": "청약신청",
+          "start": "2026-12-21",
+          "end": "2026-12-21",
+          "start_at": "2026-12-21T10:00:00+09:00",
+          "end_at": "2026-12-21T23:00:00+09:00",
+          "precision": "minute",
+          "conditional": false,
+          "restricted": false,
+          "condition": ""
+        }
+      ],
+      "schedule_type": "windows",
+      "deadline_precision": "minute",
+      "schedule_source": "official_detail_html",
+      "schedule_note": "공식 본문: 청약신청 : ‘26. 12. 21. (월) 10:00 ~ 23:00",
+      "schedule_evidence": {
+        "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6945&menuNo=400008",
+        "kind": "official_notice_body",
+        "excerpt": "청약신청 : ‘26. 12. 21. (월) 10:00 ~ 23:00"
+      },
+      "source_id": "SOCO",
+      "naver_detail": null,
+      "route": "/public-housing/notices/socos-boardid-6945/",
+      "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6945&menuNo=400008",
+      "official_link_label": "공식 모집공고 원문 →",
+      "indexable": true
+    },
+    {
+      "id": "SOCOS:boardId:6941",
+      "agency": "서울시 청년안심주택",
+      "agency_group": "SEOUL",
+      "title": "[민간임대] 미아사거리역 미아 헤리츠타워 추가모집공고",
+      "housing_types": [
+        "안심주택"
+      ],
+      "audiences": [
+        "청년"
+      ],
+      "region": "서울 성북구",
+      "published_at": "2026-12-17",
+      "deadline": "",
+      "open_state": "대상별 일정 확인",
+      "event": "신규",
+      "change": "동일",
+      "status_text": "대상별 일정 확인",
+      "is_gangseo": false,
+      "keywords": [
+        "청년",
+        "안심주택"
+      ],
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6941&menuNo=400008",
+      "source": "서울시 청년안심주택",
+      "content_signature": "7d93e684387a187f0253e58f273b902f368fa2e56de0fc86eab5805876b6fb75",
+      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
+      "notice_kind": "recruitment",
+      "application_start": "",
+      "application_start_at": "2026-12-21T09:00:00+09:00",
+      "application_windows": [
+        {
+          "label": "청약신청",
+          "start": "2026-12-21",
+          "end": "2026-12-23",
+          "start_at": "2026-12-21T09:00:00+09:00",
+          "end_at": "2026-12-23T17:00:00+09:00",
+          "precision": "minute",
+          "conditional": false,
+          "restricted": false,
+          "condition": ""
+        }
+      ],
+      "schedule_type": "windows",
+      "deadline_precision": "minute",
+      "schedule_source": "official_detail_html",
+      "schedule_note": "공식 본문: 청약신청 : ‘26. 12. 21. (월) 09:00 ~ 12. 23. (수) 17:00",
+      "schedule_evidence": {
+        "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6941&menuNo=400008",
+        "kind": "official_notice_body",
+        "excerpt": "청약신청 : ‘26. 12. 21. (월) 09:00 ~ 12. 23. (수) 17:00"
+      },
+      "source_id": "SOCO",
+      "naver_detail": null,
+      "route": "/public-housing/notices/socos-boardid-6941/",
+      "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6941&menuNo=400008",
+      "official_link_label": "공식 모집공고 원문 →",
+      "indexable": true
+    },
+    {
+      "id": "SOCOS:boardId:6940",
+      "agency": "서울시 청년안심주택",
+      "agency_group": "SEOUL",
+      "title": "[민간임대] 노량진역 한강더퍼스트타워 추가모집공고",
+      "housing_types": [
+        "안심주택"
+      ],
+      "audiences": [
+        "청년"
+      ],
+      "region": "서울 동작구",
+      "published_at": "2026-12-17",
+      "deadline": "",
+      "open_state": "대상별 일정 확인",
+      "event": "신규",
+      "change": "동일",
+      "status_text": "대상별 일정 확인",
+      "is_gangseo": false,
+      "keywords": [
+        "청년",
+        "안심주택"
+      ],
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6940&menuNo=400008",
+      "source": "서울시 청년안심주택",
+      "content_signature": "87b024b5fc0b4ed9f24e1dbc3bf4f58c4e195f7d9920c4ca2117db21f77d3330",
+      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
+      "notice_kind": "recruitment",
+      "application_start": "",
+      "application_start_at": "2026-12-21T10:00:00+09:00",
+      "application_windows": [
+        {
+          "label": "청약신청",
+          "start": "2026-12-21",
+          "end": "2026-12-21",
+          "start_at": "2026-12-21T10:00:00+09:00",
+          "end_at": "2026-12-21T18:00:00+09:00",
+          "precision": "minute",
+          "conditional": false,
+          "restricted": false,
+          "condition": ""
+        }
+      ],
+      "schedule_type": "windows",
+      "deadline_precision": "minute",
+      "schedule_source": "official_detail_html",
+      "schedule_note": "공식 본문: 청약신청 : ‘26. 12. 21. (월) 10:00 ~ 18:00",
+      "schedule_evidence": {
+        "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6940&menuNo=400008",
+        "kind": "official_notice_body",
+        "excerpt": "청약신청 : ‘26. 12. 21. (월) 10:00 ~ 18:00"
+      },
+      "source_id": "SOCO",
+      "naver_detail": null,
+      "route": "/public-housing/notices/socos-boardid-6940/",
+      "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6940&menuNo=400008",
+      "official_link_label": "공식 모집공고 원문 →",
+      "indexable": true
+    },
+    {
+      "id": "SOCOS:boardId:6943",
+      "agency": "서울시 청년안심주택",
+      "agency_group": "SEOUL",
+      "title": "[민간임대] 노량진역 더써밋타워 추가모집공고",
+      "housing_types": [
+        "안심주택"
+      ],
+      "audiences": [
+        "청년"
+      ],
+      "region": "서울 동작구",
+      "published_at": "2026-12-17",
+      "deadline": "",
+      "open_state": "대상별 일정 확인",
+      "event": "신규",
+      "change": "동일",
+      "status_text": "대상별 일정 확인",
+      "is_gangseo": false,
+      "keywords": [
+        "청년",
+        "안심주택"
+      ],
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6943&menuNo=400008",
+      "source": "서울시 청년안심주택",
+      "content_signature": "58ca9d5d49388992a415fe97b1251eea3cce62ba38d1aa2856d59876695e6233",
+      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
+      "notice_kind": "recruitment",
+      "application_start": "",
+      "application_start_at": "2026-12-21T10:00:00+09:00",
+      "application_windows": [
+        {
+          "label": "청약신청",
+          "start": "2026-12-21",
+          "end": "2026-12-21",
+          "start_at": "2026-12-21T10:00:00+09:00",
+          "end_at": "2026-12-21T18:00:00+09:00",
+          "precision": "minute",
+          "conditional": false,
+          "restricted": false,
+          "condition": ""
+        }
+      ],
+      "schedule_type": "windows",
+      "deadline_precision": "minute",
+      "schedule_source": "official_detail_html",
+      "schedule_note": "공식 본문: 청약신청 : ‘26. 12. 21. (월) 10:00 ~ 18:00",
+      "schedule_evidence": {
+        "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6943&menuNo=400008",
+        "kind": "official_notice_body",
+        "excerpt": "청약신청 : ‘26. 12. 21. (월) 10:00 ~ 18:00"
+      },
+      "source_id": "SOCO",
+      "naver_detail": null,
+      "route": "/public-housing/notices/socos-boardid-6943/",
+      "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6943&menuNo=400008",
+      "official_link_label": "공식 모집공고 원문 →",
+      "indexable": true
+    },
+    {
+      "id": "SOCOS:boardId:6939",
+      "agency": "서울시 청년안심주택",
+      "agency_group": "SEOUL",
+      "title": "[민간임대] 강변역 비바힐스강변 추가모집공고",
+      "housing_types": [
+        "안심주택"
+      ],
+      "audiences": [
+        "청년"
+      ],
+      "region": "서울 광진구",
+      "published_at": "2026-12-17",
+      "deadline": "",
+      "open_state": "대상별 일정 확인",
+      "event": "신규",
+      "change": "동일",
+      "status_text": "대상별 일정 확인",
+      "is_gangseo": false,
+      "keywords": [
+        "청년",
+        "안심주택"
+      ],
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6939&menuNo=400008",
+      "source": "서울시 청년안심주택",
+      "content_signature": "a3d18ad4ff44181e4ef67a79517cf3f730c15f89d12350ce503b8400cd9a1a1c",
+      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
+      "notice_kind": "recruitment",
+      "application_start": "",
+      "application_start_at": "2026-12-21T10:00:00+09:00",
+      "application_windows": [
+        {
+          "label": "청약신청",
+          "start": "2026-12-21",
+          "end": "2026-12-21",
+          "start_at": "2026-12-21T10:00:00+09:00",
+          "end_at": "2026-12-21T16:00:00+09:00",
+          "precision": "minute",
+          "conditional": false,
+          "restricted": false,
+          "condition": ""
+        }
+      ],
+      "schedule_type": "windows",
+      "deadline_precision": "minute",
+      "schedule_source": "official_detail_html",
+      "schedule_note": "공식 본문: 청약신청 : ‘26. 12. 21. (월) 10:00 ~ 16:00",
+      "schedule_evidence": {
+        "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6939&menuNo=400008",
+        "kind": "official_notice_body",
+        "excerpt": "청약신청 : ‘26. 12. 21. (월) 10:00 ~ 16:00"
+      },
+      "source_id": "SOCO",
+      "naver_detail": null,
+      "route": "/public-housing/notices/socos-boardid-6939/",
+      "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6939&menuNo=400008",
+      "official_link_label": "공식 모집공고 원문 →",
+      "indexable": true
+    },
     {
       "id": "SH:seq:314905",
       "agency": "SH",
@@ -4106,5 +4696,21 @@
       "official_link_label": "공식 모집공고 원문 →",
       "indexable": true
     }
-  ]
+  ],
+  "partial_verified_backfill": {
+    "checked_source_commit": "700bc92c30b42221f0c681fbab1f6e59515a0280",
+    "source_generated_at": "2026-12-18T09:36:52",
+    "added_notice_ids": [
+      "SOCOS:boardId:6936",
+      "SOCOS:boardId:6937",
+      "SOCOS:boardId:6938",
+      "SOCOS:boardId:6939",
+      "SOCOS:boardId:6940",
+      "SOCOS:boardId:6941",
+      "SOCOS:boardId:6942",
+      "SOCOS:boardId:6943",
+      "SOCOS:boardId:6944",
+      "SOCOS:boardId:6945"
+    ]
+  }
 }

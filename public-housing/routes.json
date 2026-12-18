@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-16T02:49:05+00:00",
+  "generated_at": "2026-12-18T05:40:40+00:00",
   "source_generated_at": "2026-12-16T09:59:38",
-  "source_recruitment_count": 78,
-  "recruitment_count": 77,
+  "source_recruitment_count": 88,
+  "recruitment_count": 87,
   "duplicate_count": 1,
-  "generated_count": 77,
+  "generated_count": 87,
   "redirect_count": 1,
   "duplicate_groups": [
     {
@@ -98,6 +98,32 @@
     "LH:panId:2015122300020759": "/public-housing/notices/lh-2015122300020759/",
     "LH:panId:2015122300020749": "/public-housing/notices/lh-2015122300020749/",
     "LH:panId:2015122300020750": "/public-housing/notices/lh-2015122300020750/",
-    "LH:panId:2015122300020843": "/public-housing/notices/lh-2015122300020843/"
+    "LH:panId:2015122300020843": "/public-housing/notices/lh-2015122300020843/",
+    "SOCOS:boardId:6937": "/public-housing/notices/socos-boardid-6937/",
+    "SOCOS:boardId:6942": "/public-housing/notices/socos-boardid-6942/",
+    "SOCOS:boardId:6936": "/public-housing/notices/socos-boardid-6936/",
+    "SOCOS:boardId:6938": "/public-housing/notices/socos-boardid-6938/",
+    "SOCOS:boardId:6944": "/public-housing/notices/socos-boardid-6944/",
+    "SOCOS:boardId:6945": "/public-housing/notices/socos-boardid-6945/",
+    "SOCOS:boardId:6941": "/public-housing/notices/socos-boardid-6941/",
+    "SOCOS:boardId:6940": "/public-housing/notices/socos-boardid-6940/",
+    "SOCOS:boardId:6943": "/public-housing/notices/socos-boardid-6943/",
+    "SOCOS:boardId:6939": "/public-housing/notices/socos-boardid-6939/"
+  },
+  "partial_verified_backfill": {
+    "checked_source_commit": "700bc92c30b42221f0c681fbab1f6e59515a0280",
+    "source_generated_at": "2026-12-18T09:36:52",
+    "added_notice_ids": [
+      "SOCOS:boardId:6936",
+      "SOCOS:boardId:6937",
+      "SOCOS:boardId:6938",
+      "SOCOS:boardId:6939",
+      "SOCOS:boardId:6940",
+      "SOCOS:boardId:6941",
+      "SOCOS:boardId:6942",
+      "SOCOS:boardId:6943",
+      "SOCOS:boardId:6944",
+      "SOCOS:boardId:6945"
+    ]
   }
 }
