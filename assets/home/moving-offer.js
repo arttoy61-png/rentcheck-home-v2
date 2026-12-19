@@ -110,7 +110,7 @@
   ];
   const campaigns = [homeFood, homeElectronics];
   const isLive = item => Date.now() < item.expires;
-  if (surfaces.has(surface) || surface === 'guide') {
+  if (surfaces.has(surface) || surface === 'guide' || surface === 'notice') {
     const style = document.createElement('style');
     style.textContent = `
       [data-rc-shop][hidden],[data-moving-offer][hidden]{display:none!important}
@@ -429,15 +429,30 @@
     return [first, gift, homeElectronics, homeFood].filter(item => item && isLive(item));
   }
 
-  if (surface === 'guide') {
-    const profile = find('main .rc-author-profile');
-    if (!find('[data-guide-ad]') && find('main')) {
+  if (surface === 'guide' || surface === 'notice') {
+    const root = surface === 'notice' ? find('main.housing-detail article') : find('main');
+    if (!root) return;
+    const profile = root.querySelector('.rc-author-profile');
+    // Keep the publisher's existing slots, including manually curated inline placements.
+    const existing = root.querySelectorAll('[data-guide-ad]');
+    if (!existing.length) {
       const slot = document.createElement('div');
-      slot.dataset.guideAd = 'interior';
+      slot.dataset.guideAd = surface === 'notice' ? 'appliances' : 'interior';
       if (profile) profile.before(slot);
-      else find('main').append(slot);
+      else root.append(slot);
     }
-    const slots = Array.from(document.querySelectorAll('[data-guide-ad]'))
+    if (existing.length < 2) {
+      const headings = Array.from(root.querySelectorAll('h2')).filter(h => !h.closest('[data-guide-ad], .rc-author-profile, table, .related'));
+      const middle = headings[Math.floor(headings.length / 2)];
+      // Insert at a section boundary; never interrupt a table, application link or paragraph.
+      const boundary = middle?.closest('section.section') || middle;
+      if (boundary && root.contains(boundary)) {
+        const slot = document.createElement('div');
+        slot.dataset.guideAd = surface === 'notice' ? 'youth' : 'appliances';
+        boundary.before(slot);
+      }
+    }
+    const slots = Array.from(root.querySelectorAll('[data-guide-ad]'))
       .filter(slot => !slot.firstElementChild && offers[topics[slot.dataset.guideAd] || slot.dataset.guideAd])
       .map(slot => ({slot, key: slot.dataset.guideAd}));
     function renderGuide() {
@@ -449,7 +464,7 @@
         const item = candidates(preferred).find(x => !used.has(x));
         if (item) used.add(item);
         if (entry.node && entry.item === item) return;
-        const placement = 'guide_' + key + '_' + i;
+        const placement = surface + '_' + key + '_' + i;
         entry.item = item;
         entry.node = item ? campaignCard(item, placement) : relatedOffer(key, placement);
         slot.replaceChildren(entry.node);
@@ -457,7 +472,7 @@
     }
     renderGuide();
     refreshAtEnd(renderGuide);
-    if (slots.length && /이사|이주 통보|입주 준비/.test(document.title) && !find('[data-moving-offer]')) {
+    if (surface === 'guide' && slots.length && /이사|이주 통보|입주 준비/.test(document.title) && !find('[data-moving-offer]')) {
       mount(profile?.previousElementSibling || slots[slots.length - 1].slot, 'guide_move');
     }
     return;

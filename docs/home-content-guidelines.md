@@ -63,8 +63,8 @@ HOME의 직접 작성하는 가이드와 편집형 분석 글에 적용하는 �
 
 ### 자체 가이드 제휴 광고
 
-새 /blog/ 개별 가이드의 </head> 앞에 다음 공통 스크립트를 한 번 포함한다.
+새 /blog/ 개별 가이드 및 /analysis/ 편집형 분석 글의 </head> 앞에 다음 공통 스크립트를 한 번 포함한다.
 
-`<script defer data-offer-surface="guide" src="/assets/home/moving-offer.js?v=20261218-results2"></script>`
+`<script defer data-offer-surface="guide" src="/assets/home/moving-offer.js?v=20261219-articles1"></script>`
 
-본문 끝 작성자 소개 앞에 `<div data-guide-ad="interior"></div>` 한 곳을 둔다. 기존 직접 지정한 광고 위치는 유지한다. 기획전과 이사피플은 공통 스크립트가 처리하므로 글마다 링크를 복사하지 않는다. 발행 전 모바일에서 광고 중복과 가로 넘침을 확인한다.
+본문 끝 작성자 소개 앞에 `<div data-guide-ad="interior"></div>` 한 곳을 둔다. 공통 스크립트가 본문 중간 소제목 경계에 광고를 자동 추가한다. 광고 슬롯이 이미 두 곳이면 기존 직접 지정한 위치를 유지한다. 공고 상세는 기존 생성기에서 `data-offer-surface="notice"`를 연결하여 본문 중간과 끝에 광고를 표시한다. 공식 신청·자료 확인 링크와 일정표는 유지한다. 기획전과 이사피플은 공통 스크립트가 처리하므로 글마다 링크를 복사하지 않는다. 발행 전 모바일에서 광고 중복과 가로 넘침을 확인한다.
