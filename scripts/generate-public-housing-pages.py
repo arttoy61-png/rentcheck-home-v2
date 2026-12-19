@@ -562,8 +562,8 @@ def render_page(item: dict, route: str) -> str:
   <link rel="stylesheet" href="/public-housing/public-housing.css?v={STYLE_VERSION}">
   {schema}
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MPRR3J99YQ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-MPRR3J99YQ');</script>
-  <meta property="og:site_name" content="Rent Check"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="신청기간과 공고별 확인 포인트를 먼저 보는 Rent Check 임대주택 안내"><meta property="og:url" content="{esc(canonical)}"><meta property="og:type" content="article"><meta property="og:image" content="https://rent-check.kr/assets/share/rent-check-og-v2.png?v=20260829-2">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="신청기간·공급유형·공고별 확인 포인트를 정리합니다."><meta name="twitter:image" content="https://rent-check.kr/assets/share/rent-check-og-v2.png?v=20260829-2">
+  <meta property="og:site_name" content="Rent Check"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="신청기간과 공고별 확인 포인트를 먼저 보는 Rent Check 임대주택 안내"><meta property="og:url" content="{esc(canonical)}"><meta property="og:type" content="article"><meta property="og:image" content="https://rent-check.kr/assets/share/rent-check-og-20261219.png">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="신청기간·공급유형·공고별 확인 포인트를 정리합니다."><meta name="twitter:image" content="https://rent-check.kr/assets/share/rent-check-og-20261219.png">
   <script defer data-offer-surface="notice" src="/assets/home/moving-offer.js?v=20261219-articles1"></script>
 </head>
 <body>
