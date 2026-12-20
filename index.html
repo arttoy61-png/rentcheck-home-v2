@@ -683,7 +683,7 @@ toolDialog.addEventListener('click', event => {
 <main id="sms-screen" hidden>
   <header class="sms-bar"><div><strong>Rent Check</strong><a id="sms-home" href="/">홈으로</a></div></header>
   <div class="sms-wrap">
-    <h1 tabindex="-1">전월세 문자 만들기</h1>
+    <h2 class="rc-screen-title" tabindex="-1">전월세 문자 만들기</h2>
     <p class="sms-lead">보내는 사람과 상황을 고르면 초안이 나와요.</p>
     <div class="sms-roles" role="group" aria-label="보내는 사람">
       <button type="button" data-role="tenant" aria-pressed="true">세입자</button>
@@ -890,7 +890,7 @@ toolDialog.addEventListener('click', event => {
 </script><main id="youth-screen" hidden>
   <header class="sms-bar"><div><strong>Rent Check</strong><a id="youth-home" href="/">홈으로</a></div></header>
   <div class="ys-wrap">
-    <h1 tabindex="-1">청년임대 가점 계산</h1>
+    <h2 class="rc-screen-title" tabindex="-1">청년임대 가점 계산</h2>
     <p class="ys-lead">2026년 공고 사례로 내 순위의 LH·SH 가점을 비교해 보세요.</p>
     <ol class="ys-progress" aria-label="계산 순서"><li>순위 선택</li><li>가점 입력</li><li>결과 확인</li></ol>
     <section id="ys-rank" class="ys-card">
@@ -1097,22 +1097,22 @@ function compute(){
 })();
 </script><main id="apt-screen" hidden>
     <header class="sms-bar"><div><strong>Rent Check</strong><a id="apt-home" href="/">홈으로</a></div></header>
-    <h1 tabindex="-1">강서구 아파트 실거래</h1>
+    <h2 class="rc-screen-title" tabindex="-1">강서구 아파트 실거래</h2>
     <template id="apt-template"><iframe title="강서구 아파트 실거래 비교" src="/assets/home/renewal/apt.html"></iframe></template>
     <template id="profile-template"><iframe title="단지 상세보기" src="/assets/home/renewal/profile.html"></iframe></template>
 </main><main id="price-screen" hidden>
     <header class="sms-bar"><div><strong>Rent Check</strong><a id="price-home" href="/">홈으로</a></div></header>
-    <h1 tabindex="-1">강서구 집값</h1>
+    <h2 class="rc-screen-title" tabindex="-1">강서구 집값</h2>
     <template id="price-template"><iframe title="강서구 집값 조회" src="/assets/home/renewal/price.html"></iframe></template>
 </main><main id="rent-screen" hidden>
     <header class="sms-bar"><div><strong>Rent Check</strong><a id="rent-home" href="/">홈으로</a></div></header>
-    <h1 tabindex="-1">내 월세·전세 비교</h1>
+    <h2 class="rc-screen-title" tabindex="-1">내 월세·전세 비교</h2>
     <template id="rent-template"><iframe title="월세·전세 적정 확인" src="/assets/home/renewal/rent.html"></iframe></template>
 </main><main id="monthly-screen" hidden>
     <header class="sms-bar"><div><strong>Rent Check</strong><a id="monthly-home" href="/">홈으로</a></div></header>
-    <h1 tabindex="-1">전세·월세 비용 비교</h1>
+    <h2 class="rc-screen-title" tabindex="-1">전세·월세 비용 비교</h2>
     <template id="monthly-template"><iframe title="전세·월세 비용 비교" src="/assets/home/renewal/monthly.html"></iframe></template>
-</main><main id="rent-conversion-screen" class="calc-suite" hidden><header class="sms-bar"><div><strong>Rent Check</strong><a id="rent-conversion-home" href="/">홈으로</a></div></header><h1 tabindex="-1">전월세 전환 계산기</h1><template id="rent-conversion-template"><iframe title="전월세 전환 계산기" src="/assets/home/renewal/rent-conversion.html"></iframe></template></main><main id="brokerage-fee-screen" class="calc-suite" hidden><header class="sms-bar"><div><strong>Rent Check</strong><a id="brokerage-fee-home" href="/">홈으로</a></div></header><h1 tabindex="-1">중개보수 계산기</h1><template id="brokerage-fee-template"><iframe title="중개보수 계산기" src="/assets/home/renewal/brokerage-fee.html"></iframe></template></main><main id="jeonse-ratio-screen" class="calc-suite" hidden><header class="sms-bar"><div><strong>Rent Check</strong><a id="jeonse-ratio-home" href="/">홈으로</a></div></header><h1 tabindex="-1">전세가율 계산기</h1><template id="jeonse-ratio-template"><iframe title="전세가율 계산기" src="/assets/home/renewal/jeonse-ratio.html"></iframe></template></main><main id="rent-yield-screen" class="calc-suite" hidden><header class="sms-bar"><div><strong>Rent Check</strong><a id="rent-yield-home" href="/">홈으로</a></div></header><h1 tabindex="-1">임대 수익률 계산기</h1><template id="rent-yield-template"><iframe title="임대 수익률 계산기" src="/assets/home/renewal/rent-yield.html"></iframe></template></main><main id="calc-screen" class="calc-suite" hidden><header class="sms-bar"><div><strong>Rent Check</strong><a id="calc-home" href="/">홈으로</a></div></header><h1 tabindex="-1">재개발 분담금 계산기</h1><template id="calc-template"><iframe title="재개발 분담금 계산기" src="/assets/home/renewal/calc.html"></iframe></template></main><main id="public-housing-screen" class="calc-suite" hidden><header class="sms-bar"><div><strong>Rent Check</strong><a id="public-housing-home" href="/">홈으로</a></div></header><h1 tabindex="-1">LH·SH 임대 공고</h1><template id="public-housing-template"><iframe title="LH·SH 임대 공고" src="/assets/home/renewal/public-housing.html"></iframe></template></main><script >(() => {
+</main><main id="rent-conversion-screen" class="calc-suite" hidden><header class="sms-bar"><div><strong>Rent Check</strong><a id="rent-conversion-home" href="/">홈으로</a></div></header><h2 class="rc-screen-title" tabindex="-1">전월세 전환 계산기</h2><template id="rent-conversion-template"><iframe title="전월세 전환 계산기" src="/assets/home/renewal/rent-conversion.html"></iframe></template></main><main id="brokerage-fee-screen" class="calc-suite" hidden><header class="sms-bar"><div><strong>Rent Check</strong><a id="brokerage-fee-home" href="/">홈으로</a></div></header><h2 class="rc-screen-title" tabindex="-1">중개보수 계산기</h2><template id="brokerage-fee-template"><iframe title="중개보수 계산기" src="/assets/home/renewal/brokerage-fee.html"></iframe></template></main><main id="jeonse-ratio-screen" class="calc-suite" hidden><header class="sms-bar"><div><strong>Rent Check</strong><a id="jeonse-ratio-home" href="/">홈으로</a></div></header><h2 class="rc-screen-title" tabindex="-1">전세가율 계산기</h2><template id="jeonse-ratio-template"><iframe title="전세가율 계산기" src="/assets/home/renewal/jeonse-ratio.html"></iframe></template></main><main id="rent-yield-screen" class="calc-suite" hidden><header class="sms-bar"><div><strong>Rent Check</strong><a id="rent-yield-home" href="/">홈으로</a></div></header><h2 class="rc-screen-title" tabindex="-1">임대 수익률 계산기</h2><template id="rent-yield-template"><iframe title="임대 수익률 계산기" src="/assets/home/renewal/rent-yield.html"></iframe></template></main><main id="calc-screen" class="calc-suite" hidden><header class="sms-bar"><div><strong>Rent Check</strong><a id="calc-home" href="/">홈으로</a></div></header><h2 class="rc-screen-title" tabindex="-1">재개발 분담금 계산기</h2><template id="calc-template"><iframe title="재개발 분담금 계산기" src="/assets/home/renewal/calc.html"></iframe></template></main><main id="public-housing-screen" class="calc-suite" hidden><header class="sms-bar"><div><strong>Rent Check</strong><a id="public-housing-home" href="/">홈으로</a></div></header><h2 class="rc-screen-title" tabindex="-1">LH·SH 임대 공고</h2><template id="public-housing-template"><iframe title="LH·SH 임대 공고" src="/assets/home/renewal/public-housing.html"></iframe></template></main><script >(() => {
   const views = {'tenant-message':'sms','youth-score':'youth','apartment':'apt','neighborhood-price':'price','rent-check':'rent','rent-vs-monthly':'monthly'};
   for (const screen of document.querySelectorAll('.calc-suite')) {
     const slug = screen.id.replace(/-screen$/, '');
@@ -1191,7 +1191,7 @@ function compute(){
       document.getElementById(id+'-screen').hidden = id !== active;
       document.documentElement.classList.toggle(id+'-active',id === active);
     }
-    const title = active && document.querySelector('#'+active+'-screen h1');
+    const title = active && document.querySelector('#'+active+'-screen .rc-screen-title');
     if (active && active !== 'apt' && document.getElementById(active+'-template') && !document.querySelector('#'+active+'-screen iframe')) {
       const content=document.getElementById(active+'-template').content.cloneNode(true);
       if(useExample) content.querySelector('iframe').src += '?example=housing-monthly';

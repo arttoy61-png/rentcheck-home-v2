@@ -246,6 +246,8 @@ jobs:
       - name: Report preserved redevelopment data on upstream failure
         if: steps.redevelopment.outcome == 'failure'
         run: echo "::warning::Redevelopment upstream/import is not current. Previous good map retained; see redevelopment/data/redevelopment-nearby-status.json."
+      - name: Render trade and housing snapshots
+        run: node scripts/render-listing-snapshots.mjs
       - name: Build internal search index from existing pages
         run: node scripts/build-internal-search.mjs
       - name: Preserve publisher markup on regenerated pages
@@ -256,7 +258,7 @@ jobs:
         run: |
           git config user.name 'github-actions'
           git config user.email 'github-actions@users.noreply.github.com'
-          git add data/home-content.json data/internal-search.json data/home_stats.json data/site_stats.json app.js index.html data/posts-loader.js data/home-analysis-ui.js tools/jeonse-ratio/index.html tools/longterm-jeonse-51/index.html analysis/ujangsan-hillstate/index.html public-housing/sh-longterm-jeonse-51/index.html public-housing/routes.json public-housing/current.json public-housing/sitemap.xml public-housing/notices
+          git add tools/apartment/index.html public-housing/index.html data/home-content.json data/internal-search.json data/home_stats.json data/site_stats.json app.js index.html data/posts-loader.js data/home-analysis-ui.js tools/jeonse-ratio/index.html tools/longterm-jeonse-51/index.html analysis/ujangsan-hillstate/index.html public-housing/sh-longterm-jeonse-51/index.html public-housing/routes.json public-housing/current.json public-housing/sitemap.xml public-housing/notices
           git add -- redevelopment/data/redevelopment-nearby-seoul.json redevelopment/data/redevelopment-nearby-status.json
           git diff --cached --quiet || git commit -m 'build: refresh home stats and public housing notice articles'
           git pull --rebase --autostash
