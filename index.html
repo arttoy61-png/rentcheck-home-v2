@@ -53,7 +53,7 @@
 
 <link rel="stylesheet" href="/assets/home/home-library.css?v=20261110"><link rel="stylesheet" href="/assets/brand-typography.css"><link rel="stylesheet" href="/assets/home/renewal/home.css"><script defer data-offer-surface="home" src="/assets/home/moving-offer.js?v=20261217-results1"></script></head>
 <body id="top">
-<header class="site-header"><div class="container header-inner"><a class="brand" href="#top" aria-label="Rent Check 홈"><span class="brand-mark"><svg viewBox="0 0 28 28"><path d="M4 13 14 5l10 8v10H4z"/><path d="m10 16 3 3 6-7"/></svg></span><strong>Rent Check</strong></a><nav class="desktop-nav" aria-label="주요 메뉴"><a href="/tools/apartment/">실거래</a><a href="#calculators">계산기·서비스</a><a href="#services" data-public-housing-open>LH·SH 공고</a><a href="/analysis/">분석 글</a><a href="/blog/">실전 가이드</a></nav><div class="header-actions"><a class="header-cta" href="#calculators">도구 시작하기 <span>→</span></a><button class="menu-button" id="menuToggle" type="button" aria-controls="mobileNav" aria-expanded="false"><i></i><i></i><i></i><b class="sr-only">메뉴 열기</b></button></div></div><nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴"><div class="container"><a href="/tools/apartment/">실거래</a><a href="#calculators">계산기·서비스</a><a href="#services" data-public-housing-open>LH·SH 공고</a><a href="/analysis/">분석 글</a><a href="/blog/">실전 가이드</a></div></nav></header>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="#top" aria-label="Rent Check 홈"><span class="brand-mark"><svg viewBox="0 0 28 28"><path d="M4 13 14 5l10 8v10H4z"/><path d="m10 16 3 3 6-7"/></svg></span><strong>Rent Check</strong></a><nav class="desktop-nav" aria-label="주요 메뉴"><a href="/tools/apartment/">실거래</a><a href="#calculators">계산기·서비스</a><a href="/public-housing/?status=open" data-public-housing-open>LH·SH 공고</a><a href="/analysis/">분석 글</a><a href="/blog/">실전 가이드</a></nav><div class="header-actions"><a class="header-cta" href="#calculators">도구 시작하기 <span>→</span></a><button class="menu-button" id="menuToggle" type="button" aria-controls="mobileNav" aria-expanded="false"><i></i><i></i><i></i><b class="sr-only">메뉴 열기</b></button></div></div><nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴"><div class="container"><a href="/tools/apartment/">실거래</a><a href="#calculators">계산기·서비스</a><a href="/public-housing/?status=open" data-public-housing-open>LH·SH 공고</a><a href="/analysis/">분석 글</a><a href="/blog/">실전 가이드</a></div></nav></header>
 <main id="compact-home">
   <section class="intro-band">
     <div class="page-width">
@@ -1146,7 +1146,7 @@ function compute(){
   function wire() {
     for (const a of document.querySelectorAll('a[href]')) {
       const key = routeOf(a);
-      if (key) a.href = new URL('#'+key,base).href;
+      if (key && !a.hasAttribute('data-public-housing-open')) a.href = new URL('#'+key,base).href;
     }
   }
   Object.values(views).forEach(id => document.getElementById(id+'-home').href = new URL('#top',base).href);
@@ -1154,7 +1154,7 @@ function compute(){
   document.addEventListener('click',e => {
     const a = e.target.closest('a[href]'), key = routeOf(a);
     if (!key) return;
-    a.href = new URL('#'+key,base).href;
+    if (!a.hasAttribute('data-public-housing-open')) a.href = new URL('#'+key,base).href;
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     if(a.hasAttribute('data-public-housing-open')) e.stopPropagation();
