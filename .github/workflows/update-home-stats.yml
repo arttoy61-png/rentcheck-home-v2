@@ -94,9 +94,73 @@ jobs:
           node --check data/home-content.js
           node --check scripts/analysis-snapshot-runtime.js
           python -m py_compile scripts/test_static_first.py scripts/generate-public-housing-pages.py scripts/public_housing_quality_gate.py scripts/update_sh51_status.py
-  update:
+  housing:
     needs: test
     if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Pin latest public notice feed independently of MOLIT
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          sha=$(gh api repos/arttoy61-png/rent-check/commits/main --jq .sha)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "Housing source: $sha" >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p .cache-home-stats
+          curl -fsSL --retry 3 --max-time 60 -o .cache-home-stats/public_housing_notices.json "https://raw.githubusercontent.com/arttoy61-png/rent-check/$sha/public_housing_notices.json"
+          python -c "import json; assert json.load(open('.cache-home-stats/public_housing_notices.json'))['items']"
+      - name: Generate public housing notice articles
+        run: python scripts/generate-public-housing-pages.py
+      - name: Apply public housing quality gate
+        run: python scripts/public_housing_quality_gate.py
+      - name: Refresh SH51 date-sensitive banner
+        run: python scripts/update_sh51_status.py
+      - name: Validate housing routes independently
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          routes = json.loads(Path('public-housing/routes.json').read_text(encoding='utf-8'))
+          current = json.loads(Path('public-housing/current.json').read_text(encoding='utf-8'))
+          items = current.get('items') or []
+          route_map = routes.get('routes') or {}
+          assert routes.get('recruitment_count', 0) >= routes.get('generated_count', 0)
+          assert current.get('recruitment_count') == routes.get('recruitment_count') == len(items)
+          assert len({str(item.get('id')) for item in items}) == len(items)
+          assert all(item.get('route') for item in items)
+          assert all(route_map.get(str(item.get('id'))) == item.get('route') for item in items)
+          assert items
+          print('Validated notices:', len(items))
+          PY
+      - name: Render trade and housing snapshots
+        run: node scripts/render-listing-snapshots.mjs
+      - name: Build internal search index from existing pages
+        run: node scripts/build-internal-search.mjs
+      - name: Preserve publisher markup on regenerated pages
+        run: |
+          python scripts/ensure-publisher-markup.py
+          python scripts/ensure-publisher-markup.py --check
+      - name: Publish validated notices before trade collection
+        run: |
+          git config user.name 'github-actions'
+          git config user.email 'github-actions@users.noreply.github.com'
+          git add public-housing/index.html public-housing/sh-longterm-jeonse-51/index.html public-housing/routes.json public-housing/current.json public-housing/sitemap.xml public-housing/notices data/internal-search.json
+          git diff --cached --quiet || git commit -m 'build: refresh validated housing notices independently'
+          git pull --rebase --autostash
+          git push
+  update:
+    needs: [test, housing]
+    if: "!cancelled() && needs.test.result == 'success' && github.event_name != 'pull_request'"
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -141,7 +205,7 @@ jobs:
           SOURCE_SHA: ${{ steps.source.outputs.source_sha }}
         run: |
           mkdir -p .cache-home-stats
-          for NAME in molit_kangseo.csv gangseo_apt_detail.json gangseo_apt_summary.json public_housing_notices.json; do
+          for NAME in molit_kangseo.csv gangseo_apt_detail.json gangseo_apt_summary.json; do
             curl -fL --retry 3 --retry-delay 2 -H 'Cache-Control: no-cache' -o ".cache-home-stats/${NAME}" "https://raw.githubusercontent.com/arttoy61-png/rent-check/${SOURCE_SHA}/${NAME}"
           done
       - name: Download collection evidence when available
@@ -150,14 +214,6 @@ jobs:
           SOURCE_SHA: ${{ steps.source.outputs.source_sha }}
         run: |
           curl -fL --retry 3 -o .cache-home-stats/molit_kangseo.collection.json.tmp "https://raw.githubusercontent.com/arttoy61-png/rent-check/${SOURCE_SHA}/molit_kangseo.collection.json" && mv .cache-home-stats/molit_kangseo.collection.json.tmp .cache-home-stats/molit_kangseo.collection.json || true
-      - name: Generate public housing notice articles
-        if: steps.source.outputs.ready == 'true'
-        run: python scripts/generate-public-housing-pages.py
-      - name: Apply public housing quality gate
-        if: steps.source.outputs.ready == 'true'
-        run: python scripts/public_housing_quality_gate.py
-      - name: Refresh SH51 date-sensitive banner
-        run: python scripts/update_sh51_status.py
       - name: Build home_stats
         if: steps.source.outputs.ready == 'true'
         run: python scripts/make_home_stats.py
@@ -260,6 +316,6 @@ jobs:
           git config user.email 'github-actions@users.noreply.github.com'
           git add tools/apartment/index.html public-housing/index.html data/home-content.json data/internal-search.json data/home_stats.json data/site_stats.json app.js index.html data/posts-loader.js data/home-analysis-ui.js tools/jeonse-ratio/index.html tools/longterm-jeonse-51/index.html analysis/ujangsan-hillstate/index.html public-housing/sh-longterm-jeonse-51/index.html public-housing/routes.json public-housing/current.json public-housing/sitemap.xml public-housing/notices
           git add -- redevelopment/data/redevelopment-nearby-seoul.json redevelopment/data/redevelopment-nearby-status.json
-          git diff --cached --quiet || git commit -m 'build: refresh home stats and public housing notice articles'
+          git diff --cached --quiet || git commit -m 'build: refresh home stats and static content'
           git pull --rebase --autostash
           git push
