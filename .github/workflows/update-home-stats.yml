@@ -186,6 +186,8 @@ jobs:
           home_path = Path('index.html')
           home = home_path.read_text(encoding='utf-8')
           home, changed = re.subn(r'(<strong id="availableToolCount">)\d+(</strong>)', rf'\g<1>{count}\g<2>', home, count=1)
+          if not changed:
+              home, changed = re.subn(r'(<input type="hidden" id="availableToolCount")(?: value="\d+")?>', rf'\g<1> value="{count}">', home, count=1)
           if changed != 1: raise SystemExit('availableToolCount marker not found in index.html')
           home_path.write_text(home, encoding='utf-8')
           stats_path = Path('data/site_stats.json')
