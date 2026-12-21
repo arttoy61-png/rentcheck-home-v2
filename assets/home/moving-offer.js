@@ -1,5 +1,6 @@
 // Shared affiliate placements. The campaign never receives calculator fields.
 (() => {
+  const disclosure = '<div class="rc-disc" style="box-sizing:border-box;width:100%;padding:4px 8px 8px;background:#fff;color:#45556e;font-size:13px;font-weight:500;line-height:1.6;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere">이 광고는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>';
   const find = selector => document.querySelector(selector);
 
   function mount(anchor, placement) {
@@ -140,7 +141,7 @@
       @container(max-width:380px){[data-rc-shop] .rc-rotation a.rc-reserve{font-size:clamp(12px,3.65cqw,14px);padding-inline:0;letter-spacing:-.05em;line-height:20.25px}}
       @container(max-width:340px){[data-rc-shop] .rc-rotation a.rc-reserve{line-height:17.55px}}
       [data-rc-shop] iframe{display:block;border:0;width:100%;height:44px;margin-top:12px;min-height:0}
-      [data-rc-shop] .rc-disc{font-size:12px;color:#59687b;line-height:1.6;margin-top:9px}
+
       @container (max-width:800px){
         [data-rc-shop] .rc-promo img{width:124px}
         [data-rc-shop] .rc-copy{padding-left:14px;font-size:17px}
@@ -229,8 +230,9 @@
     box.setAttribute('aria-label','쿠팡 파트너스 제휴 광고');
     box.innerHTML = `
       <div class="rc-head"><span>쿠팡 상품 검색</span><span class="rc-tag">제휴 광고 · 쿠팡 파트너스</span></div>
-      <iframe title="쿠팡 상품 검색" src="https://coupa.ng/crYWGx" width="100%" height="44" frameborder="0" scrolling="no" referrerpolicy="origin" loading="lazy"></iframe>
-      <div class="rc-disc">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>`;
+      ${disclosure}
+      <iframe title="쿠팡 상품 검색" src="https://coupa.ng/crYWGx" width="100%" height="44" frameborder="0" scrolling="no" referrerpolicy="origin" loading="lazy"></iframe>`;
+
     addRecommendations(box);
     const visible = campaigns.filter(isLive);
     if (!visible.length) return box;
@@ -254,7 +256,7 @@
       link.dataset.expires = String(item.expires);
       pair.append(link);
     }
-    box.querySelector('.rc-head').after(pair);
+    box.querySelector('.rc-disc').after(pair);
     function expire() {
       for (const link of pair.children ? Array.from(pair.children) : []) {
         if (Date.now() >= Number(link.dataset.expires)) link.remove();
@@ -331,11 +333,12 @@
         <span style="font-size:14px;line-height:1.45;color:#102440;font-weight:700">${resultLabels[key]}</span>
         <span style="flex:none;border:1px solid #ced6df;border-radius:5px;color:#485b72;font-size:11px;font-weight:500;line-height:18px;white-space:nowrap;padding:1px 6px">제휴 광고</span>
       </div>
+      ${disclosure}
       <a href="${item.href}" target="_top" rel="sponsored noopener" referrerpolicy="origin"
          style="display:flex;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;min-height:40px;width:100%;margin:0;padding:0;border:0;background:transparent;text-decoration:none">
         <span style="display:${square ? 'block' : 'none'};font-size:14px;font-weight:700;color:#24579c;line-height:1.5">${square ? '코멧 이사박스' : item.label} 보기 →</span>
-      </a>
-      <div style="margin:7px 0 0;color:#45556e;font-weight:500;font-size:12px;line-height:1.55;text-wrap:balance">쿠팡 파트너스 활동의 일환으로, <span style="display:inline-block;font:inherit;color:inherit">이에 따른 일정액의 수수료를 제공받습니다.</span></div>`;
+      </a>`;
+
     const link = box.querySelector('a');
     const img = document.createElement('img');
     img.alt = square ? '' : item.label + ' 쿠팡에서 보기';
@@ -366,6 +369,7 @@
     box.style.cssText = 'box-sizing:border-box;width:100%;max-width:728px;min-width:0;margin:18px auto;text-align:left;word-break:keep-all;overflow-wrap:anywhere;line-height:1.5;font-family:Gmarket,sans-serif';
     box.innerHTML = `
       <div style="background:white;border-radius:12px 12px 0 0;padding:6px 10px;color:#42516a;font-size:12px;font-weight:500">제휴 광고 · 쿠팡 파트너스</div>
+      ${disclosure}
       <a href="${item.href}" target="_top" rel="sponsored noopener" referrerpolicy="origin"
          style="display:flex;flex-direction:${square ? 'row' : 'column'};align-items:center;text-decoration:none;background:${bg};border-radius:12px;box-sizing:border-box">
         <span style="box-sizing:border-box;display:block;width:100%;min-width:0;padding:14px 16px">
@@ -373,8 +377,8 @@
           <span style="display:block;margin-top:5px;color:#24354c;font-size:14px;font-weight:500;line-height:1.55">${summary}</span>
           <span style="display:${square ? 'inline-block' : 'none'};margin-top:10px;background:${ink};color:white;border-radius:8px;font-size:13px;font-weight:700;padding:7px 12px">쿠팡에서 보기 →</span>
         </span>
-      </a>
-      <div style="padding:6px 9px;color:#45556e;background:white;font-size:12px;font-weight:500;border-radius:0 0 12px 12px">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>`;
+      </a>`;
+
     const link = box.querySelector('a');
     const img = document.createElement('img');
     img.alt = square ? '코멧 이사박스' : item.label + ' 쿠팡에서 보기';
@@ -400,8 +404,9 @@
     box.setAttribute('aria-label', '쿠팡 파트너스 제휴 광고');
     box.style.cssText = `box-sizing:border-box;width:${modal ? 'calc(100% - 40px)' : '100%'};max-width:728px;min-width:0;margin:14px auto;text-align:left;word-break:keep-all;font-family:Gmarket,sans-serif`;
     box.innerHTML = `<div class="rc-head"><span>오늘의 쿠팡 기획전</span><span class="rc-tag">제휴 광고 · 쿠팡 파트너스</span></div>
-      <div class="rc-pair"><a class="rc-promo" href="${item.href}" target="_top" rel="sponsored noopener" referrerpolicy="origin"><span class="rc-copy"><small>${item.labelDate}</small>${item.copy || item.title}<span>기획전 보기　→</span></span><img width="545" height="545" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div>
-      <div class="rc-disc">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>`;
+      ${disclosure}
+      <div class="rc-pair"><a class="rc-promo" href="${item.href}" target="_top" rel="sponsored noopener" referrerpolicy="origin"><span class="rc-copy"><small>${item.labelDate}</small>${item.copy || item.title}<span>기획전 보기　→</span></span><img width="545" height="545" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div>`;
+
     const img = box.querySelector('img');
     img.addEventListener('error', () => img.remove(), { once: true });
     box.querySelector('a').setAttribute('aria-label', item.title + ' · ' + item.labelDate);
