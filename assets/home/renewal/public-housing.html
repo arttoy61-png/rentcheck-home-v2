@@ -4,7 +4,7 @@
 *{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#162d46;font:16px/1.55 Gmarket,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 main{max-width:720px;margin:auto;padding:18px clamp(12px,4vw,24px) 40px}h1,h2,p{margin:0}h1{font-size:clamp(24px,5vw,32px);line-height:1.35;letter-spacing:-.055em}.sub,.meta{color:#526478;font-size:14px}.sub{margin:4px 0 14px}
 button{cursor:pointer;min-height:44px;font:inherit;color:inherit;background:white;border:1px solid #bac7d5;border-radius:8px}
-#filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#filters button{padding:6px 3px;line-height:1.3;font-size:14px}#filters button[aria-pressed=true]{background:#142e4a;color:#fff;border-color:#142e4a}
+#filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#filters button{padding:6px 3px;line-height:1.3;font-size:14px}#filters button[aria-pressed=true]{background:#142e4a;color:#fff;border-color:#142e4a}
 .count{margin-left:3px;font-variant-numeric:tabular-nums}#status{margin:15px 0 7px;font-size:14px;color:#445970}
 .card{background:#fff;border:1px solid #d6dfe8;border-radius:12px;margin:0 0 8px;overflow:hidden}.card a{display:block;padding:13px 15px;text-decoration:none;color:inherit}.card a:hover h2,.card a:focus-visible h2{text-decoration:underline;text-underline-offset:3px}
 .card h2{font-size:clamp(16px,3.8vw,19px);letter-spacing:-.035em;line-height:1.45;margin:6px 0}.top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.state{font-size:13px;font-weight:700;color:#424f5d;background:#edf0f3;border-radius:5px;padding:2px 6px}.open{color:#144936;background:#ddf1e7}.upcoming{color:#164572;background:#e6eff9}.agency{font-size:14px}.schedule{color:#283f56;font-size:14px}.foot{margin-top:6px;font-size:13px;color:#526478}
@@ -75,17 +75,17 @@ const api=window.RentCheckHousingList,$=id=>document.getElementById(id);
 const cal=parent.housingCalendar;
 const reviewedNaver={"SOCOS:boardId:6806":{"post_id":"224487696443","kind":"terms"},"SOCOS:boardId:6804":{"post_id":"224488225568","kind":"terms"},"SOCOS:boardId:6803":{"post_id":"224490697442","kind":"plan"},"SOCOS:boardId:6802":{"post_id":"224487683336","kind":"terms"},"SOCOS:boardId:6801":{"post_id":"224489191839","kind":"terms"},"SOCOS:boardId:6800":{"post_id":"224487677719","kind":"terms"},"SOCOS:boardId:6799":{"post_id":"224487672883","kind":"layout"},"SOCOS:boardId:6798":{"post_id":"224490692426","kind":"plan"},"SOCOS:boardId:6796":{"post_id":"224489549131","kind":"terms"},"SOCOS:boardId:6732":{"post_id":"224475524157","kind":"plan"},"SOCOS:boardId:6731":{"post_id":"224475608275","kind":"plan"},"SOCOS:boardId:6729":{"post_id":"224478482164","kind":"terms"},"SOCOS:boardId:6727":{"post_id":"224475603174","kind":"terms"},"SOCOS:boardId:6726":{"post_id":"224478479393","kind":"terms"},"SOCOS:boardId:6725":{"post_id":"224478478314","kind":"terms"},"SOCOS:boardId:6719":{"post_id":"224471056747","kind":"terms"},"SOCOS:boardId:6718":{"post_id":"224471055481","kind":"plan"},"SH:seq:312339":{"post_id":"224472341052","kind":"guide"},"SH:seq:313225":{"post_id":"224489178253","kind":"terms"}};
 const detailLabels={plan:'평면도·임대조건 보기',layout:'층별 배치도 보기',terms:'임대조건 자세히 보기',guide:'모집 상세글 보기'};
-const labels={open:'접수 중',week:'발표·서류',later:'계약·입주',calendar:'주간 접수 달력',upcoming:'접수 예정',active:'접수 중·예정',closed:'접수 마감',unknown:'일정 확인 중',all:'보관 공고'};
-let items=null,filter='open',published='',limit=6,busy=false,wasOpen=false,start='',day='';
+const labels={all:'최신 공고',open:'접수 중',week:'발표·서류',later:'계약·입주',calendar:'주간 접수 달력',upcoming:'접수 예정',active:'접수 중·예정',closed:'접수 마감',unknown:'일정 확인 중'};
+let items=null,filter='all',published='',limit=6,busy=false,wasOpen=false,start='',day='';
 const isWeek=()=>['week','later','calendar'].includes(filter);
 const shortDate=d=>d.slice(5).replace('-','/');
 function setRoute(){
  const hash=parent.location.hash.slice(1),params=new URLSearchParams(hash.split('?')[1]||'');
  const open=hash.split('?')[0]==='public-housing';
  if(!open){wasOpen=false;return;}
- filter=Object.hasOwn(labels,params.get('status'))?params.get('status'):'open';
+ filter=Object.hasOwn(labels,params.get('status'))?params.get('status'):'all';
  start=cal.monday(api.today());day='';$('audience').value='전체';
- $('archive').open=!['open','week','later'].includes(filter);
+ $('archive').open=!['all','open','week','later'].includes(filter);
  published=/^20\d{2}-\d{2}-\d{2}$/.test(params.get('published')||'')?params.get('published'):'';
  limit=6;const entering=!wasOpen;wasOpen=true;
  if(entering)window.scrollTo(0,0);
@@ -101,7 +101,7 @@ function changeFilter(next,date=published){
 for(const [key,label] of Object.entries(labels)){
  const b=document.createElement('button');b.hidden=true;b.dataset.status=key;b.textContent=label;
  const n=document.createElement('span');n.className='count';b.append(n);
- b.onclick=()=>changeFilter(key);$(['open','week','later'].includes(key)?'filters':'otherFilters').append(b);
+ b.onclick=()=>changeFilter(key);$(['all','open','week','later'].includes(key)?'filters':'otherFilters').append(b);
 }
 function moveWeek(offset){start=cal.shift(start,offset);day='';limit=6;render();}
 $('prev').onclick=()=>moveWeek(-7);$('next').onclick=()=>moveWeek(7);

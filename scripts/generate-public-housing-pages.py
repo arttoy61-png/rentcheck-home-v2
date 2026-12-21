@@ -374,7 +374,7 @@ def lead_text(item: dict) -> str:
         return f'아직 접수 전입니다. 신청 시작일 {start} 전에 본인 대상·순위와 접수방법을 확인하고, 마감일 {end}까지 필요한 준비를 끝내세요.'
     if s == '접수 마감':
         return '신청기간은 끝났습니다. 이미 신청했다면 접수번호를 보관하고 서류심사 대상자·당첨자·예비입주자 등 다음 단계 공지를 확인하세요.'
-    return '모집공고는 확인됐지만 신청 일정 일부가 공개 피드에서 확인되지 않았습니다. 공식 공고에서 접수일·접수방법·제출서류부터 확인하세요.'
+    return '공고일과 청약 접수일은 다릅니다. 원문에서 본인 순위에 해당하는 접수 날짜와 마감 시각을 확인하세요.'
 
 
 def schedule_table(item: dict) -> str:
@@ -450,7 +450,7 @@ def specific_notes(item: dict) -> list[str]:
     end = fmt_date(item.get('deadline'), short=True)
     if start != '확인 중' or end != '확인 중':
         if start != '확인 중' and end != '확인 중':
-            notes.append(f'현재 피드에서 확인된 신청기간은 {start}~{end}입니다. 접수시간과 순위별 날짜는 공식 원문에서 다시 확인하세요.')
+            notes.append(f'신청기간은 {start}~{end}입니다. 접수시간과 순위별 날짜는 공식 원문에서 다시 확인하세요.')
         elif start != '확인 중':
             notes.append(f'현재 확인된 신청 시작일은 {start}입니다. 마감일은 공식 원문에서 다시 확인하세요.')
         else:
@@ -458,7 +458,7 @@ def specific_notes(item: dict) -> list[str]:
 
     if len(notes) < 2:
         housing = tag_text(item.get('housing_types')) or '임대주택'
-        notes.append(f'공개 피드상 공급유형은 {housing}입니다. 실제 공고의 공급구분과 다르면 공식 원문을 우선합니다.')
+        notes.append(f'공급 유형은 {housing}입니다.')
     return notes[:4]
 
 
@@ -490,6 +490,13 @@ def action_items(item: dict) -> list[str]:
 # Existing editorial guides; schedules and public notice routes are unchanged.
 EDITORIAL_GUIDES = {'LH:panId:2015122300020753': '/blog/gangseo-yeomchang-integrated-public-rental-2026/', 'LH:panId:2015122300020759': '/blog/lh-seoul-youth-purchase-rental-2026-3/', 'LH:panId:2015122300020750': '/blog/lh-seoul-newlywed-purchase-rental-1-2026-3/', 'LH:panId:2015122300020749': '/blog/lh-seoul-newlywed-purchase-rental-2-2026-3/'}
 
+def sh_facts(item):
+    rows = []
+    for label, (line, source) in item.get('sh_details', {}).items():
+        rows.append(f'<li>{esc(line)} <small>({esc(source)})</small></li>')
+    return '<section class="section"><h2>모집공고 주요 내용</h2><ul>' + ''.join(rows) + '</ul></section>' if rows else ''
+
+
 def render_page(item: dict, route: str) -> str:
     item = normalize_sh(item)
     title = clean_title(item.get('title'))
@@ -511,9 +518,9 @@ def render_page(item: dict, route: str) -> str:
     indexable = indexable_auto_page(item)
     robots = 'index,follow' if indexable else 'noindex,follow'
     audience_line = (
-        f'공개 피드에서는 <strong>{esc(audiences)}</strong> 대상으로 분류돼 있습니다. 최종 대상 구분은 공식 공고의 신청자격 표를 기준으로 확인하세요.'
+        f'<strong>{esc(audiences)}</strong> 대상 공고입니다. 최종 대상 구분은 공식 공고의 신청자격 표를 기준으로 확인하세요.'
         if audiences
-        else '공개 피드만으로 신청대상을 한 가지로 단정하지 않습니다. 공식 공고의 공급대상·순위·우선공급 표에서 본인 조건을 직접 맞춰보세요.'
+        else '공고문의 공급대상 표에서 가구 구성과 소득·자산 기준을 확인한 뒤 신청 순위를 확인하세요.'
     )
     official_url, source_label = official_link(item)
     youth_link = '<a class="alt" href="/tools/youth-score/">청년임대 계산기</a>' if '청년' in audiences else ''
@@ -582,6 +589,7 @@ def render_page(item: dict, route: str) -> str:
       <div class="card"><span>신청 마감</span><strong>{esc(deadline)}</strong></div>
       <div class="card"><span>지역·유형</span><strong>{esc(region)} · {esc(housing)}</strong></div>
     </div>
+    {sh_facts(item)}
     <section class="section">
       <h2>이 공고에서 먼저 볼 것</h2>
       <ul>{notes_html}</ul>
@@ -604,7 +612,7 @@ def render_page(item: dict, route: str) -> str:
     {reference}
     <section class="section">
       <h2>자료 확인 기준</h2>
-      <p><strong>{esc(source)}</strong>에서 수집한 공고 정보를 바탕으로 정리했습니다. {esc(schedule_source_label(item))}했습니다.</p>
+      <p><strong>{esc(source)}</strong>에서 수집한 공고 정보를 바탕으로 정리했습니다. 접수 일정 기준 · {esc(schedule_source_label(item))}</p>
       <p>마지막 자동 확인일은 <strong>{esc(checked)}</strong>입니다. 신청 직전에는 공식 원문에서 접수시간, 제출서류 발급기준, 중복신청 제한, 공급주택 목록을 다시 확인하세요.</p>
       <div class="housing-links">{editorial_button}{official_button}<a class="alt" href="/blog/public-housing-application-documents/" title="SH 장기미임대 특정 공고의 사례입니다. 현재 공고의 일정은 공식 원문을 확인하세요.">SH 장기미임대 신청·서류 분리 사례</a>{youth_link}<a class="alt" href="/public-housing/">다른 LH·SH 공고</a></div>
       <p class="note">Rent Check 공고 안내 · 공고 ID {esc(item.get('id'))}. 공식 기관의 최신 공고와 후속 정정 공지가 최종 기준입니다.</p>

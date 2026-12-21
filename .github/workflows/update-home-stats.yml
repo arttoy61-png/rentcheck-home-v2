@@ -119,6 +119,11 @@ jobs:
           mkdir -p .cache-home-stats
           curl -fsSL --retry 3 --max-time 60 -o .cache-home-stats/public_housing_notices.json "https://raw.githubusercontent.com/arttoy61-png/rent-check/$sha/public_housing_notices.json"
           python -c "import json; assert json.load(open('.cache-home-stats/public_housing_notices.json'))['items']"
+      - name: Read SH notice bodies and attached recruitment PDFs
+        run: |
+          command -v pdftotext || sudo apt-get install -y poppler-utils || echo "::warning::PDF extraction unavailable"
+          python -m unittest discover -s scripts -p test_enrich_sh_details.py
+          python scripts/enrich_sh_details.py
       - name: Generate public housing notice articles
         run: python scripts/generate-public-housing-pages.py
       - name: Apply public housing quality gate
