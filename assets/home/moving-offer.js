@@ -1,6 +1,5 @@
 // Shared affiliate placements. The campaign never receives calculator fields.
 (() => {
-  const disclosure = '<div class="rc-disc" style="box-sizing:border-box;width:100%;padding:4px 8px 8px;background:#fff;color:#45556e;font-size:13px;font-weight:500;line-height:1.6;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere">이 광고는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>';
   const find = selector => document.querySelector(selector);
 
   function mount(anchor, placement) {
@@ -64,6 +63,32 @@
 
   const surface = document.currentScript?.dataset.offerSurface;
   const surfaces = new Set(['home','message','youth','conversion','monthly','acquisition','registration','brokerage','contribution','apartment','jeonse-ratio','rent-yield','rent-check','neighborhood-price']);
+  // Keep one disclosure above the visible page header, including hash-routed tools.
+  function showPartnerNotice() {
+    if (!surfaces.has(surface) && !['guide','notice'].includes(surface)) return;
+    if (window.self !== window.top && location.pathname.includes('/assets/home/renewal/')) {
+      try { if (window.parent.document.querySelector('[data-rc-disclosure]')) return; } catch {}
+    }
+    if (document.querySelector('[data-rc-disclosure]')) return;
+    const bar = document.createElement('div');
+    bar.dataset.rcDisclosure = surface;
+    bar.style.cssText = 'box-sizing:border-box;display:block;flex:none;width:100%;margin:0;padding:8px 14px;border-bottom:1px solid #dce3eb;background:#f5f7fa;color:#34465c;font:500 14px/1.55 Gmarket,"Malgun Gothic",sans-serif;letter-spacing:-.02em;text-align:center;word-break:keep-all;overflow-wrap:anywhere;white-space:normal';
+    const tag = document.createElement('strong');
+    tag.textContent = '광고';
+    tag.style.cssText = 'font-size:inherit;font-weight:700;color:#0d1f3c;margin-right:7px';
+    const subject = surface === 'guide' || surface === 'notice' ? '이 게시물은' : '이 사이트는';
+    bar.append(tag, subject + ' 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.');
+    const screens = surface === 'home' ? Array.from(document.querySelectorAll('body > main[id$="-screen"]')) : [];
+    function place() {
+      const host = screens.find(el => !el.hidden) || document.body;
+      if (host.firstElementChild !== bar) host.prepend(bar);
+    }
+    place();
+    const observer = new MutationObserver(place);
+    screens.forEach(el => observer.observe(el,{attributes:true,attributeFilter:['hidden']}));
+  }
+  if (document.body) showPartnerNotice();
+  else document.addEventListener('DOMContentLoaded',showPartnerNotice,{once:true});
   const [homeFood, homeElectronics, kitchenCampaign, searchCampaign, reserveCampaign] = [
     {
       "title": "크리스마스 & 연말 홈파티",
@@ -230,7 +255,6 @@
     box.setAttribute('aria-label','쿠팡 파트너스 제휴 광고');
     box.innerHTML = `
       <div class="rc-head"><span>쿠팡 상품 검색</span><span class="rc-tag">제휴 광고 · 쿠팡 파트너스</span></div>
-      ${disclosure}
       <iframe title="쿠팡 상품 검색" src="https://coupa.ng/crYWGx" width="100%" height="44" frameborder="0" scrolling="no" referrerpolicy="origin" loading="lazy"></iframe>`;
 
     addRecommendations(box);
@@ -256,7 +280,7 @@
       link.dataset.expires = String(item.expires);
       pair.append(link);
     }
-    box.querySelector('.rc-disc').after(pair);
+    box.querySelector('.rc-head').after(pair);
     function expire() {
       for (const link of pair.children ? Array.from(pair.children) : []) {
         if (Date.now() >= Number(link.dataset.expires)) link.remove();
@@ -333,7 +357,6 @@
         <span style="font-size:14px;line-height:1.45;color:#102440;font-weight:700">${resultLabels[key]}</span>
         <span style="flex:none;border:1px solid #ced6df;border-radius:5px;color:#485b72;font-size:11px;font-weight:500;line-height:18px;white-space:nowrap;padding:1px 6px">제휴 광고</span>
       </div>
-      ${disclosure}
       <a href="${item.href}" target="_top" rel="sponsored noopener" referrerpolicy="origin"
          style="display:flex;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;min-height:40px;width:100%;margin:0;padding:0;border:0;background:transparent;text-decoration:none">
         <span style="display:${square ? 'block' : 'none'};font-size:14px;font-weight:700;color:#24579c;line-height:1.5">${square ? '코멧 이사박스' : item.label} 보기 →</span>
@@ -369,7 +392,6 @@
     box.style.cssText = 'box-sizing:border-box;width:100%;max-width:728px;min-width:0;margin:18px auto;text-align:left;word-break:keep-all;overflow-wrap:anywhere;line-height:1.5;font-family:Gmarket,sans-serif';
     box.innerHTML = `
       <div style="background:white;border-radius:12px 12px 0 0;padding:6px 10px;color:#42516a;font-size:12px;font-weight:500">제휴 광고 · 쿠팡 파트너스</div>
-      ${disclosure}
       <a href="${item.href}" target="_top" rel="sponsored noopener" referrerpolicy="origin"
          style="display:flex;flex-direction:${square ? 'row' : 'column'};align-items:center;text-decoration:none;background:${bg};border-radius:12px;box-sizing:border-box">
         <span style="box-sizing:border-box;display:block;width:100%;min-width:0;padding:14px 16px">
@@ -404,7 +426,6 @@
     box.setAttribute('aria-label', '쿠팡 파트너스 제휴 광고');
     box.style.cssText = `box-sizing:border-box;width:${modal ? 'calc(100% - 40px)' : '100%'};max-width:728px;min-width:0;margin:14px auto;text-align:left;word-break:keep-all;font-family:Gmarket,sans-serif`;
     box.innerHTML = `<div class="rc-head"><span>오늘의 쿠팡 기획전</span><span class="rc-tag">제휴 광고 · 쿠팡 파트너스</span></div>
-      ${disclosure}
       <div class="rc-pair"><a class="rc-promo" href="${item.href}" target="_top" rel="sponsored noopener" referrerpolicy="origin"><span class="rc-copy"><small>${item.labelDate}</small>${item.copy || item.title}<span>기획전 보기　→</span></span><img width="545" height="545" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></div>`;
 
     const img = box.querySelector('img');
