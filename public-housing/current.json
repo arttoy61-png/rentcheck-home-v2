@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-22T23:04:12+00:00",
-  "source_generated_at": "2026-12-23T01:47:34",
+  "generated_at": "2026-12-22T23:26:37+00:00",
+  "source_generated_at": "2026-12-23T08:08:27",
   "source_status": {
     "LH": {
       "count": 17,
@@ -27,22 +27,26 @@
       "errors": []
     },
     "SEOUL": {
-      "count": 68,
-      "errors": [],
+      "count": 57,
+      "errors": [
+        "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json :: <urlopen error _ssl.c:1001: The handshake operation timed out>"
+      ],
       "excluded_noise": 19
     },
     "SOCO": {
-      "count": 61,
-      "errors": [],
-      "pages": 8,
-      "status": "정상",
+      "count": 50,
+      "errors": [
+        "<urlopen error _ssl.c:1001: The handshake operation timed out>"
+      ],
+      "pages": 5,
+      "status": "부분수집",
       "latest_published_at": "2026-12-17",
       "lookback_start": "2026-11-01",
       "unknown_schedule_count": 0,
       "source_url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json"
     },
     "TOTAL": {
-      "count": 109,
+      "count": 98,
       "duplicates_removed": 6,
       "excluded_non_housing": 3,
       "excluded_outside_seoul": 0,
@@ -68,7 +72,7 @@
       "deadline": "2027-01-06",
       "open_state": "접수예정",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "공고중",
       "is_gangseo": false,
       "keywords": [
@@ -101,7 +105,7 @@
       "deadline": "2027-01-06",
       "open_state": "접수예정",
       "event": "신규",
-      "change": "신규",
+      "change": "동일",
       "status_text": "공고중",
       "is_gangseo": false,
       "keywords": [
@@ -3593,7 +3597,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "동일",
+      "change": "수집오류-이전값유지",
       "status_text": "대상별 일정 확인",
       "is_gangseo": true,
       "keywords": [
@@ -3657,7 +3661,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "동일",
+      "change": "수집오류-이전값유지",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -3719,7 +3723,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "동일",
+      "change": "수집오류-이전값유지",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -3778,7 +3782,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "동일",
+      "change": "수집오류-이전값유지",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -3840,7 +3844,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "동일",
+      "change": "수집오류-이전값유지",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -4085,7 +4089,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "동일",
+      "change": "수집오류-이전값유지",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -4144,7 +4148,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "동일",
+      "change": "수집오류-이전값유지",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -4203,7 +4207,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "동일",
+      "change": "수집오류-이전값유지",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -4262,7 +4266,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "동일",
+      "change": "수집오류-이전값유지",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -4321,7 +4325,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "동일",
+      "change": "수집오류-이전값유지",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -4383,7 +4387,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "동일",
+      "change": "수집오류-이전값유지",
       "status_text": "대상별 일정 확인",
       "is_gangseo": true,
       "keywords": [
@@ -4593,8 +4597,8 @@
       "published_at": "",
       "deadline": "2027-01-04",
       "open_state": "접수중",
-      "event": "수정",
-      "change": "수정",
+      "event": "신규",
+      "change": "동일",
       "status_text": "",
       "is_gangseo": false,
       "keywords": [
@@ -4615,7 +4619,7 @@
         "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314821",
         "kind": "official_notice_body",
         "excerpt": "접수기간 : 2026.12.21.(월) ~ 2027.01.04.(월)",
-        "verified_at": "2026-12-23T01:47:24"
+        "verified_at": "2026-12-23T08:08:13"
       },
       "sh_schedule_version": 1,
       "naver_detail": null,
