@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-22T14:48:24+00:00",
-  "source_generated_at": "2026-12-22T15:45:29",
+  "generated_at": "2026-12-22T23:04:12+00:00",
+  "source_generated_at": "2026-12-23T01:47:34",
   "source_status": {
     "LH": {
-      "count": 15,
+      "count": 17,
       "errors": [],
-      "official_count": 15,
-      "api_count": 15,
-      "html_count": 9,
+      "official_count": 17,
+      "api_count": 17,
+      "html_count": 11,
       "mirror_count": 0,
       "api_status": "ok",
       "html_status": "ok",
       "failure_streak_scope": "LH combined source errors",
       "mirror_latest_published_at": "",
       "mirror_stale": false,
-      "official_latest_published_at": "2026-12-07",
+      "official_latest_published_at": "2026-12-22",
       "warnings": [],
       "status": "정상",
       "diagnostic_errors": [],
-      "fresh_count": 15,
+      "fresh_count": 17,
       "carried_count": 0,
       "failure_streak": 0
     },
@@ -29,7 +29,7 @@
     "SEOUL": {
       "count": 68,
       "errors": [],
-      "excluded_noise": 16
+      "excluded_noise": 19
     },
     "SOCO": {
       "count": 61,
@@ -42,15 +42,83 @@
       "source_url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json"
     },
     "TOTAL": {
-      "count": 107,
-      "duplicates_removed": 5,
+      "count": 109,
+      "duplicates_removed": 6,
       "excluded_non_housing": 3,
       "excluded_outside_seoul": 0,
-      "published_count": 102
+      "published_count": 103
     }
   },
-  "recruitment_count": 87,
+  "recruitment_count": 86,
   "items": [
+    {
+      "id": "LH:panId:2015122300021143",
+      "agency": "LH",
+      "agency_group": "LH",
+      "title": "서울양원S2BL 신혼희망타운 행복주택 예비입주자 모집공고",
+      "housing_types": [
+        "행복주택",
+        "신혼희망타운"
+      ],
+      "audiences": [
+        "신혼부부"
+      ],
+      "region": "서울특별시",
+      "published_at": "2026-12-22",
+      "deadline": "2027-01-06",
+      "open_state": "접수예정",
+      "event": "신규",
+      "change": "신규",
+      "status_text": "공고중",
+      "is_gangseo": false,
+      "keywords": [
+        "신혼",
+        "행복주택"
+      ],
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021143&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
+      "source": "LH청약플러스 실제 공고표",
+      "content_signature": "a00a3d7f9619c4321a061480ed177c0a499b01d26ea5787a12211345d5402f86",
+      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
+      "application_start": "2027-01-04",
+      "schedule_source": "official_detail_html",
+      "naver_detail": null,
+      "route": "/public-housing/notices/lh-2015122300021143/",
+      "official_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021143&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
+      "official_link_label": "공식 모집공고 원문 →",
+      "indexable": true
+    },
+    {
+      "id": "LH:panId:2015122300021142",
+      "agency": "LH",
+      "agency_group": "LH",
+      "title": "서울공릉, 서울양원S1BL 행복주택 예비입주자 모집공고",
+      "housing_types": [
+        "행복주택"
+      ],
+      "audiences": [],
+      "region": "서울특별시",
+      "published_at": "2026-12-22",
+      "deadline": "2027-01-06",
+      "open_state": "접수예정",
+      "event": "신규",
+      "change": "신규",
+      "status_text": "공고중",
+      "is_gangseo": false,
+      "keywords": [
+        "행복주택"
+      ],
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021142&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+      "source": "LH청약플러스 실제 공고표",
+      "content_signature": "2ce5a99b255ad944bcfb77ceb033f8b3f2d91f00d790d32fb14d330e3bbed69b",
+      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
+      "application_start": "2027-01-04",
+      "schedule_source": "official_detail_html",
+      "naver_detail": null,
+      "route": "/public-housing/notices/lh-2015122300021142/",
+      "official_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021142&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+      "official_link_label": "공식 모집공고 원문 →",
+      "indexable": true
+    },
     {
       "id": "SH:seq:315160",
       "agency": "SH",
@@ -130,14 +198,14 @@
           "서울주거포털"
         ]
       },
-      "editorial_lead": "미리내집 9차는 87개 단지에서 예비입주자를 포함해 823세대를 모집합니다. SH 인터넷 청약은 2027년 1월 4일 오전 10시부터 6일 오후 5시까지입니다.",
-      "editorial_eligibility": "서울에 거주하는 무주택 신혼부부·예비신혼부부가 대상입니다. 혼인 기간과 최근 5년간 주택 소유 이력, 소득과 자산 기준을 공고문 14~19쪽에서 확인하세요.",
       "editorial_notes": [
         "신규 공급 387호, 재공급 436호입니다. 주택관리번호는 2026000654입니다.",
         "서류심사 대상자는 2027년 2월 15일 오후 5시 이후 발표합니다.",
         "서류심사 대상자는 2027년 2월 22~24일 등기우편으로 제출해야 합니다. 2월 24일 우체국 소인까지 인정됩니다.",
         "당첨자 발표는 2027년 5월 31일 오후 5시 이후입니다."
       ],
+      "editorial_eligibility": "서울에 거주하는 무주택 신혼부부·예비신혼부부가 대상입니다. 혼인 기간과 최근 5년간 주택 소유 이력, 소득과 자산 기준을 공고문 14~19쪽에서 확인하세요.",
+      "editorial_lead": "미리내집 9차는 87개 단지에서 예비입주자를 포함해 823세대를 모집합니다. SH 인터넷 청약은 2027년 1월 4일 오전 10시부터 6일 오후 5시까지입니다.",
       "route": "/public-housing/notices/sh-315160/",
       "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=315160",
       "official_link_label": "공식 모집공고 원문 →",
@@ -232,14 +300,14 @@
           "서울주거포털"
         ]
       },
-      "editorial_lead": "이번 모집은 예비입주자를 포함해 1,582세대입니다. 2027년 1월 14~15일은 1순위만 신청합니다. 후순위는 접수 당일 오전 9시 이후 SH 공지부터 확인하세요.",
-      "editorial_eligibility": "공고일 기준 서울에 거주하는 성년 무주택세대구성원이 대상입니다. 상계장암지구는 의정부시 거주자도 신청할 수 있습니다. 면적별 소득과 총자산·자동차 기준이 적용됩니다.",
       "editorial_notes": [
         "주택관리번호는 전용 85㎡ 이하 2026000659, 85㎡ 초과 2026000658입니다. 청약홈에서 해당 번호로 청약통장 순위확인서를 조회하세요.",
         "서류심사 대상자는 2027년 2월 17일 오후 4시 이후 발표합니다.",
         "서류심사 대상자는 2027년 2월 22~24일 등기우편으로 제출해야 합니다. 2월 24일 우체국 소인까지 인정됩니다.",
         "당첨자 발표는 2027년 7월 16일 오후 4시 이후입니다."
       ],
+      "editorial_eligibility": "공고일 기준 서울에 거주하는 성년 무주택세대구성원이 대상입니다. 상계장암지구는 의정부시 거주자도 신청할 수 있습니다. 면적별 소득과 총자산·자동차 기준이 적용됩니다.",
+      "editorial_lead": "이번 모집은 예비입주자를 포함해 1,582세대입니다. 2027년 1월 14~15일은 1순위만 신청합니다. 후순위는 접수 당일 오전 9시 이후 SH 공지부터 확인하세요.",
       "route": "/public-housing/notices/sh-315155/",
       "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=315155",
       "official_link_label": "공식 모집공고 원문 →",
@@ -870,96 +938,6 @@
       "naver_detail": null,
       "route": "/public-housing/notices/socos-boardid-6939/",
       "official_url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6939&menuNo=400008",
-      "official_link_label": "공식 모집공고 원문 →",
-      "indexable": true
-    },
-    {
-      "id": "SH:seq:314905",
-      "agency": "SH",
-      "agency_group": "SH",
-      "title": "[청년형] 특화형 매입임대주택 입주자 모집 공고(운영기관 : 백암복지재단)",
-      "housing_types": [
-        "매입임대"
-      ],
-      "audiences": [
-        "청년"
-      ],
-      "region": "서울",
-      "published_at": "2026-12-15",
-      "deadline": "",
-      "open_state": "일정 확인",
-      "event": "신규",
-      "change": "동일",
-      "status_text": "일정 확인 중",
-      "is_gangseo": false,
-      "keywords": [
-        "청년",
-        "매입임대"
-      ],
-      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314905",
-      "source": "SH 공식 주택임대 게시판",
-      "content_signature": "bdb7eeaf90ead5cb70d63d98a8ebb43beec8d6efdbb8ec290d51380371e66e1e",
-      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
-      "published_source": "official_list_registration",
-      "notice_kind": "recruitment",
-      "application_start": "",
-      "schedule_type": "unknown",
-      "deadline_precision": "unknown",
-      "schedule_source": "unknown",
-      "schedule_note": "신청기간은 공식 공고문 확인이 필요합니다.",
-      "application_windows": [],
-      "schedule_evidence": {},
-      "sh_schedule_version": 1,
-      "naver_detail": null,
-      "route": "/public-housing/notices/sh-314905/",
-      "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314905",
-      "official_link_label": "공식 모집공고 원문 →",
-      "indexable": true
-    },
-    {
-      "id": "SH:seq:314821",
-      "agency": "SH",
-      "agency_group": "SH",
-      "title": "동작구 신혼부부(수요자맞춤형)주택 잔여세대 입주자 모집 공고",
-      "housing_types": [
-        "기타임대"
-      ],
-      "audiences": [
-        "신혼부부"
-      ],
-      "region": "서울",
-      "published_at": "2026-12-14",
-      "deadline": "2027-01-04",
-      "open_state": "접수중",
-      "event": "신규",
-      "change": "동일",
-      "status_text": "",
-      "is_gangseo": false,
-      "keywords": [
-        "신혼"
-      ],
-      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314821",
-      "source": "SH 공식 주택임대 게시판",
-      "content_signature": "7587acc325217985d8e21e96da9d1695cbd0faca1c5903f610eaa42aacfa812d",
-      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
-      "published_source": "official_list_registration",
-      "notice_kind": "recruitment",
-      "application_start": "2026-12-21",
-      "schedule_type": "single",
-      "deadline_precision": "date",
-      "schedule_source": "official_detail_html",
-      "schedule_note": "공식 상세본문 신청기간 기준입니다. 정확한 접수시각과 대상은 공고문을 확인하세요.",
-      "application_windows": [],
-      "schedule_evidence": {
-        "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314821",
-        "kind": "official_notice_body",
-        "excerpt": "접수기간 : 2026.12.21.(월) ~ 2027.01.04.(월)",
-        "verified_at": "2026-12-22T15:45:16"
-      },
-      "sh_schedule_version": 1,
-      "naver_detail": null,
-      "route": "/public-housing/notices/sh-314821/",
-      "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314821",
       "official_link_label": "공식 모집공고 원문 →",
       "indexable": true
     },
@@ -4453,45 +4431,6 @@
       "indexable": true
     },
     {
-      "id": "SHYOUTH:db49a71539fdb015a17d",
-      "agency": "SH",
-      "agency_group": "SH",
-      "title": "2026년 3차 희망하우징(공공기숙사) 잔여세대 입주자 모집공고(2026. 10. 28.)",
-      "housing_types": [
-        "기숙사"
-      ],
-      "audiences": [],
-      "region": "서울",
-      "published_at": "2026-10-28",
-      "deadline": "",
-      "open_state": "일정 확인",
-      "event": "신규",
-      "change": "동일",
-      "status_text": "일정 확인 중",
-      "is_gangseo": false,
-      "keywords": [
-        "기숙사"
-      ],
-      "url": "https://youth.seoul.go.kr/api/sh/list.do?key=2309250014#none",
-      "source": "청년몽땅 SH 공고목록",
-      "content_signature": "7bac7ff72e40b42814ae078f851b02017d6259c1a4b0920891fd652a162fdd4b",
-      "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
-      "notice_kind": "recruitment",
-      "application_start": "",
-      "schedule_type": "unknown",
-      "deadline_precision": "unknown",
-      "schedule_source": "unknown",
-      "schedule_note": "신청기간은 공식 공고문 확인이 필요합니다.",
-      "application_windows": [],
-      "schedule_evidence": {},
-      "sh_schedule_version": 1,
-      "naver_detail": null,
-      "route": "/public-housing/notices/shyouth-db49a71539fdb015a17d/",
-      "official_url": "https://youth.seoul.go.kr/api/sh/list.do?key=2309250014#none",
-      "official_link_label": "기관 공고목록에서 확인 →",
-      "indexable": true
-    },
-    {
       "id": "LH:panId:2015122300020753",
       "agency": "LH",
       "agency_group": "LH",
@@ -4640,44 +4579,48 @@
       "indexable": true
     },
     {
-      "id": "SH:seq:314150",
+      "id": "SH:seq:314821",
       "agency": "SH",
       "agency_group": "SH",
-      "title": "매입자립준비청년 2026년 하반기 청년 매입임대주택 우선공급 입주자 모집공고(2026. 11. 30.)",
+      "title": "동작구 신혼부부(수요자맞춤형)주택 잔여세대 입주자 모집 공고",
       "housing_types": [
-        "매입임대"
+        "기타임대"
       ],
       "audiences": [
-        "청년"
+        "신혼부부"
       ],
       "region": "서울",
       "published_at": "",
-      "deadline": "",
-      "open_state": "일정 확인",
-      "event": "신규",
-      "change": "동일",
-      "status_text": "일정 확인 중",
+      "deadline": "2027-01-04",
+      "open_state": "접수중",
+      "event": "수정",
+      "change": "수정",
+      "status_text": "",
       "is_gangseo": false,
       "keywords": [
-        "청년",
-        "매입임대"
+        "신혼"
       ],
-      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314150",
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314821",
       "source": "서울주거포털",
-      "content_signature": "7464f442d0d081acc9003b9ed7499fcc6d5a0decf56a576bc3c5ea8f6c99d2da",
+      "content_signature": "c65e69df76c035ccf0c16fb170a3a845242d5d12eb921be755abf1fa62d7afa0",
       "classification_note": "주택유형·대상은 공고 제목/목록 문구 기반 탐색용 분류이며 공식 자격 판정이 아닙니다.",
       "notice_kind": "recruitment",
-      "application_start": "",
-      "schedule_type": "unknown",
-      "deadline_precision": "unknown",
-      "schedule_source": "unknown",
-      "schedule_note": "신청기간은 공식 공고문 확인이 필요합니다.",
+      "application_start": "2026-12-21",
+      "schedule_type": "single",
+      "deadline_precision": "date",
+      "schedule_source": "official_detail_html",
+      "schedule_note": "공식 상세본문 신청기간 기준입니다. 정확한 접수시각과 대상은 공고문을 확인하세요.",
       "application_windows": [],
-      "schedule_evidence": {},
+      "schedule_evidence": {
+        "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314821",
+        "kind": "official_notice_body",
+        "excerpt": "접수기간 : 2026.12.21.(월) ~ 2027.01.04.(월)",
+        "verified_at": "2026-12-23T01:47:24"
+      },
       "sh_schedule_version": 1,
       "naver_detail": null,
-      "route": "/public-housing/notices/sh-314150/",
-      "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314150",
+      "route": "/public-housing/notices/sh-314821/",
+      "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314821",
       "official_link_label": "공식 모집공고 원문 →",
       "indexable": true
     },
