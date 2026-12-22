@@ -1,0 +1,43 @@
+name: Verify banners
+on: [push]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re,json
+          paths=[]
+          for d in ('blog','analysis','public-housing'):
+           for p in Path(d).rglob('*.html'):
+            s=p.read_text()
+            if '20261223-banner2' not in s: continue
+            paths.append('/'+str(p.parent)+'/')
+            s=re.sub(r'<script\b[^>]*>.*?</script>',lambda m:m[0] if 'moving-offer.js' in m[0] else '',s,flags=re.S)
+            p.write_text(s)
+          Path('test.html').write_text("""<body><pre id="out"></pre><script>
+          const paths="""+json.dumps(paths)+""";
+          const images=new Set(),errors=[],counts={};
+          async function check(path){
+           const f=document.createElement('iframe');f.width=375;
+           const loaded=new Promise(r=>f.onload=r);f.src=path;document.body.append(f);await loaded;
+           const d=f.contentDocument;
+           const ads=[...d.querySelectorAll('[data-guide-ad] a[href*="link.coupang.com"]')];
+           const urls=ads.map(a=>a.querySelector('img')?.src);
+           if(!ads.length||ads.some(a=>a.textContent.trim())||new Set(urls).size!==ads.length||d.querySelectorAll('[data-rc-disclosure]').length!==1||d.body.firstElementChild.dataset.rcDisclosure!=='article')errors.push(path);
+           counts[ads.length]=(counts[ads.length]||0)+1;
+           urls.forEach(x=>images.add(x));f.remove();
+          }
+          (async()=>{for(let i=0;i<paths.length;i+=5)await Promise.all(paths.slice(i,i+5).map(check));document.querySelector('#out').textContent=JSON.stringify({total:paths.length,unique:images.size,counts,errors})})()
+          </script>""")
+          PY
+          python -m http.server 8080 >/dev/null 2>&1 &
+          sleep 1
+          timeout 120 google-chrome --headless --disable-gpu --blink-settings=imagesEnabled=false --host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE localhost" --virtual-time-budget=150000 --dump-dom http://localhost:8080/test.html 2>/tmp/errors | grep -o '<pre id="out">[^<]*' | cut -c1-600
+          curl -fsSL 'https://rent-check.kr/blog/redevelopment-tenant/?verify=20261223b' | grep -o '20261223-banner2' || true
