@@ -170,6 +170,9 @@ def apply_editorial_override(item: dict, overrides: dict[str, dict]) -> dict:
         'application_start', 'deadline', 'application_windows', 'schedule_note',
         'audiences', 'housing_types', 'editorial_notes', 'official_url', 'editorial_ready',
     }
+    if override.get('published_at') and (override['published_at'] != item.get('published_at') or re.search('정정|취소|변경', str(item.get('title')))):
+        return item
+    allowed.update({'schedule_type','schedule_source','schedule_evidence','editorial_lead','editorial_eligibility'})
     merged = dict(item)
     for key in allowed:
         if key in override:
@@ -355,6 +358,8 @@ def schedule_rows(item: dict) -> list[tuple[str, str]]:
 
 
 def lead_text(item: dict) -> str:
+    if item.get('editorial_lead'):
+        return item['editorial_lead']
     if has_schedule_contract(item):
         item = normalize_sh(item)
         if item['schedule_type'] == 'rolling':
@@ -401,6 +406,8 @@ def tag_text(values: object) -> str:
 
 
 def schedule_source_label(item: dict) -> str:
+    if item.get('editorial_lead'):
+        return '서울주거포털 SH 공고 본문 대조(2026년 12월 22일)'
     if has_schedule_contract(item):
         x = normalize_sh(item)
         if x.get('schedule_type') == 'unknown':
@@ -465,6 +472,8 @@ def specific_notes(item: dict) -> list[str]:
 
 
 def action_items(item: dict) -> list[str]:
+    if item.get('editorial_lead'):
+        return ["신청할 단지와 면적을 정하고 공고문에서 자격과 보증금을 확인하세요.","해당 접수 시간에 청약을 마친 뒤 접수번호를 보관하세요.","서류심사 대상자로 선정되면 공고문의 가구별 제출서류를 준비해 등기우편으로 보내세요."]
     s = state(item)
     if s == '접수 마감':
         return [
@@ -515,11 +524,17 @@ def render_page(item: dict, route: str) -> str:
         start, deadline = '상시모집', '정해진 최종 마감일 없음'
     elif has_schedule_contract(item) and item.get('schedule_type') == 'windows':
         start = deadline = '아래 접수일시 확인' if is_soco(item) else '대상별 아래 일정표 확인'
+    start_label, end_label = '신청 시작', '신청 마감'
+    if item.get('editorial_lead') and item.get('schedule_type') == 'windows':
+        first = item['application_windows'][0]
+        start_label, end_label = first['label'] + ' 시작', first['label'] + ' 마감'
+        start = fmt_date(first['start']) + ' ' + first['start_at'][11:16]
+        deadline = fmt_date(first['end']) + ' ' + first['end_at'][11:16]
     status = state(item)
     source = str(item.get('source') or agency)
     indexable = indexable_auto_page(item)
     robots = 'index,follow' if indexable else 'noindex,follow'
-    audience_line = (
+    audience_line = esc(item.get("editorial_eligibility")) if item.get("editorial_eligibility") else (
         f'<strong>{esc(audiences)}</strong> 대상 공고입니다. 최종 대상 구분은 공식 공고의 신청자격 표를 기준으로 확인하세요.'
         if audiences
         else '공고문의 공급대상 표에서 가구 구성과 소득·자산 기준을 확인한 뒤 신청 순위를 확인하세요.'
@@ -587,8 +602,8 @@ def render_page(item: dict, route: str) -> str:
     </section>
     <div class="grid">
       <div class="card"><span>공고일</span><strong>{esc(published)}</strong></div>
-      <div class="card"><span>신청 시작</span><strong>{esc(start)}</strong></div>
-      <div class="card"><span>신청 마감</span><strong>{esc(deadline)}</strong></div>
+      <div class="card"><span>{esc(start_label)}</span><strong>{esc(start)}</strong></div>
+      <div class="card"><span>{esc(end_label)}</span><strong>{esc(deadline)}</strong></div>
       <div class="card"><span>지역·유형</span><strong>{esc(region)} · {esc(housing)}</strong></div>
     </div>
     {sh_facts(item)}
