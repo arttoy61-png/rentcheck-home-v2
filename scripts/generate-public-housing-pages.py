@@ -406,6 +406,8 @@ def tag_text(values: object) -> str:
 
 
 def schedule_source_label(item: dict) -> str:
+    if not item.get('editorial_lead') and isinstance(item.get('schedule_evidence'),dict) and item['schedule_evidence'].get('kind') == 'seoul_housing_portal':
+        return '서울주거포털에 게시된 SH 모집공고 본문'
     if item.get('editorial_lead'):
         return '서울주거포털 SH 공고 본문 대조(2026년 12월 22일)'
     if has_schedule_contract(item):
@@ -502,6 +504,7 @@ def action_items(item: dict) -> list[str]:
 EDITORIAL_GUIDES = {'LH:panId:2015122300020753': '/blog/gangseo-yeomchang-integrated-public-rental-2026/', 'LH:panId:2015122300020759': '/blog/lh-seoul-youth-purchase-rental-2026-3/', 'LH:panId:2015122300020750': '/blog/lh-seoul-newlywed-purchase-rental-1-2026-3/', 'LH:panId:2015122300020749': '/blog/lh-seoul-newlywed-purchase-rental-2-2026-3/'}
 
 def sh_facts(item):
+    if item.get('editorial_lead'): return ''
     rows = []
     for label, (line, source) in item.get('sh_details', {}).items():
         rows.append(f'<li>{esc(line)} <small>({esc(source)})</small></li>')
@@ -525,7 +528,7 @@ def render_page(item: dict, route: str) -> str:
     elif has_schedule_contract(item) and item.get('schedule_type') == 'windows':
         start = deadline = '아래 접수일시 확인' if is_soco(item) else '대상별 아래 일정표 확인'
     start_label, end_label = '신청 시작', '신청 마감'
-    if item.get('editorial_lead') and item.get('schedule_type') == 'windows':
+    if isinstance(item.get('schedule_evidence'), dict) and item['schedule_evidence'].get('kind') == 'seoul_housing_portal' and item.get('schedule_type') == 'windows':
         first = item['application_windows'][0]
         start_label, end_label = first['label'] + ' 시작', first['label'] + ' 마감'
         start = fmt_date(first['start']) + ' ' + first['start_at'][11:16]
