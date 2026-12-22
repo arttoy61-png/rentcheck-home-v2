@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-22T03:30:21+00:00",
-  "source_generated_at": "2026-12-22T07:44:00",
+  "generated_at": "2026-12-22T08:18:33+00:00",
+  "source_generated_at": "2026-12-22T15:45:29",
   "source_status": {
     "LH": {
       "count": 15,
@@ -23,35 +23,30 @@
       "failure_streak": 0
     },
     "SH": {
-      "count": 29,
+      "count": 27,
       "errors": []
     },
     "SEOUL": {
-      "count": 57,
-      "errors": [
-        "https://youth.seoul.go.kr/infoData/sprtInfo/list.do?key=2309130006 :: <urlopen error _ssl.c:1001: The handshake operation timed out>",
-        "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json :: <urlopen error _ssl.c:1001: The handshake operation timed out>"
-      ],
-      "excluded_noise": 13
+      "count": 68,
+      "errors": [],
+      "excluded_noise": 16
     },
     "SOCO": {
-      "count": 50,
-      "errors": [
-        "<urlopen error _ssl.c:1001: The handshake operation timed out>"
-      ],
-      "pages": 5,
-      "status": "부분수집",
+      "count": 61,
+      "errors": [],
+      "pages": 8,
+      "status": "정상",
       "latest_published_at": "2026-12-17",
       "lookback_start": "2026-11-01",
       "unknown_schedule_count": 0,
       "source_url": "https://soco.seoul.go.kr/youth/pgm/home/yohome/bbsListJson.json"
     },
     "TOTAL": {
-      "count": 98,
+      "count": 107,
       "duplicates_removed": 5,
-      "excluded_non_housing": 4,
+      "excluded_non_housing": 3,
       "excluded_outside_seoul": 0,
-      "published_count": 103
+      "published_count": 102
     }
   },
   "recruitment_count": 87,
@@ -117,10 +112,7 @@
       },
       "sh_schedule_version": 1,
       "naver_detail": null,
-      "route": "/public-housing/notices/sh-315160/",
-      "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=315160",
-      "official_link_label": "공식 모집공고 원문 →",
-      "indexable": true,
+      "editorial_eligibility": "서울에 거주하는 무주택 신혼부부·예비신혼부부가 대상입니다. 혼인 기간과 최근 5년간 주택 소유 이력, 소득과 자산 기준을 공고문 14~19쪽에서 확인하세요.",
       "editorial_lead": "미리내집 9차는 87개 단지에서 예비입주자를 포함해 823세대를 모집합니다. SH 인터넷 청약은 2027년 1월 4일 오전 10시부터 6일 오후 5시까지입니다.",
       "editorial_notes": [
         "신규 공급 387호, 재공급 436호입니다. 주택관리번호는 2026000654입니다.",
@@ -128,7 +120,10 @@
         "서류심사 대상자는 2027년 2월 22~24일 등기우편으로 제출해야 합니다. 2월 24일 우체국 소인까지 인정됩니다.",
         "당첨자 발표는 2027년 5월 31일 오후 5시 이후입니다."
       ],
-      "editorial_eligibility": "서울에 거주하는 무주택 신혼부부·예비신혼부부가 대상입니다. 혼인 기간과 최근 5년간 주택 소유 이력, 소득과 자산 기준을 공고문 14~19쪽에서 확인하세요."
+      "route": "/public-housing/notices/sh-315160/",
+      "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=315160",
+      "official_link_label": "공식 모집공고 원문 →",
+      "indexable": true
     },
     {
       "id": "SH:seq:315155",
@@ -201,10 +196,7 @@
       },
       "sh_schedule_version": 1,
       "naver_detail": null,
-      "route": "/public-housing/notices/sh-315155/",
-      "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=315155",
-      "official_link_label": "공식 모집공고 원문 →",
-      "indexable": true,
+      "editorial_eligibility": "공고일 기준 서울에 거주하는 성년 무주택세대구성원이 대상입니다. 상계장암지구는 의정부시 거주자도 신청할 수 있습니다. 면적별 소득과 총자산·자동차 기준이 적용됩니다.",
       "editorial_lead": "이번 모집은 예비입주자를 포함해 1,582세대입니다. 2027년 1월 14~15일은 1순위만 신청합니다. 후순위는 접수 당일 오전 9시 이후 SH 공지부터 확인하세요.",
       "editorial_notes": [
         "주택관리번호는 전용 85㎡ 이하 2026000659, 85㎡ 초과 2026000658입니다. 청약홈에서 해당 번호로 청약통장 순위확인서를 조회하세요.",
@@ -212,7 +204,10 @@
         "서류심사 대상자는 2027년 2월 22~24일 등기우편으로 제출해야 합니다. 2월 24일 우체국 소인까지 인정됩니다.",
         "당첨자 발표는 2027년 7월 16일 오후 4시 이후입니다."
       ],
-      "editorial_eligibility": "공고일 기준 서울에 거주하는 성년 무주택세대구성원이 대상입니다. 상계장암지구는 의정부시 거주자도 신청할 수 있습니다. 면적별 소득과 총자산·자동차 기준이 적용됩니다."
+      "route": "/public-housing/notices/sh-315155/",
+      "official_url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=315155",
+      "official_link_label": "공식 모집공고 원문 →",
+      "indexable": true
     },
     {
       "id": "SH:seq:315082",
@@ -923,7 +918,7 @@
         "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=314821",
         "kind": "official_notice_body",
         "excerpt": "접수기간 : 2026.12.21.(월) ~ 2027.01.04.(월)",
-        "verified_at": "2026-12-22T07:43:45"
+        "verified_at": "2026-12-22T15:45:16"
       },
       "sh_schedule_version": 1,
       "naver_detail": null,
@@ -3584,7 +3579,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "수집오류-이전값유지",
+      "change": "동일",
       "status_text": "대상별 일정 확인",
       "is_gangseo": true,
       "keywords": [
@@ -3648,7 +3643,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "수집오류-이전값유지",
+      "change": "동일",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -3710,7 +3705,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "수집오류-이전값유지",
+      "change": "동일",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -3769,7 +3764,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "수집오류-이전값유지",
+      "change": "동일",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -3831,7 +3826,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "수집오류-이전값유지",
+      "change": "동일",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -4076,7 +4071,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "수집오류-이전값유지",
+      "change": "동일",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -4135,7 +4130,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "수집오류-이전값유지",
+      "change": "동일",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -4194,7 +4189,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "수집오류-이전값유지",
+      "change": "동일",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -4253,7 +4248,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "수집오류-이전값유지",
+      "change": "동일",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -4312,7 +4307,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "수집오류-이전값유지",
+      "change": "동일",
       "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
@@ -4374,7 +4369,7 @@
       "deadline": "",
       "open_state": "대상별 일정 확인",
       "event": "신규",
-      "change": "수집오류-이전값유지",
+      "change": "동일",
       "status_text": "대상별 일정 확인",
       "is_gangseo": true,
       "keywords": [
