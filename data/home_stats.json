@@ -3,43 +3,43 @@
   "collection": {
     "schema_version": 1,
     "status": "success",
-    "attempted_at": "2026-12-16T02:16:09+00:00",
-    "last_success_at": "2026-12-16T02:16:09+00:00",
-    "snapshot_sha256": "08f63495a77c6e2eed7957dca1a94eba7ee8185caa6ae9472e558505818aa689",
+    "attempted_at": "2026-12-23T02:26:45+00:00",
+    "last_success_at": "2026-12-23T02:26:45+00:00",
+    "snapshot_sha256": "d5ae51d915dec702951202a72415e7b74616d6d87a599150c9228305934ad22c",
     "snapshot_changed": true,
     "expected_partitions": 144,
     "succeeded_partitions": 144,
     "cache_policy": "recent_two_months_live; older_months_may_use_cache"
   },
-  "generated_at": "2026-12-16T11:49:06+09:00",
-  "data_until": "2026-12-15",
+  "generated_at": "2026-12-23T11:55:28+09:00",
+  "data_until": "2026-12-22",
   "source": "국토교통부 실거래가 공개시스템",
   "scope": "서울특별시 강서구",
   "jeonse_ratio": null,
   "recent_deals": [
     {
       "dong": "염창동",
-      "name": "등촌제이스카이",
-      "area_m2": 29,
-      "amount_eok": 4.0,
-      "date": "2026.12.14",
-      "complex_id": "1bf26c1b"
+      "name": "태진한솔",
+      "area_m2": 105,
+      "amount_eok": 13.9,
+      "date": "2026.12.19",
+      "complex_id": "78469139"
     },
     {
-      "dong": "방화동",
-      "name": "마곡중앙하이츠아파트",
-      "area_m2": 59,
-      "amount_eok": 8.08,
-      "date": "2026.12.14",
-      "complex_id": "6d74f926"
+      "dong": "화곡동",
+      "name": "동양",
+      "area_m2": 58,
+      "amount_eok": 1.5,
+      "date": "2026.12.17",
+      "complex_id": "0c739ff2"
     },
     {
-      "dong": "등촌동",
-      "name": "한사랑2삼성",
-      "area_m2": 84,
-      "amount_eok": 11.9,
-      "date": "2026.12.11",
-      "complex_id": "0ef830a3"
+      "dong": "가양동",
+      "name": "강변",
+      "area_m2": 40,
+      "amount_eok": 9.25,
+      "date": "2026.12.16",
+      "complex_id": "de11b19d"
     }
   ],
   "monthly_trend": [
@@ -61,11 +61,11 @@
     },
     {
       "month": "2026-11",
-      "count": 270
+      "count": 288
     },
     {
       "month": "2026-12",
-      "count": 41
+      "count": 71
     }
   ]
 }
