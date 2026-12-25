@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rent-check.kr/public-housing/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://rent-check.kr/public-housing/sh-happy-housing-2026-2/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://rent-check.kr/public-housing/sh-long-vacant-purchase-2026-2/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://rent-check.kr/public-housing/sh-longterm-jeonse-51/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://rent-check.kr/public-housing/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://rent-check.kr/public-housing/sh-happy-housing-2026-2/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://rent-check.kr/public-housing/sh-long-vacant-purchase-2026-2/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://rent-check.kr/public-housing/sh-longterm-jeonse-51/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://rent-check.kr/public-housing/notices/socos-boardid-6949/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://rent-check.kr/public-housing/notices/socos-boardid-6953/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://rent-check.kr/public-housing/notices/socos-boardid-6947/</loc><lastmod>2026-12-24</lastmod></url>
@@ -28,6 +28,7 @@
   <url><loc>https://rent-check.kr/public-housing/notices/socos-boardid-6940/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://rent-check.kr/public-housing/notices/socos-boardid-6943/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://rent-check.kr/public-housing/notices/socos-boardid-6939/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://rent-check.kr/public-housing/notices/shyouth-ffe7a87cb49acdad2496/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://rent-check.kr/public-housing/notices/socos-boardid-6933/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://rent-check.kr/public-housing/notices/socos-boardid-6935/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://rent-check.kr/public-housing/notices/socos-boardid-6934/</loc><lastmod>2026-12-10</lastmod></url>
@@ -93,9 +94,8 @@
   <url><loc>https://rent-check.kr/public-housing/notices/lh-2015122300020759/</loc><lastmod>2026-09-17</lastmod></url>
   <url><loc>https://rent-check.kr/public-housing/notices/lh-2015122300020749/</loc><lastmod>2026-09-17</lastmod></url>
   <url><loc>https://rent-check.kr/public-housing/notices/lh-2015122300020750/</loc><lastmod>2026-09-17</lastmod></url>
-  <url><loc>https://rent-check.kr/public-housing/notices/sh-314821/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://rent-check.kr/public-housing/notices/lh-2015122300020807/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://rent-check.kr/public-housing/notices/lh-2015122300020843/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://rent-check.kr/public-housing/notices/lh-2015122300020807/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://rent-check.kr/public-housing/notices/lh-2015122300020843/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://rent-check.kr/public-housing/notices/lh-2015122300018941/</loc></url>
   <url><loc>https://rent-check.kr/public-housing/notices/lh-2015122300019045/</loc></url>
   <url><loc>https://rent-check.kr/public-housing/notices/lh-2015122300019657/</loc></url>
@@ -165,6 +165,7 @@
   <url><loc>https://rent-check.kr/public-housing/notices/sh-314619/</loc></url>
   <url><loc>https://rent-check.kr/public-housing/notices/sh-314674/</loc></url>
   <url><loc>https://rent-check.kr/public-housing/notices/sh-314746/</loc></url>
+  <url><loc>https://rent-check.kr/public-housing/notices/sh-314821/</loc></url>
   <url><loc>https://rent-check.kr/public-housing/notices/sh-314905/</loc></url>
   <url><loc>https://rent-check.kr/public-housing/notices/sh-315082/</loc></url>
   <url><loc>https://rent-check.kr/public-housing/notices/shyouth-0202a0dafda3d1200646/</loc></url>
