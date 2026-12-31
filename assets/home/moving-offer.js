@@ -134,6 +134,7 @@
       "expires": 1798210800000
     }
   ];
+  const bannerInventory = [[6,"가전디지털, 연말 어워즈 SALE (~12/30)","https://link.coupang.com/a/jEsdEGhm1Y","https://img1c.coupangcdn.com/image/affiliate/event/promotion/2026/12/08/609cbbac351b00be01a505a5448ba88c.png","2026-12-30"],[7,"가전디지털, 다이슨 (~12/30)","https://link.coupang.com/a/jEsdQovVJs","https://img1a.coupangcdn.com/image/affiliate/event/promotion/2026/12/08/1903d31a8a0800e101c6793d6697b166.jpg","2026-12-30"],[9,"가전디지털, 샤오미 (~12/30)","https://link.coupang.com/a/jEse2ykpQO","https://image13.coupangcdn.com/image/affiliate/event/promotion/2026/12/07/813a1128011200ec01612fc12c01bd01.jpg","2026-12-30"],[11,"가전디지털, 계림바스 (~12/30)","https://link.coupang.com/a/jEsfHUgqCO","https://img5a.coupangcdn.com/image/affiliate/event/promotion/2026/12/03/6b6b60d541af0067015282c2355bceb2.png","2026-12-30"],[13,"주방용품, 주방용품 SALE (~12/27)","https://link.coupang.com/a/jEsgBv2VFc","https://image12.coupangcdn.com/image/affiliate/event/promotion/2026/11/30/180c5ca8647000a101709e6939bd6e00.png","2026-12-27"],[14,"홈인테리어, 집꾸미기 SALE (~12/26)","https://link.coupang.com/a/jEsgL3hMfA","https://image6.coupangcdn.com/image/affiliate/event/promotion/2026/11/30/dc0c04a8e270009301706c6939bce415.png","2026-12-26"],[22,"로켓프레시, 1초 만에 한상차림","https://link.coupang.com/a/jEsk2Zhji0","https://img5a.coupangcdn.com/image/affiliate/event/promotion/2026/07/23/d1bfeb4f69f70002012ad5a3354db01b.png",null],[27,"로켓프레시, 유기농&친환경","https://link.coupang.com/a/jEsCEq7n7A","https://img2c.coupangcdn.com/image/affiliate/event/promotion/2026/03/12/62313a4cac4f00870140d760871cf57b.png",null],[31,"로켓프레시, 내 손 안에 홈 카페","https://link.coupang.com/a/jEsDOhCul2","https://image13.coupangcdn.com/image/affiliate/event/promotion/2026/01/28/98aa5a962f48006b01ce8f9a85b2b5ff.png",null],[34,"로켓프레시, 제철식탁","https://link.coupang.com/a/jEsFiXKiHY","https://img1c.coupangcdn.com/image/affiliate/event/promotion/2026/01/16/878d659b8b4800fe016c58183470fa64.png",null],[38,"로켓프레시, 1일 1특가","https://link.coupang.com/a/jEsGLz7VUi","https://img5c.coupangcdn.com/image/affiliate/event/promotion/2025/11/14/721ef6151fb800ea01d66ed0fbb6e6ed.png",null],[41,"로켓프레시, 인기상품 총집합! BEST","https://link.coupang.com/a/jEsHAFKly0","https://image9.coupangcdn.com/image/affiliate/event/promotion/2025/10/21/a5d84c2a0c17000701b7743b147c5350.png",null],[43,"로켓프레시, 오늘 메뉴 추천!","https://link.coupang.com/a/jEsIrYO0Xs","https://static.coupangcdn.com/image/affiliate/event/promotion/2025/10/21/3ed8e82ab51700e701b7443b147afec1.png",null],[46,"가전디지털, 로봇청소기 셀렉트샵","https://link.coupang.com/a/jEsJhPSt8D","https://static.coupangcdn.com/image/affiliate/event/promotion/2025/08/04/7fbb1b424c71003901a02a7c09d8c77c.png",null],[50,"골드박스","https://link.coupang.com/a/jEssaKjDHw","https://image6.coupangcdn.com/image/affiliate/event/promotion/2025/04/02/8b9fe570d2770053012c3c186f0a4205.png",null],[51,"문구/오피스, 집순이의 취미생활","https://link.coupang.com/a/jEsspSgUDs","https://img2c.coupangcdn.com/image/affiliate/event/promotion/2025/03/20/54b426168109000f01b377b8dfc5c2dc.png",null],[52,"가전디지털, AI가전 모음전","https://link.coupang.com/a/jEssZgJNee","https://image5.coupangcdn.com/image/affiliate/event/promotion/2025/03/17/6b10aac631da006a01f61f5917b59714.png",null],[55,"도서/문구, 책 한잔","https://link.coupang.com/a/jEst2F8SzY","https://img2c.coupangcdn.com/image/affiliate/event/promotion/2024/10/18/dc65f80f69d0001e01d299213f6045e2.png",null],[56,"홈인테리어, 로켓설치 가구/리빙 특가 상품","https://link.coupang.com/a/jEsuxyk4Ci","https://img5a.coupangcdn.com/image/affiliate/event/promotion/2024/09/27/1578b25ca54100dc01fcbc101842b57f.png",null],[61,"가전디지털, 가성비 게이밍 모니터","https://link.coupang.com/a/jEsws3beEe","https://img5c.coupangcdn.com/image/affiliate/event/promotion/2024/08/29/98593658311d00e201fbdb68ae41c32d.png",null],[65,"홈인테리어, 공간별 인테리어 추천","https://link.coupang.com/a/jEsx362F0C","https://image12.coupangcdn.com/image/affiliate/event/promotion/2024/07/19/b78b41126c9c00b601ecf7dae8982694.png",null],[68,"로켓프레시, 마트 기획전","https://link.coupang.com/a/jEszGYBqDY","https://image12.coupangcdn.com/image/affiliate/event/promotion/2024/04/15/2c63edc8a63f00d0010c101fa0423b80.png",null]];
   const campaigns = [homeFood, homeElectronics];
   const isLive = item => Date.now() < item.expires;
   if (surfaces.has(surface) || surface === 'guide' || surface === 'notice') {
@@ -259,7 +260,30 @@
 
     addRecommendations(box);
     const visible = campaigns.filter(isLive);
-    if (!visible.length) return box;
+    if (!visible.length) {
+      const pair = document.createElement('div');
+      pair.className = 'rc-pair';
+      for (const [id,label,url,src,end] of bannerInventory) {
+        if (end || ![46,56].includes(id)) continue;
+        const link = document.createElement('a');
+        link.href = url;
+        link.rel = 'sponsored noopener';
+        link.target = '_top';
+        link.referrerPolicy = 'origin';
+        link.style.cssText = 'display:grid;place-items:center;max-width:320px;width:100%;margin:auto;border-radius:12px;overflow:hidden;background:#eef4fb;text-align:center';
+        const image = document.createElement('img');
+        image.alt = '광고 · 쿠팡 '+label;
+        image.style.cssText = 'width:100%;height:auto;aspect-ratio:1;display:block';
+        image.referrerPolicy = 'no-referrer';
+        image.onerror = () => { link.textContent = image.alt+' →'; link.style.minHeight = '100px'; };
+        link.append(image);
+        pair.append(link);
+        image.src = src;
+      }
+      box.querySelector('.rc-head span').textContent = '쿠팡 가구·가전 기획전';
+      box.querySelector('.rc-head').after(pair);
+      return box;
+    }
     const title = box.querySelector('.rc-head span');
     const pair = document.createElement('div');
     pair.className = 'rc-pair';
@@ -494,9 +518,9 @@
     const slots = Array.from(root.querySelectorAll('[data-guide-ad]'))
       .filter(slot => !slot.firstElementChild && offers[topics[slot.dataset.guideAd] || slot.dataset.guideAd])
       .map(slot => ({slot, key: slot.dataset.guideAd}));
-    const inventory = [[6,"가전디지털, 연말 어워즈 SALE (~12/30)","https://link.coupang.com/a/jEsdEGhm1Y","https://img1c.coupangcdn.com/image/affiliate/event/promotion/2026/12/08/609cbbac351b00be01a505a5448ba88c.png","2026-12-30"],[7,"가전디지털, 다이슨 (~12/30)","https://link.coupang.com/a/jEsdQovVJs","https://img1a.coupangcdn.com/image/affiliate/event/promotion/2026/12/08/1903d31a8a0800e101c6793d6697b166.jpg","2026-12-30"],[9,"가전디지털, 샤오미 (~12/30)","https://link.coupang.com/a/jEse2ykpQO","https://image13.coupangcdn.com/image/affiliate/event/promotion/2026/12/07/813a1128011200ec01612fc12c01bd01.jpg","2026-12-30"],[11,"가전디지털, 계림바스 (~12/30)","https://link.coupang.com/a/jEsfHUgqCO","https://img5a.coupangcdn.com/image/affiliate/event/promotion/2026/12/03/6b6b60d541af0067015282c2355bceb2.png","2026-12-30"],[13,"주방용품, 주방용품 SALE (~12/27)","https://link.coupang.com/a/jEsgBv2VFc","https://image12.coupangcdn.com/image/affiliate/event/promotion/2026/11/30/180c5ca8647000a101709e6939bd6e00.png","2026-12-27"],[14,"홈인테리어, 집꾸미기 SALE (~12/26)","https://link.coupang.com/a/jEsgL3hMfA","https://image6.coupangcdn.com/image/affiliate/event/promotion/2026/11/30/dc0c04a8e270009301706c6939bce415.png","2026-12-26"],[22,"로켓프레시, 1초 만에 한상차림","https://link.coupang.com/a/jEsk2Zhji0","https://img5a.coupangcdn.com/image/affiliate/event/promotion/2026/07/23/d1bfeb4f69f70002012ad5a3354db01b.png",null],[27,"로켓프레시, 유기농&친환경","https://link.coupang.com/a/jEsCEq7n7A","https://img2c.coupangcdn.com/image/affiliate/event/promotion/2026/03/12/62313a4cac4f00870140d760871cf57b.png",null],[31,"로켓프레시, 내 손 안에 홈 카페","https://link.coupang.com/a/jEsDOhCul2","https://image13.coupangcdn.com/image/affiliate/event/promotion/2026/01/28/98aa5a962f48006b01ce8f9a85b2b5ff.png",null],[34,"로켓프레시, 제철식탁","https://link.coupang.com/a/jEsFiXKiHY","https://img1c.coupangcdn.com/image/affiliate/event/promotion/2026/01/16/878d659b8b4800fe016c58183470fa64.png",null],[38,"로켓프레시, 1일 1특가","https://link.coupang.com/a/jEsGLz7VUi","https://img5c.coupangcdn.com/image/affiliate/event/promotion/2025/11/14/721ef6151fb800ea01d66ed0fbb6e6ed.png",null],[41,"로켓프레시, 인기상품 총집합! BEST","https://link.coupang.com/a/jEsHAFKly0","https://image9.coupangcdn.com/image/affiliate/event/promotion/2025/10/21/a5d84c2a0c17000701b7743b147c5350.png",null],[43,"로켓프레시, 오늘 메뉴 추천!","https://link.coupang.com/a/jEsIrYO0Xs","https://static.coupangcdn.com/image/affiliate/event/promotion/2025/10/21/3ed8e82ab51700e701b7443b147afec1.png",null],[46,"가전디지털, 로봇청소기 셀렉트샵","https://link.coupang.com/a/jEsJhPSt8D","https://static.coupangcdn.com/image/affiliate/event/promotion/2025/08/04/7fbb1b424c71003901a02a7c09d8c77c.png",null],[50,"골드박스","https://link.coupang.com/a/jEssaKjDHw","https://image6.coupangcdn.com/image/affiliate/event/promotion/2025/04/02/8b9fe570d2770053012c3c186f0a4205.png",null],[51,"문구/오피스, 집순이의 취미생활","https://link.coupang.com/a/jEsspSgUDs","https://img2c.coupangcdn.com/image/affiliate/event/promotion/2025/03/20/54b426168109000f01b377b8dfc5c2dc.png",null],[52,"가전디지털, AI가전 모음전","https://link.coupang.com/a/jEssZgJNee","https://image5.coupangcdn.com/image/affiliate/event/promotion/2025/03/17/6b10aac631da006a01f61f5917b59714.png",null],[55,"도서/문구, 책 한잔","https://link.coupang.com/a/jEst2F8SzY","https://img2c.coupangcdn.com/image/affiliate/event/promotion/2024/10/18/dc65f80f69d0001e01d299213f6045e2.png",null],[56,"홈인테리어, 로켓설치 가구/리빙 특가 상품","https://link.coupang.com/a/jEsuxyk4Ci","https://img5a.coupangcdn.com/image/affiliate/event/promotion/2024/09/27/1578b25ca54100dc01fcbc101842b57f.png",null],[61,"가전디지털, 가성비 게이밍 모니터","https://link.coupang.com/a/jEsws3beEe","https://img5c.coupangcdn.com/image/affiliate/event/promotion/2024/08/29/98593658311d00e201fbdb68ae41c32d.png",null],[65,"홈인테리어, 공간별 인테리어 추천","https://link.coupang.com/a/jEsx362F0C","https://image12.coupangcdn.com/image/affiliate/event/promotion/2024/07/19/b78b41126c9c00b601ecf7dae8982694.png",null],[68,"로켓프레시, 마트 기획전","https://link.coupang.com/a/jEszGYBqDY","https://image12.coupangcdn.com/image/affiliate/event/promotion/2024/04/15/2c63edc8a63f00d0010c101fa0423b80.png",null]];
+    const inventory = bannerInventory;
     const title = document.title;
-    const preferred = /청년|원룸|자취/.test(title) ? [22,31,51,55,61,13,65,9]
+    const preferred = /마곡|미리내집|장기전세/.test(title) ? [46,52,56,65] : /청년|원룸|자취/.test(title) ? [22,31,51,55,61,13,65,9]
       : /재개발|재건축|정비|이주|이사/.test(title) ? [56,65,11,7,14,46,52,13]
       : /아파트|실거래|매매/.test(title) ? [46,52,6,9,7,11,31,56]
       : [38,41,43,34,27,68,50,22,13,14];
@@ -517,7 +541,7 @@
         const fresh = pool.filter(([id]) => !previous.includes(id));
         const choices = fresh.length ? fresh : pool;
         const themed = choices.filter(([id]) => preferred.includes(id));
-        const options = i === 0 && themed.length ? themed : choices;
+        const options = (i === 0 || /마곡|미리내집|장기전세/.test(title)) && themed.length ? themed : choices;
         if (!options.length) { slot.replaceChildren(); slot.hidden = true; return; }
         const item = options[((hash>>>0)+today+i*13)%options.length];
         pool.splice(pool.indexOf(item),1);
@@ -537,9 +561,8 @@
         img.style.cssText = 'display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;margin:0';
         img.onerror = () => {
           if (!slot.contains(img)) return;
-          failed.add(id);
-          day = null;
-          renderGuide();
+          link.textContent = img.alt+' →';
+          link.style.cssText = 'display:block;box-sizing:border-box;max-width:320px;margin:24px auto;padding:20px 12px;background:#eef4fb;color:#112743;border-radius:12px;text-align:center;line-height:1.5';
         };
         slot.hidden = false;
         link.append(img);
