@@ -263,8 +263,10 @@
     if (!visible.length) {
       const pair = document.createElement('div');
       pair.className = 'rc-pair';
-      for (const [id,label,url,src,end] of bannerInventory) {
-        if (end || ![46,56].includes(id)) continue;
+      for (const eventId of [50,38]) {
+        const event = bannerInventory.find(row => row[0] === eventId && !row[4]);
+        if (!event) continue;
+        const [,label,url,src] = event;
         const link = document.createElement('a');
         link.href = url;
         link.rel = 'sponsored noopener';
@@ -280,7 +282,7 @@
         pair.append(link);
         image.src = src;
       }
-      box.querySelector('.rc-head span').textContent = '쿠팡 가구·가전 기획전';
+      box.querySelector('.rc-head span').textContent = '쿠팡 오늘의 특가';
       box.querySelector('.rc-head').after(pair);
       return box;
     }
