@@ -94,5 +94,72 @@
       "당첨자 발표는 2027년 5월 31일 오후 5시 이후입니다."
     ],
     "editorial_eligibility": "서울에 거주하는 무주택 신혼부부·예비신혼부부가 대상입니다. 혼인 기간과 최근 5년간 주택 소유 이력, 소득과 자산 기준을 공고문 14~19쪽에서 확인하세요."
+  },
+  "SH:seq:315491": {
+    "published_at": "2026-12-24",
+    "schedule_type": "windows",
+    "schedule_source": "verified_application_windows",
+    "schedule_evidence": {
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=315491",
+      "verified_on": "2026-12-26",
+      "notice_id": 315491
+    },
+    "application_windows": [
+      {
+        "label": "인터넷",
+        "start": "2027-01-20",
+        "end": "2027-01-22",
+        "start_at": "2027-01-20T10:00:00+09:00",
+        "end_at": "2027-01-22T17:00:00+09:00",
+        "precision": "minute",
+        "restricted": false,
+        "conditional": false
+      }
+    ],
+    "housing_types": [
+      "신혼·신생아 매입임대Ⅱ"
+    ]
+  },
+  "SH:seq:315316": {
+    "published_at": "2026-12-23",
+    "schedule_type": "windows",
+    "schedule_source": "verified_application_windows",
+    "schedule_evidence": {
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=315316",
+      "verified_on": "2026-12-26",
+      "notice_id": 315316
+    },
+    "application_windows": [
+      {
+        "label": "인터넷",
+        "start": "2027-01-11",
+        "end": "2027-01-13",
+        "start_at": "2027-01-11T10:00:00+09:00",
+        "end_at": "2027-01-13T17:00:00+09:00",
+        "precision": "minute",
+        "restricted": false,
+        "conditional": false
+      },
+      {
+        "label": "정보취약계층 방문",
+        "start": "2027-01-12",
+        "end": "2027-01-12",
+        "start_at": "2027-01-12T10:00:00+09:00",
+        "end_at": "2027-01-12T17:00:00+09:00",
+        "precision": "minute",
+        "restricted": true,
+        "conditional": false
+      },
+      {
+        "label": "정보취약계층 방문",
+        "start": "2027-01-13",
+        "end": "2027-01-13",
+        "start_at": "2027-01-13T10:00:00+09:00",
+        "end_at": "2027-01-13T17:00:00+09:00",
+        "precision": "minute",
+        "restricted": true,
+        "conditional": false
+      }
+    ]
   }
 }

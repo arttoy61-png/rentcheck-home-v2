@@ -163,7 +163,7 @@ jobs:
         run: |
           git config user.name 'github-actions'
           git config user.email 'github-actions@users.noreply.github.com'
-          git add public-housing/index.html public-housing/sh-longterm-jeonse-51/index.html public-housing/routes.json public-housing/current.json public-housing/sitemap.xml public-housing/notices data/internal-search.json
+          git add index.html public-housing/index.html public-housing/sh-longterm-jeonse-51/index.html public-housing/routes.json public-housing/current.json public-housing/sitemap.xml public-housing/notices data/internal-search.json
           git diff --cached --quiet || git commit -m 'build: refresh validated housing notices independently'
           git pull --rebase --autostash
           git push

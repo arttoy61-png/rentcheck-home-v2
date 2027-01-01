@@ -533,16 +533,16 @@
       "agency_group": "SH",
       "title": "2026년 제2차 일반주택형 미리내집 입주자 모집공고(2026.12.24.)",
       "housing_types": [
-        "장기전세"
+        "신혼·신생아 매입임대Ⅱ"
       ],
       "audiences": [],
       "region": "서울",
       "published_at": "2026-12-24",
       "deadline": "",
-      "open_state": "일정 확인",
+      "open_state": "대상별 일정 확인",
       "event": "신규",
       "change": "동일",
-      "status_text": "일정 확인 중",
+      "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
         "미리내집"
@@ -554,12 +554,27 @@
       "published_source": "official_list_registration",
       "notice_kind": "recruitment",
       "application_start": "",
-      "schedule_type": "unknown",
+      "schedule_type": "windows",
       "deadline_precision": "unknown",
-      "schedule_source": "unknown",
+      "schedule_source": "verified_application_windows",
       "schedule_note": "신청기간은 공식 공고문 확인이 필요합니다.",
-      "application_windows": [],
-      "schedule_evidence": {},
+      "application_windows": [
+        {
+          "label": "인터넷",
+          "start": "2027-01-20",
+          "end": "2027-01-22",
+          "start_at": "2027-01-20T10:00:00+09:00",
+          "end_at": "2027-01-22T17:00:00+09:00",
+          "precision": "minute",
+          "restricted": false,
+          "conditional": false
+        }
+      ],
+      "schedule_evidence": {
+        "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=315491",
+        "verified_on": "2026-12-26",
+        "notice_id": 315491
+      },
       "sh_schedule_version": 1,
       "naver_detail": null,
       "sh_details": {
@@ -585,10 +600,10 @@
       "region": "서울",
       "published_at": "2026-12-23",
       "deadline": "",
-      "open_state": "일정 확인",
+      "open_state": "대상별 일정 확인",
       "event": "신규",
       "change": "동일",
-      "status_text": "일정 확인 중",
+      "status_text": "대상별 일정 확인",
       "is_gangseo": false,
       "keywords": [
         "행복주택"
@@ -600,12 +615,47 @@
       "published_source": "official_list_registration",
       "notice_kind": "recruitment",
       "application_start": "",
-      "schedule_type": "unknown",
+      "schedule_type": "windows",
       "deadline_precision": "unknown",
-      "schedule_source": "unknown",
+      "schedule_source": "verified_application_windows",
       "schedule_note": "신청기간은 공식 공고문 확인이 필요합니다.",
-      "application_windows": [],
-      "schedule_evidence": {},
+      "application_windows": [
+        {
+          "label": "인터넷",
+          "start": "2027-01-11",
+          "end": "2027-01-13",
+          "start_at": "2027-01-11T10:00:00+09:00",
+          "end_at": "2027-01-13T17:00:00+09:00",
+          "precision": "minute",
+          "restricted": false,
+          "conditional": false
+        },
+        {
+          "label": "정보취약계층 방문",
+          "start": "2027-01-12",
+          "end": "2027-01-12",
+          "start_at": "2027-01-12T10:00:00+09:00",
+          "end_at": "2027-01-12T17:00:00+09:00",
+          "precision": "minute",
+          "restricted": true,
+          "conditional": false
+        },
+        {
+          "label": "정보취약계층 방문",
+          "start": "2027-01-13",
+          "end": "2027-01-13",
+          "start_at": "2027-01-13T10:00:00+09:00",
+          "end_at": "2027-01-13T17:00:00+09:00",
+          "precision": "minute",
+          "restricted": true,
+          "conditional": false
+        }
+      ],
+      "schedule_evidence": {
+        "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=315316",
+        "verified_on": "2026-12-26",
+        "notice_id": 315316
+      },
       "sh_schedule_version": 1,
       "naver_detail": null,
       "sh_details": {

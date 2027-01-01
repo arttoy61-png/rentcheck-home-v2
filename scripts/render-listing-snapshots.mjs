@@ -20,3 +20,6 @@ for (const [path,content] of Object.entries(pages)) {
   if (!marker.test(html)) throw Error('Missing listing markers in '+path)
   writeFileSync(path,html.replace(marker,()=> '<!-- listing:start -->'+content+'<!-- listing:end -->'))
 }
+
+import {execFileSync} from 'node:child_process'
+execFileSync('python3',['scripts/housing_discovery.py'],{stdio:'inherit'})
