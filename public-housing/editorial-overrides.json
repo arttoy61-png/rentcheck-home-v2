@@ -58,8 +58,8 @@
     "schedule_source": "verified_application_windows",
     "schedule_type": "windows",
     "schedule_evidence": {
-      "url": "https://housing.seoul.go.kr/site/main/sh/publicSale/view?cp=1&seq=1&supplyType=publicSale",
-      "verified_on": "2026-12-22",
+      "url": "https://housing.seoul.go.kr/site/main/sh/publicLease/view?cp=1&seq=6&supplyType=publicLease",
+      "verified_on": "2027-01-02",
       "kind": "seoul_housing_portal",
       "notice_id": 315160
     },
@@ -161,5 +161,56 @@
         "conditional": false
       }
     ]
+  },
+  "SH:seq:315686": {
+    "published_at": "2026-12-28",
+    "only_if_unknown": true,
+    "schedule_type": "windows",
+    "schedule_source": "verified_application_windows",
+    "schedule_evidence": {
+      "url": "https://housing.seoul.go.kr/site/main/sh/publicLease/03/view?seq=1",
+      "kind": "seoul_housing_portal",
+      "notice_id": 315686,
+      "verified_on": "2027-01-02"
+    },
+    "application_windows": [
+      {
+        "label": "인터넷 청약",
+        "start": "2027-01-18",
+        "end": "2027-01-20",
+        "start_at": "2027-01-18T10:00:00+09:00",
+        "end_at": "2027-01-20T17:00:00+09:00",
+        "precision": "minute",
+        "restricted": false,
+        "conditional": false
+      }
+    ],
+    "schedule_note": "인터넷 청약만 가능합니다.",
+    "editorial_lead": "총 700호(신규 228호, 재공급 472호)를 모집합니다. 인터넷 청약은 2027년 1월 18일 오전 10시부터 20일 오후 5시까지입니다."
+  },
+  "SOCOS:boardId:6946": {
+    "published_at": "2026-12-28",
+    "only_if_unknown": true,
+    "schedule_type": "windows",
+    "schedule_source": "official_detail_html",
+    "schedule_evidence": {
+      "url": "https://soco.seoul.go.kr/youth/bbs/BMSR00015/view.do?boardId=6946&menuNo=400008",
+      "kind": "official_notice_body",
+      "verified_on": "2027-01-02",
+      "excerpt": "청약 접수일: 2027. 01. 25. (월) 10:00 ~ 2027. 01. 27. (수) 17:00"
+    },
+    "application_windows": [
+      {
+        "label": "인터넷·모바일 청약",
+        "start": "2027-01-25",
+        "end": "2027-01-27",
+        "start_at": "2027-01-25T10:00:00+09:00",
+        "end_at": "2027-01-27T17:00:00+09:00",
+        "precision": "minute",
+        "restricted": false,
+        "conditional": false
+      }
+    ],
+    "schedule_note": "공공임대 1,609세대(신규 1,230세대, 재공급 379세대). 인터넷·모바일 청약만 가능합니다."
   }
 }

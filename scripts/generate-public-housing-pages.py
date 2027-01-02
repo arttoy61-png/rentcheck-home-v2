@@ -170,9 +170,24 @@ def apply_editorial_override(item: dict, overrides: dict[str, dict]) -> dict:
         'application_start', 'deadline', 'application_windows', 'schedule_note',
         'audiences', 'housing_types', 'editorial_notes', 'official_url', 'editorial_ready',
     }
-    if override.get('published_at') and (override['published_at'] != item.get('published_at') or re.search('정정|취소|변경', str(item.get('title')))):
+    if re.search('정정|취소|변경', str(item.get('title') or '')) or non_recruitment(item):
         return item
-    allowed.update({'schedule_type','schedule_source','schedule_evidence','editorial_lead','editorial_eligibility'})
+    if override.get('only_if_unknown') and normalize_sh(item).get('schedule_type') != 'unknown':
+        return item
+    reviewed_day = override.get('published_at')
+    if reviewed_day and reviewed_day != item.get('published_at'):
+        # SH portal fallback can lose the list registration date. Recover the
+        # reviewed announcement date only for the same official detail ID and
+        # a single matching full date in the original title, never for a
+        # conflicting nonempty publication date or a different notice.
+        title_dates = re.findall(r'(20\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})', str(item.get('title') or ''))
+        try:
+            title_day = date(*map(int, title_dates[0])).isoformat() if len(title_dates) == 1 else ''
+        except ValueError:
+            title_day = ''
+        if item.get('published_at') or not sh_detail_identity(item) or title_day != reviewed_day:
+            return item
+    allowed.update({'published_at','schedule_type','schedule_source','schedule_evidence','editorial_lead','editorial_eligibility'})
     merged = dict(item)
     for key in allowed:
         if key in override:
@@ -408,8 +423,9 @@ def tag_text(values: object) -> str:
 def schedule_source_label(item: dict) -> str:
     if not item.get('editorial_lead') and isinstance(item.get('schedule_evidence'),dict) and item['schedule_evidence'].get('kind') == 'seoul_housing_portal':
         return '서울주거포털에 게시된 SH 모집공고 본문'
-    if item.get('editorial_lead'):
-        return '서울주거포털 SH 공고 본문 대조(2026년 12월 22일)'
+    if item.get('editorial_lead') and isinstance(item.get('schedule_evidence'), dict) and item['schedule_evidence'].get('kind') == 'seoul_housing_portal':
+        verified = parse_date(item['schedule_evidence'].get('verified_on'))
+        return ('서울주거포털 SH 공고 본문 대조(' + f'{verified.year}년 {verified.month}월 {verified.day}일)' if verified else '서울주거포털 SH 공고 본문 대조')
     if has_schedule_contract(item):
         x = normalize_sh(item)
         if x.get('schedule_type') == 'unknown':

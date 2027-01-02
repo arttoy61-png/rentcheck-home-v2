@@ -78,6 +78,45 @@ class SHContractTests(unittest.TestCase):
             self.assertIn(alias['id'],mapping[b['id']])
         self.assertEqual(generator.dedupe_recruitments([alias])[0],[alias])
 
+    def test_reviewed_sh_date_survives_portal_missing_registration(self):
+        overrides = json.loads((ROOT/'public-housing/editorial-overrides.json').read_text())
+        cases = [
+            ('315160', '제9차 장기전세주택2(미리내집) 입주자 모집 공고(2026. 12. 21.)', '2027-01-04'),
+            ('315316', '행복2026년 3차 행복주택 입주자 모집공고(2026.12.23. 공고)', '2027-01-11'),
+            ('315491', '2026년 제2차 일반주택형 미리내집 입주자 모집공고(2026.12.24.)', '2027-01-20'),
+        ]
+        for seq, title, start in cases:
+            ident = 'SH:seq:' + seq
+            row = dict(id=ident, title=title, published_at='', agency='SH',
+                       url='https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=' + seq,
+                       source='서울주거포털', notice_kind='recruitment', schedule_type='unknown')
+            fixed = normalize_sh(generator.apply_editorial_override(row, overrides))
+            self.assertEqual(fixed['published_at'], overrides[ident]['published_at'])
+            self.assertEqual(fixed['application_windows'][0]['start'], start)
+            for patch in ({'published_at':'2026-12-31'}, {'title':'[정정] '+title},
+                          {'title':'다른 공고'}, {'url':row['url']+'0'},
+                          {'notice_kind':'result'}):
+                altered = {**row, **patch}
+                self.assertEqual(generator.apply_editorial_override(altered, overrides), altered)
+            self.assertEqual(row['published_at'], '')
+
+    def test_reviewed_new_windows_only_when_live_parse_unknown(self):
+        overrides = json.loads((ROOT/'public-housing/editorial-overrides.json').read_text())
+        for ident, title, start in [
+            ('SH:seq:315686', '2026년 2차 청년 매입임대주택 입주자 모집공고', '2027-01-18'),
+            ('SOCOS:boardId:6946', '[공공임대] 2026년 3차 청년안심주택 모집공고', '2027-01-25'),
+        ]:
+            base = dict(id=ident, title=title, published_at='2026-12-28', notice_kind='recruitment', schedule_type='unknown')
+            fixed = normalize_sh(generator.apply_editorial_override(base, overrides))
+            self.assertEqual(fixed['application_windows'][0]['start'], start)
+            self.assertEqual(fixed['application_windows'][0]['start_at'][11:16], '10:00')
+            self.assertEqual(fixed['application_windows'][0]['end_at'][11:16], '17:00')
+            new = {**base, 'schedule_type':'windows', 'schedule_source':'official_detail_html',
+                   'application_windows':overrides[ident]['application_windows']}
+            self.assertEqual(generator.apply_editorial_override(new, overrides), new)
+            corrected = {**base, 'title':'[정정] '+title}
+            self.assertEqual(generator.apply_editorial_override(corrected, overrides), corrected)
+
     def test_verified_single(self):
         x = normalize_sh(FIXTURES['single'])
         self.assertEqual((x['application_start'],x['deadline']), ('2026-10-02','2026-10-03'))
