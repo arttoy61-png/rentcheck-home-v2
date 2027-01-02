@@ -123,7 +123,7 @@ button,input{font:inherit;color:inherit;background:white;border:1px solid #b5c1c
         let evidence=document.getElementById('nearbyCollection');
         if(!evidence){evidence=document.createElement('p');evidence.id='nearbyCollection';evidence.className='notes';document.querySelector('.input-card')?.appendChild(evidence);}
         const c=d.collection;
-        evidence.textContent='주변 실거래 · '+(c?.status==='success'&&c?.last_success_at?'수집 확인 '+c.last_success_at:c?.status==='partial'?'일부 수집만 성공':c?.status==='failed'?'최근 수집 실패':'수집 성공 시각 미확인');
+        evidence.hidden = !['partial','failed'].includes(c?.status); evidence.textContent = evidence.hidden ? '' : '주변 실거래 일부 신고분 반영 지연';
         return d;
       }catch(error){lastError=error;}
     }
